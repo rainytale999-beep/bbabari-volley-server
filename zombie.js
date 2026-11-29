@@ -23,7 +23,7 @@ const emptyIn = () => [0, 0, 0, -1, -1, -1]; // [dx, dy, 한 번짜리(1 구르�
 function refOf(run) { return run.pl.findIndex(p => p.ws && !p.gone && !p.sync); } // 기준 = 접속해 있고 맞춰져 있는 첫 사람(보통 방장)
 function startRun(r) {
   const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
-  r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { diff: r.cfg.diff }, pl, evq: [], hs: new Map(), t0: Date.now() };
+  r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { diff: r.cfg.diff, start: r.cfg.start | 0 }, pl, evq: [], hs: new Map(), t0: Date.now() };
   pl.forEach((p, i) => send(p.ws, startMsg(r, i, 0)));
 }
 function startMsg(r, me, resume) { const run = r.run; return { t: 'start', seed: run.seed, cfg: run.cfg, players: run.pl.map(p => ({ name: p.name, ch: p.ch })), me, resume: resume ? 1 : 0, f: run.f, tpf: TPF, fms: FRAME_MS }; }
@@ -71,7 +71,7 @@ function onMsg(ws, m) {
   if (t === 'list') return send(ws, { t: 'rooms', list: listOf() });
   if (t === 'create') {
     if (ws.room) leaveRoom(ws); if (rooms.size >= MAX_ROOMS) return send(ws, { t: 'err', m: '방이 가득 찼어요. 잠시 뒤에 다시 시도해 주세요.' });
-    const r = { id: newId(), title: str(m.title, 20) || (ws.name || '빱알이') + '의 잠 못 드는 밤', pw: str(m.pw, 12), host: ws, seats: new Array(MAX_SEAT).fill(null), ready: new Array(MAX_SEAT).fill(false), cfg: { diff: DIFFS.includes(m.diff) ? m.diff : 'normal' }, run: null };
+    const r = { id: newId(), title: str(m.title, 20) || (ws.name || '빱알이') + '의 잠 못 드는 밤', pw: str(m.pw, 12), host: ws, seats: new Array(MAX_SEAT).fill(null), ready: new Array(MAX_SEAT).fill(false), cfg: { diff: DIFFS.includes(m.diff) ? m.diff : 'normal', start: 0 }, run: null };
     r.seats[0] = ws; rooms.set(r.id, r); ws.room = r.id; return pushInfo(r);
   }
   if (t === 'join') {
@@ -86,7 +86,7 @@ function onMsg(ws, m) {
   const r = rooms.get(ws.room); if (!r) return; const i = seatOf(r, ws); if (i < 0) return;
   if (t === 'ch') { if (r.run) return; const c = int(m.ch, 0, NCH - 1, 0); if (r.seats.some(s => s && s !== ws && s.ch === c)) return send(ws, { t: 'err', m: '다른 사람이 고른 캐릭터예요.' }); ws.ch = c; return pushInfo(r); }
   if (t === 'ready') { if (r.run) return; r.ready[i] = !!m.v; return pushInfo(r); }
-  if (t === 'cfg') { if (ws !== r.host || r.run) return; if (DIFFS.includes(m.diff)) r.cfg.diff = m.diff; if (typeof m.title === 'string') r.title = str(m.title, 20) || r.title; return pushInfo(r); }
+  if (t === 'cfg') { if (ws !== r.host || r.run) return; if (DIFFS.includes(m.diff)) r.cfg.diff = m.diff; if (Number.isInteger(m.start) && m.start >= 0 && m.start <= 5) r.cfg.start = m.start; /* v1.64 좀비 v0.30: 방장이 고르는 시작 구역(0~5) */ if (typeof m.title === 'string') r.title = str(m.title, 20) || r.title; return pushInfo(r); }
   if (t === 'start') { if (ws !== r.host || r.run) return; if (r.seats.some((s, k) => s && s !== r.host && !r.ready[k])) return send(ws, { t: 'err', m: '아직 준비하지 않은 사람이 있어요.' }); startRun(r); return pushInfo(r); }
   if (t === 'say') { const s = str(m.s, 60); if (s) for (const o of r.seats) if (o) send(o, { t: 'say', p: i, name: ws.name, s }); return; }
 }

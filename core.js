@@ -154,6 +154,8 @@ function roleOf(p) { return p && p.role && ROLES[p.role] ? p.role : 'all'; }
 function powV(c, p) { return (1155 + (c.pow - 3) * 200) * ezK(p); } // 파워 → 스파이크·강서브 공 속도(파워 3 = 예전과 같음)
 function jumpV(p) { return (914 + (chOf(p).jmp - 3) * 80) * Math.sqrt(ezK(p)) /* 높이 -5% */ * balK(p) * roleK(p, 'jmp') * (1 + ((p.ck || 1) - 1) * 0.5) * (0.9 + 0.1 * clamp(p.hp, 0, 100) / 100) * (p.st && p.st.half > 0 ? 0.75 : 1) * (p.st && p.st.giant > 0 ? 1.15 : 1); } /* v1.31 1.1→1.15 */ // v1.15 거대 치와와는 더 높이
 function jumpH(S, p) { const v = jumpV(p); return v * v / (2 * pGrav(S, p, 1)); }
+function aiJumpH(S, p) { return Math.min(jumpH(S, p), AI_JH * 1.17 / (S.env.g || 1)); } // v2.18 PC는 점프가 아주 높은 캐릭터라도 보통 높이(점프 3.5 기준)에서 친다: 타점을 너무 높게 잡아 띄운 공이 거기까지 안 올라오면 스파이크를 못 하던 문제(달가름 PC 승률 7%)
+const AI_JH = 954 * 954 / (2 * 2300);
 function hangK(p) { return clamp(1.08 + (chOf(p).jmp - 2.5) * 0.12, 1, 1.5); } // v1.95 점프 체공시간 배율(높이는 같고 더 오래 떠 있음): 점프 2.5 = +8% · 3.5 = +20% · 4.5 = +32%
 function airMoveK(p) { return clamp(1 + (chOf(p).jmp - 3.5) * 0.15, 0.8, 1.35); } // v1.95 공중 이동 거리 차이
 function ballG(S, b) { return GB * S.env.g * (b.float > 0 ? 0.5 : 1); }
@@ -1178,7 +1180,7 @@ function intercept(S, p, pr, mode) {
   const s = psc(p), pts = pr.pts;
   if (!pts.length) return null;
   if (mode === 'spike') {
-    const hy = GY - (jumpH(S, p) * 0.8 + 86 * s);
+    const hy = GY - (aiJumpH(S, p) * 0.8 + 86 * s);
     for (let i = 0; i < pts.length; i++) {
       const q = pts[i];
       if (q.vy > 0 && q.y >= hy) {
@@ -1278,7 +1280,7 @@ function aiTeam(S, team, pr) {
         if (it && it.mode === 'spike') {
           const tx = it.x - f * 28 * s + Tm.err * 0.5, tz = it.z + Tm.errZ * 0.4;
           go0(tx, tz, 10);
-          const tj = jumpV(p) / pGrav(S, p) * 0.8;
+          const tj = aiJumpH(S, p) >= jumpH(S, p) - 1 ? jumpV(p) / pGrav(S, p) * 0.8 : (() => { const jf = hangK(p), v = jumpV(p) / jf, g = pGrav(S, p, 1) / (jf * jf), ht = 0.84 * aiJumpH(S, p); return (v - Math.sqrt(Math.max(0, v * v - 2 * g * ht))) / g; })(); // v2.18 칠 높이에 닿는 시간(높이 제한이 없으면 예전과 같은 0.8 × 꼭대기 시간)
           const inR = !p.gnd && d3(b.x, b.y, b.z, p.x + f * 16 * s, p.y - 80 * s, p.z) < 100 * s * 0.86;
           if (p.gnd) { if (it.t <= tj + 0.02 && dxz(p, tx, tz) < 55) { inp &= ~K.S; press(K.S); } }
           else if (p.gauge >= 100 && c.type === 'spike' && Tm.roll2 < D.sup && inR && p.act !== 'spike') { inp &= ~15; inp |= K.X; }
