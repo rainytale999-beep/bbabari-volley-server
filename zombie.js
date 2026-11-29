@@ -21,10 +21,14 @@ function listOf() { return [...rooms.values()].map(r => ({ id: r.id, title: r.ti
 /* ---------- 한 판 ---------- */
 const emptyIn = () => [0, 0, 0, -1, -1, -1]; // [dx, dy, 한 번짜리(1 구르기 · 2 다시 뽑기 · 4 카드 창 열기 · 8 스킬), 카드 고르기, 편의점 고르기, 만두 명령]
 function refOf(run) { return run.pl.findIndex(p => p.ws && !p.gone && !p.sync); } // 기준 = 접속해 있고 맞춰져 있는 첫 사람(보통 방장)
+/* v1.65 프레임 타이머는 진행 중인 판이 있을 때만 돈다(전에는 방이 없어도 1초에 200번 깨어나 쉬는 서버 CPU 의 대부분을 썼음). 판이 시작될 때 켜고, 진행 중인 판이 없어지면 스스로 꺼진다 */
+let zTimer = null, zTick = null;
+function zWake() { if (!zTimer && zTick) zTimer = setInterval(zTick, 5); }
 function startRun(r) {
   const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
   r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { diff: r.cfg.diff, start: r.cfg.start | 0 }, pl, evq: [], hs: new Map(), t0: Date.now() };
   pl.forEach((p, i) => send(p.ws, startMsg(r, i, 0)));
+  zWake();
 }
 function startMsg(r, me, resume) { const run = r.run; return { t: 'start', seed: run.seed, cfg: run.cfg, players: run.pl.map(p => ({ name: p.name, ch: p.ch })), me, resume: resume ? 1 : 0, f: run.f, tpf: TPF, fms: FRAME_MS }; }
 function askSnap(r, to) { // 기준의 상태를 받아 to 번 사람에게 넘긴다(다음 묶음이 끝난 시점의 상태)
@@ -99,8 +103,10 @@ function attach() {
   });
   let tick = 0;
   setInterval(() => { const t = Date.now(); tick++; for (const ws of sw.clients) { ws.cnt = 0; if (t - ws.last > 45000) ws.terminate(); else if (tick % 10 === 0) try { ws.ping(); } catch (e) { } } }, 1000);
-  setInterval(() => { const now = Number(process.hrtime.bigint() / 1000000n); for (const r of rooms.values()) if (r.run) { const run = r.run; if (!run.nx || now - run.nx > 250) run.nx = now; /* 처음이거나 크게 밀렸으면 지금부터 다시 센다 */ let n = 0; while (r.run === run && now >= run.nx && n++ < 3) { run.nx += FRAME_MS; try { frame(r); } catch (e) { console.error('zombie frame', e); endRun(r); } } } }, 5); // 5ms 마다 살펴서, 때가 된 방만 묶음을 내보낸다(시계가 밀려도 평균 빠르기는 정확히 1초 30번)
+  zTick = () => { let any = false; const now = Number(process.hrtime.bigint() / 1000000n); for (const r of rooms.values()) if (r.run) { any = true; const run = r.run; if (!run.nx || now - run.nx > 250) run.nx = now; /* 처음이거나 크게 밀렸으면 지금부터 다시 센다 */ let n = 0; while (r.run === run && now >= run.nx && n++ < 3) { run.nx += FRAME_MS; try { frame(r); } catch (e) { console.error('zombie frame', e); endRun(r); } } }
+    if (!any && ![...rooms.values()].some(r => r.run)) { clearInterval(zTimer); zTimer = null; } }; // 5ms 마다 살펴서, 때가 된 방만 묶음을 내보낸다(시계가 밀려도 평균 빠르기는 정확히 1초 30번). v1.65 진행 중인 판이 하나도 없으면 타이머를 끈다
+  zWake();
   return sw;
 }
 function roomsHttp(res) { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' }); res.end(JSON.stringify(listOf())); }
-module.exports = { attach, rooms, roomsHttp };
+module.exports = { attach, rooms, roomsHttp, timerOn: () => !!zTimer };
