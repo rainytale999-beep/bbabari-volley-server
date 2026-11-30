@@ -13,7 +13,7 @@ function send(ws, m) { if (ws && ws.readyState === 1) ws.send(typeof m === 'stri
 function newId() { let id; do { id = String(1000 + Math.floor(Math.random() * 9000)); } while (rooms.has(id)); return id; }
 function seatOf(r, ws) { return r.seats.indexOf(ws); }
 function freeCh(r, ch, me) { const used = new Set(r.seats.filter(s => s && s !== me).map(s => s.ch)); if (!used.has(ch)) return ch; for (let i = 0; i < NCH; i++) if (!used.has(i)) return i; return ch; }
-function info(r, ws) { return { t: 'room', id: r.id, title: r.title, lock: !!r.pw, cfg: r.cfg, host: seatOf(r, r.host), me: seatOf(r, ws), run: !!r.run,
+function info(r, ws) { return { t: 'room', id: r.id, title: r.title, lock: !!r.pw, cfg: r.cfg, host: seatOf(r, r.host), me: seatOf(r, ws), run: !!r.run, carry: 1,
   seats: r.seats.map((s, i) => s ? { name: s.name, ch: s.ch, ready: !!r.ready[i] } : null) }; }
 function pushInfo(r) { for (const ws of r.seats) if (ws) send(ws, info(r, ws)); }
 function listOf() { return [...rooms.values()].map(r => ({ id: r.id, title: r.title, lock: !!r.pw, n: r.seats.filter(Boolean).length, max: MAX_SEAT, run: !!r.run, stage: r.cfg.stage, t: r.run ? Math.floor(r.run.f * FRAME_MS / 1000) : 0 })); }
@@ -26,7 +26,8 @@ let zTimer = null, zTick = null;
 function zWake() { if (!zTimer && zTick) zTimer = setInterval(zTick, 5); }
 function startRun(r) {
   const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
-  r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { stage: r.cfg.stage | 0 }, pl, evq: [], hs: new Map(), t0: Date.now() };
+  const cr = r.carry && r.carry.stage === (r.cfg.stage | 0) ? r.carry.by : null; r.carry = null; // v1.67 앞 스테이지를 깨고 바로 다음 스테이지를 하면 목숨·체력을 이어 받는다(보너스 보상 포함)
+  r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { stage: r.cfg.stage | 0, carry: cr ? pl.map(p => cr[p.cid] || null) : null }, pl, evq: [], hs: new Map(), t0: Date.now() };
   pl.forEach((p, i) => send(p.ws, startMsg(r, i, 0)));
   zWake();
 }
@@ -70,7 +71,7 @@ function onMsg(ws, m) {
   if (t === 'h') { const r = rooms.get(ws.room); if (r && r.run) onHash(r, ws, m); return; }
   if (t === 'snap') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref < 0 || run.pl[ref].ws !== ws) return; const to = run.pl[int(m.to, 0, MAX_SEAT - 1, -1)]; if (!to || !to.ws || typeof m.s !== 'string' || m.s.length > SNAP_MAX) return;
     send(to.ws, { t: 'snap', f: int(m.f, 0, 1e9, 0), s: m.s }); to.sync = false; return; }
-  if (t === 'end') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref >= 0 && run.pl[ref].ws === ws) endRun(r); return; } // 기준이 "끝났다"고 하면 대기실로
+  if (t === 'end') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref >= 0 && run.pl[ref].ws === ws) { const c = m.carry; r.carry = null; if (c && Number.isInteger(c.stage) && Array.isArray(c.c)) { const by = {}; run.pl.forEach((p, i) => { const v = c.c[i]; if (v && p.cid) by[p.cid] = { l: int(v.l, 0, 3, 2), h: Math.max(0.01, Math.min(1, +v.h || 0)) }; }); r.carry = { stage: c.stage, by }; } endRun(r); } return; } // 기준이 "끝났다"고 하면 대기실로
   if (t === 'hello') { ws.name = str(m.name, 10) || '빱알이'; ws.ch = int(m.ch, 0, NCH - 1, 0); ws.cid = str(m.cid, 24); return send(ws, { t: 'hi' }); }
   if (t === 'list') return send(ws, { t: 'rooms', list: listOf() });
   if (t === 'create') {
