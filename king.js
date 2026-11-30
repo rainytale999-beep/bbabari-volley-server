@@ -6,7 +6,7 @@
    - 도중에 들어오거나 끊겼다 돌아온 사람도 같은 방법(기준의 상태 받기)으로 이어서 한다 */
 const { WebSocketServer } = require('ws');
 const rooms = new Map();
-const MAX_ROOMS = 100, MAX_SEAT = 3, NCH = 3, NSTAGE = 6, FRAME_MS = 1000 / 30 /* v1.64 1초에 30번 나눠 준다(예전 20번): 조작이 화면에 닿기까지의 시간을 줄인다 */, TPF = 2 /* 묶음 하나 = 2틱 */, DIFFS = ['easy', 'normal', 'hard'], SNAP_MAX = 900000;
+const MAX_ROOMS = 100, MAX_SEAT = 3, NCH = 3, NSTAGE = 6, NDIFF = 4, FRAME_MS = 1000 / 30 /* v1.64 1초에 30번 나눠 준다(예전 20번): 조작이 화면에 닿기까지의 시간을 줄인다 */, TPF = 2 /* 묶음 하나 = 2틱 */, DIFFS = ['easy', 'normal', 'hard'], SNAP_MAX = 900000;
 const str = (v, n) => String(v == null ? '' : v).replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, n);
 const int = (v, a, b, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
 function send(ws, m) { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); }
@@ -27,7 +27,7 @@ function zWake() { if (!zTimer && zTick) zTimer = setInterval(zTick, 5); }
 function startRun(r) {
   const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
   const cr = r.carry && r.carry.stage === (r.cfg.stage | 0) ? r.carry.by : null; r.carry = null; // v1.67 앞 스테이지를 깨고 바로 다음 스테이지를 하면 목숨·체력을 이어 받는다(보너스 보상 포함)
-  r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { stage: r.cfg.stage | 0, carry: cr ? pl.map(p => cr[p.cid] || null) : null }, pl, evq: [], hs: new Map(), t0: Date.now() };
+  r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { stage: r.cfg.stage | 0, df: r.cfg.df == null ? 1 : r.cfg.df | 0, carry: cr ? pl.map(p => cr[p.cid] || null) : null }, pl, evq: [], hs: new Map(), t0: Date.now() };
   pl.forEach((p, i) => send(p.ws, startMsg(r, i, 0)));
   zWake();
 }
@@ -76,7 +76,7 @@ function onMsg(ws, m) {
   if (t === 'list') return send(ws, { t: 'rooms', list: listOf() });
   if (t === 'create') {
     if (ws.room) leaveRoom(ws); if (rooms.size >= MAX_ROOMS) return send(ws, { t: 'err', m: '방이 가득 찼어요. 잠시 뒤에 다시 시도해 주세요.' });
-    const r = { id: newId(), title: str(m.title, 20) || (ws.name || '빱알이') + '의 도장깨기', pw: str(m.pw, 12), host: ws, seats: new Array(MAX_SEAT).fill(null), ready: new Array(MAX_SEAT).fill(false), cfg: { stage: int(m.stage, 0, NSTAGE - 1, 0) }, run: null };
+    const r = { id: newId(), title: str(m.title, 20) || (ws.name || '빱알이') + '의 도장깨기', pw: str(m.pw, 12), host: ws, seats: new Array(MAX_SEAT).fill(null), ready: new Array(MAX_SEAT).fill(false), cfg: { stage: int(m.stage, 0, NSTAGE - 1, 0), df: int(m.df, 0, NDIFF - 1, 1) }, run: null }; // v1.68 난이도(0 쉬움 · 1 보통 · 2 어려움 · 3 지옥)는 방장이 정한다
     r.seats[0] = ws; rooms.set(r.id, r); ws.room = r.id; return pushInfo(r);
   }
   if (t === 'join') {
@@ -91,7 +91,7 @@ function onMsg(ws, m) {
   const r = rooms.get(ws.room); if (!r) return; const i = seatOf(r, ws); if (i < 0) return;
   if (t === 'ch') { if (r.run) return; const c = int(m.ch, 0, NCH - 1, 0); if (r.seats.some(s => s && s !== ws && s.ch === c)) return send(ws, { t: 'err', m: '다른 사람이 고른 캐릭터예요.' }); ws.ch = c; return pushInfo(r); }
   if (t === 'ready') { if (r.run) return; r.ready[i] = !!m.v; return pushInfo(r); }
-  if (t === 'cfg') { if (ws !== r.host || r.run) return; if (Number.isInteger(m.stage) && m.stage >= 0 && m.stage < NSTAGE) r.cfg.stage = m.stage; if (typeof m.title === 'string') r.title = str(m.title, 20) || r.title; return pushInfo(r); }
+  if (t === 'cfg') { if (ws !== r.host || r.run) return; if (Number.isInteger(m.stage) && m.stage >= 0 && m.stage < NSTAGE) r.cfg.stage = m.stage; if (Number.isInteger(m.df) && m.df >= 0 && m.df < NDIFF) r.cfg.df = m.df; if (typeof m.title === 'string') r.title = str(m.title, 20) || r.title; return pushInfo(r); }
   if (t === 'start') { if (ws !== r.host || r.run) return; if (r.seats.some((s, k) => s && s !== r.host && !r.ready[k])) return send(ws, { t: 'err', m: '아직 준비하지 않은 사람이 있어요.' }); startRun(r); return pushInfo(r); }
   if (t === 'say') { const s = str(m.s, 60); if (s) for (const o of r.seats) if (o) send(o, { t: 'say', p: i, name: ws.name, s }); return; }
 }
