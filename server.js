@@ -6,7 +6,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
 const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
 
-const SERVER_VER = '1.70'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
+const SERVER_VER = '1.71'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
 const PORT = +process.env.PORT || 8080, ROOT = path.join(__dirname, '..');
 const MAX_ROOMS = 40, MAX_SPECS = 10, DT = Core.DT;
 const MIME = { '.woff2': 'font/woff2', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
@@ -16,15 +16,15 @@ const MIME = { '.woff2': 'font/woff2', '.html': 'text/html; charset=utf-8', '.js
 /* v1.38 랭킹이 서버 재시작(자동 배포)마다 초기화되던 문제: 서버 폴더 위(/opt)는 서버 계정(ubuntu)이 쓸 수 없어 저장이 늘 실패했음
    → 서버 계정의 홈 폴더(/home/ubuntu/bbv_rank.json)에 저장. GitHub 배포와 상관없는 자리라 기록이 남는다. 저장 상태는 /health 에 표시 */
 const RANK_FILE = process.env.RANK_FILE || path.join(require('os').homedir(), 'bbv_rank.json'), CHAL_KINDS = ['serve', 'spike', 'recv', 'rally']; // v1.40 스파이크 리시브 추가
-let RK = { solo: {}, duel: {}, chal: { serve: {}, spike: {}, recv: {}, rally: {} }, chalV: 2, shoot: {}, quiz: {}, zomb: {}, king: {} }, rkDirty = false; const rkSoloAt = new Map();
+let RK = { solo: {}, duel: {}, chal: { serve: {}, spike: {}, recv: {}, rally: {} }, chalV: 2, shoot: {}, quiz: {}, zomb: {}, king: {}, bbt: {} }, rkDirty = false; const rkSoloAt = new Map();
 let rkSave = '아직 저장 안 함';
-try { const o = JSON.parse(fs.readFileSync(RANK_FILE, 'utf8')); if (o && o.solo) RK.solo = o.solo; if (o && o.duel) RK.duel = o.duel; if (o && o.shoot) RK.shoot = o.shoot; if (o && o.quiz) RK.quiz = o.quiz; if (o && o.zomb) RK.zomb = o.zomb; if (o && o.king) RK.king = o.king; if (o && o.chal && o.chalV === 2) for (const c of CHAL_KINDS) RK.chal[c] = o.chal[c] || {}; else if (o && o.chal) rkDirty = true; rkSave = '불러옴'; } // v1.40 도전은 점수제로 바뀌어 예전(연속·회) 기록은 한 번 비움
+try { const o = JSON.parse(fs.readFileSync(RANK_FILE, 'utf8')); if (o && o.solo) RK.solo = o.solo; if (o && o.duel) RK.duel = o.duel; if (o && o.shoot) RK.shoot = o.shoot; if (o && o.quiz) RK.quiz = o.quiz; if (o && o.zomb) RK.zomb = o.zomb; if (o && o.king) RK.king = o.king; if (o && o.bbt) RK.bbt = o.bbt; if (o && o.chal && o.chalV === 2) for (const c of CHAL_KINDS) RK.chal[c] = o.chal[c] || {}; else if (o && o.chal) rkDirty = true; rkSave = '불러옴'; } // v1.40 도전은 점수제로 바뀌어 예전(연속·회) 기록은 한 번 비움
 catch (e) { if (e.code === 'ENOENT') rkDirty = true; else rkSave = '불러오기 실패: ' + e.message; } // 파일이 없으면 바로 한 번 저장해서 쓸 수 있는 자리인지 확인
 setInterval(() => { if (!rkDirty) return; rkDirty = false; const tmp = RANK_FILE + '.tmp'; fs.writeFile(tmp, JSON.stringify(RK), e => { if (e) { rkDirty = true; rkSave = '저장 실패: ' + e.message; return console.error('rank save', e.message); }
   fs.rename(tmp, RANK_FILE, e2 => { rkSave = e2 ? '저장 실패: ' + e2.message : '저장 OK ' + new Date().toISOString().slice(11, 19); }); }); }, 10000).unref();
 const tkOk = k => typeof k === 'string' && /^[A-Za-z0-9+/=_.-]{8,128}$/.test(k);
 const rkName = n => String(n || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 12) || '이름없음';
-function rkTab(type, kind) { return type === 'solo' ? RK.solo : type === 'duel' ? RK.duel : type === 'shoot' ? RK.shoot : type === 'quiz' ? RK.quiz : type === 'zomb' ? RK.zomb : type === 'king' ? RK.king : type === 'chal' && CHAL_KINDS.includes(kind) ? RK.chal[kind] : null; }
+function rkTab(type, kind) { return type === 'solo' ? RK.solo : type === 'duel' ? RK.duel : type === 'shoot' ? RK.shoot : type === 'quiz' ? RK.quiz : type === 'zomb' ? RK.zomb : type === 'king' ? RK.king : type === 'bbt' ? RK.bbt : type === 'chal' && CHAL_KINDS.includes(kind) ? RK.chal[kind] : null; }
 function rkTop(tab, k) { const all = Object.entries(tab).sort((a, b) => b[1].s - a[1].s || a[1].t - b[1].t); const i = tkOk(k) ? all.findIndex(e => e[0] === k) : -1;
   return { top: all.slice(0, 50).map(([kk, v]) => ({ n: v.n, s: v.s, me: kk === k ? 1 : 0 })), me: i >= 0 ? { r: i + 1, s: all[i][1].s } : null, total: all.length }; }
 function rankHttp(req, res) {
@@ -46,6 +46,7 @@ function rankHttp(req, res) {
       if (tab && sc >= 0 && sc <= ({ serve: 300, spike: 300, recv: 300, rally: 20000 })[m.kind]) { const o = tab[m.k]; if (!o || sc > o.s) { tab[m.k] = { n: rkName(m.n), s: sc, t: Date.now() }; rkDirty = true; } else if (o.n !== rkName(m.n)) { o.n = rkName(m.n); rkDirty = true; } out = { ok: 1 }; } }
     res.writeHead(200, hd); res.end(JSON.stringify(out)); });
 }
+Bbt.onWin = (k, n) => { if (!tkOk(k)) return; const o = RK.bbt[k] || (RK.bbt[k] = { n: '', s: 0, t: 0 }); o.s++; o.n = rkName(n); o.t = Date.now(); rkDirty = true; }; // v1.71 빱트리스 멀티 승리 수
 function rankDuel(room) { // 온라인 경기가 끝나면: 양쪽 팀에 사람이 1명 이상 있을 때만, 이긴 팀의 (토스) 사람에게 1승
   const S = room.S, cfg = room.cfg; if (!S || cfg.boss || cfg.chal) return;
   const hum = [0, 0], win = []; S.players.forEach((p, i) => { const sl = cfg.slots[i]; if (!sl || sl.kind !== 'human') return; hum[p.team]++; if (p.team === S.winner) win.push(sl.id); });

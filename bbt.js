@@ -25,7 +25,7 @@ function refOf(run) { return run.pl.findIndex(p => p.ws && !p.gone && !p.sync); 
 let zTimer = null, zTick = null;
 function zWake() { if (!zTimer && zTick) zTimer = setInterval(zTick, 5); }
 function startRun(r) {
-  const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, team: ws.team | 0, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
+  const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, team: ws.team | 0, cid: ws.cid, rk: ws.rk || '', gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
   r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: Object.assign({}, r.cfg), pl, evq: [], hs: new Map(), t0: Date.now() };
   pl.forEach((p, i) => send(p.ws, startMsg(r, i, 0)));
   zWake();
@@ -37,12 +37,22 @@ function askSnap(r, to) { // 기준의 상태를 받아 to 번 사람에게 넘�
 }
 function joinRun(r, ws) { // 진행 중인 방: 끊겼던 사람만 제자리로 돌아온다(새 사람은 판이 끝날 때까지 대기실에서 기다림)
   const run = r.run; const i = run.pl.findIndex(p => p.gone && p.cid && p.cid === ws.cid); if (i < 0) return false;
-  const p = run.pl[i]; p.ws = ws; p.gone = false; p.inp = emptyIn(); p.name = ws.name; run.evq.push({ k: 'back', p: i });
+  const p = run.pl[i]; p.ws = ws; p.gone = false; p.inp = emptyIn(); p.name = ws.name; if (ws.rk) p.rk = ws.rk; run.evq.push({ k: 'back', p: i });
   p.sync = true; p.syncAt = 0; send(ws, startMsg(r, i, 1)); if (!askSnap(r, i)) p.sync = false; return true;
 }
 function leaveRun(r, ws) { const run = r.run; if (!run) return; const i = run.pl.findIndex(p => p.ws === ws); if (i < 0) return; const p = run.pl[i]; p.ws = null; p.gone = true; p.sync = false; p.inp = emptyIn(); run.evq.push({ k: 'gone', p: i });
   if (!run.pl.some(q => q.ws)) endRun(r); }
-function endRun(r) { r.run = null; r.ready.fill(false); if (r.seats.some(Boolean)) pushInfo(r); }
+/* v1.71 빱트리스 랭킹(멀티 승리 수): 판이 끝나면 각자 화면이 이긴 사람 번호를 보낸다(t:'end', w). 서버는 계산을 안 하므로
+   두 사람 이상이 같은 결과를 보내면 그때 바로, 아니면 판을 닫을 때 남아 있는 사람이 모두 같은 결과를 보냈으면 이긴 사람(사람만)에게 1승.
+   개인전은 사람이 둘 이상, 팀전은 양쪽 팀에 사람이 있어야 한다. 보스전·도전은 세지 않는다 */
+function tryRank(run, fin) { if (run.ranked || !run.rep || !module.exports.onWin) return; const c = run.cfg, hum = run.pl.length; if (c.mode !== 'ffa' && c.mode !== 'team') return;
+  if (hum < 2 || (c.mode === 'team' && new Set(run.pl.map(p => p.team)).size < 2)) return;
+  const cnt = new Map(); for (const v of run.rep.values()) cnt.set(v, (cnt.get(v) || 0) + 1); let key = null;
+  for (const [v, n] of cnt) if (n >= 2) key = v;
+  if (key == null && fin) { const live = run.pl.map((p, i) => i).filter(i => run.pl[i].ws); const vs = new Set(live.map(i => run.rep.get(i))); if (live.length && vs.size === 1 && !vs.has(undefined)) key = [...vs][0]; }
+  if (key == null) return; run.ranked = true;
+  for (const i of JSON.parse(key)) { const p = run.pl[i]; if (p && p.rk) try { module.exports.onWin(p.rk, p.name); } catch (e) { console.error('bbt rank', e); } } }
+function endRun(r) { if (r.run) tryRank(r.run, true); r.run = null; r.ready.fill(false); if (r.seats.some(Boolean)) pushInfo(r); }
 function frame(r) {
   const run = r.run; run.f++; const m = { t: 'f', f: run.f, i: run.pl.map(p => p.inp), a: run.pl.map(p => p.seq || 0) /* 각자의 입력을 몇 번째 것까지 받았는지(내 캐릭터 미리 움직이기에 쓴다) */ }; if (run.evq.length) { m.e = run.evq; run.evq = []; }
   const s = JSON.stringify(m); for (const p of run.pl) { if (p.ws) send(p.ws, s); p.inp = [p.inp[0], p.inp[1], p.inp[2], 0]; } // 방향·꾹 누름은 이어지고, 한 번짜리는 지운다
@@ -69,8 +79,8 @@ function onMsg(ws, m) {
   if (t === 'h') { const r = rooms.get(ws.room); if (r && r.run) onHash(r, ws, m); return; }
   if (t === 'snap') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref < 0 || run.pl[ref].ws !== ws) return; const to = run.pl[int(m.to, 0, MAX_SEAT - 1, -1)]; if (!to || !to.ws || typeof m.s !== 'string' || m.s.length > SNAP_MAX) return;
     send(to.ws, { t: 'snap', f: int(m.f, 0, 1e9, 0), s: m.s }); to.sync = false; return; }
-  if (t === 'end') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref >= 0 && run.pl[ref].ws === ws && !run.endAt) run.endAt = run.f + 90; return; } // 다른 사람도 끝 장면까지 받도록 3초 더 보낸 뒤 끝낸다
-  if (t === 'hello') { ws.name = str(m.name, 10) || '빱알이'; ws.ch = int(m.ch, 0, NCH - 1, 0); ws.cid = str(m.cid, 24); return send(ws, { t: 'hi' }); }
+  if (t === 'end') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; { const pi = run.pl.findIndex(p => p.ws === ws), hum = run.pl.length; if (pi >= 0 && Array.isArray(m.w) && m.w.length <= 8) { const w = [...new Set(m.w.map(x => int(x, -1, 99, -1)))].filter(x => x >= 0 && x < hum).sort((a, b) => a - b); (run.rep || (run.rep = new Map())).set(pi, JSON.stringify(w)); tryRank(run, false); } } const ref = refOf(run); if (ref >= 0 && run.pl[ref].ws === ws && !run.endAt) run.endAt = run.f + 90; return; } // 다른 사람도 끝 장면까지 받도록 3초 더 보낸 뒤 끝낸다
+  if (t === 'hello') { ws.name = str(m.name, 10) || '빱알이'; ws.ch = int(m.ch, 0, NCH - 1, 0); ws.cid = str(m.cid, 24); if (typeof m.k === 'string' && /^[A-Za-z0-9+/=_.-]{8,128}$/.test(m.k)) ws.rk = m.k; return send(ws, { t: 'hi' }); }
   if (t === 'list') return send(ws, { t: 'rooms', list: listOf() });
   if (t === 'create') {
     if (ws.room) leaveRoom(ws); if (rooms.size >= MAX_ROOMS) return send(ws, { t: 'err', m: '방이 가득 찼어요. 잠시 뒤에 다시 시도해 주세요.' });
@@ -110,4 +120,4 @@ function attach() {
   return sw;
 }
 function roomsHttp(res) { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' }); res.end(JSON.stringify(listOf())); }
-module.exports = { attach, rooms, roomsHttp, timerOn: () => !!zTimer };
+module.exports = { attach, rooms, roomsHttp, timerOn: () => !!zTimer, onWin: null }; // onWin(랭킹 키, 이름) — server.js 가 채움
