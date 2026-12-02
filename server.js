@@ -4,7 +4,7 @@
    실행: npm install  →  npm start   (기본 포트 8080, 환경변수 PORT 로 변경) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
-const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
+const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
 
 const SERVER_VER = '1.71'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
 const PORT = +process.env.PORT || 8080, ROOT = path.join(__dirname, '..');
@@ -66,6 +66,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' }); return res.end(JSON.stringify(list.slice(0, 40)));
   }
   if (u === '/bbt/rooms') return Bbt.roomsHttp(res);
+  if (u === '/bbd/rooms') return Bbd.roomsHttp(res);
   if (u === '/king/rooms') return King.roomsHttp(res); // v1.66 패왕전설 방 목록
   if (u === '/zombie/rooms') return Zombie.roomsHttp(res); // v1.63 좀비 게임 방 목록
   if (u === '/quiz/rooms') return Quiz.roomsHttp(res); // v1.46 자격시험 방 목록
@@ -85,7 +86,7 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
 const fwss = Fight.attach(server); // v1.30 /fight 는 격투 전용
 const swss = Shoot.attach(); // v1.37 /shoot 은 슈팅 전용
-const kwss = King.attach(), bwss = Bbt.attach(); // v1.66 /king 은 패왕전설 전용
+const kwss = King.attach(), bwss = Bbt.attach(), dwss = Bbd.attach(); // v1.72 /bbd 는 빱알이 방위대 전용 // v1.66 /king 은 패왕전설 전용
 const zwss = Zombie.attach(); // v1.63 /zombie 는 좀비 게임 전용
 const qwss = Quiz.attach(); // v1.46 /quiz 는 자격시험 전용
 server.on('upgrade', (req, socket, head) => { // 주소에 따라 배구(/ws)와 격투(/fight)로 나눈다
@@ -97,6 +98,7 @@ server.on('upgrade', (req, socket, head) => { // 주소에 따라 배구(/ws)와
   else if (p === '/zombie') zwss.handleUpgrade(req, socket, head, ws => zwss.emit('connection', ws, req));
   else if (p === '/king') kwss.handleUpgrade(req, socket, head, ws => kwss.emit('connection', ws, req));
   else if (p === '/bbt') bwss.handleUpgrade(req, socket, head, ws => bwss.emit('connection', ws, req));
+  else if (p === '/bbd') dwss.handleUpgrade(req, socket, head, ws => dwss.emit('connection', ws, req));
   else socket.destroy();
 });
 const rooms = new Map();
