@@ -1,0 +1,28 @@
+'use strict';
+/* 학살공주 빱찌 — 2인 비대칭(빱찌 대 만두 지휘) 연결 중계. 주소: wss://<게임 서버>/night
+   하는 일: 같은 방 코드로 들어온 두 사람을 이어 주고 서로의 메시지를 그대로 전해 준다.
+   게임 계산은 빱찌 쪽 브라우저가 하고, 만두 쪽은 명령만 보내고 상태를 받아 그린다. 방은 2명까지. */
+const { WebSocketServer } = require('ws');
+const rooms = new Map();
+const clean = v => String(v == null ? '' : v).replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase();
+function send(ws, m) { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); }
+function other(ws) { const r = ws.room && rooms.get(ws.room); return r ? r.peers.find(p => p !== ws) : null; }
+function leave(ws) { const r = ws.room && rooms.get(ws.room); if (!r) return; r.peers = r.peers.filter(p => p !== ws); for (const p of r.peers) send(p, { t: 'peer', on: false }); if (!r.peers.length) rooms.delete(ws.room); ws.room = null; }
+function onMsg(ws, m, raw) {
+  if (m.t === 'ping') return send(ws, { t: 'pong', c: m.c });
+  if (m.t === 'join') { if (ws.room) return; const code = clean(m.room); if (code.length < 4) return send(ws, { t: 'err', s: '방 코드는 4글자 이상' });
+    let r = rooms.get(code); if (!r) { if (rooms.size > 200) return send(ws, { t: 'err', s: '서버가 붐빈다' }); r = { peers: [] }; rooms.set(code, r); }
+    if (r.peers.length >= 2) return send(ws, { t: 'err', s: '방이 가득 찼다' });
+    const want = m.role === 'mandu' ? 'mandu' : 'bbabjji', o = r.peers[0]; ws.role = o ? (o.role === 'bbabjji' ? 'mandu' : 'bbabjji') : want; ws.name = String(m.name || '').slice(0, 10);
+    r.peers.push(ws); ws.room = code; send(ws, { t: 'joined', room: code, role: ws.role, n: r.peers.length });
+    if (o) { send(o, { t: 'peer', on: true, name: ws.name, role: ws.role }); send(ws, { t: 'peer', on: true, name: o.name, role: o.role }); } return; }
+  const o = other(ws); if (!o) return;
+  if (m.t === 'st' || m.t === 'cmd' || m.t === 'start' || m.t === 'end' || m.t === 'ev') send(o, raw);   // 그대로 전달
+}
+function attach() { const w = new WebSocketServer({ noServer: true, maxPayload: 16384 });
+  w.on('connection', ws => { ws.room = null; ws.last = Date.now(); ws.cnt = 0;
+    ws.on('message', (raw, isBin) => { ws.last = Date.now(); if (isBin || ++ws.cnt > 120) return ws.terminate(); const s = raw.toString(); let m; try { m = JSON.parse(s); } catch (e) { return; } try { onMsg(ws, m, s); } catch (e) { console.error('night msg', e); } });
+    ws.on('close', () => leave(ws)); ws.on('error', () => { }); });
+  setInterval(() => { const t = Date.now(); for (const ws of w.clients) { ws.cnt = 0; if (t - ws.last > 25000) ws.terminate(); } }, 1000);
+  return w; }
+module.exports = { attach, rooms };
