@@ -4,9 +4,9 @@
    실행: npm install  →  npm start   (기본 포트 8080, 환경변수 PORT 로 변경) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
-const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Night = require('./night.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
+const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Night = require('./night.js'), Brawl = require('./brawl.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
 
-const SERVER_VER = '1.74'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
+const SERVER_VER = '1.75'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
 const PORT = +process.env.PORT || 8080, ROOT = path.join(__dirname, '..');
 const MAX_ROOMS = 40, MAX_SPECS = 10, DT = Core.DT;
 const MIME = { '.woff2': 'font/woff2', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
@@ -85,6 +85,7 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
 const nwss = Night.attach(); // /night 는 학살공주 빱찌 2인 대전 전용
+const rwss = Brawl.attach(); // v1.75 /brawl 은 빱알이 대난투 같이 하기 전용(서버가 경기를 계산)
 const fwss = Fight.attach(server); // v1.30 /fight 는 격투 전용
 const swss = Shoot.attach(); // v1.37 /shoot 은 슈팅 전용
 const kwss = King.attach(), bwss = Bbt.attach(), dwss = Bbd.attach(); // v1.72 /bbd 는 빱알이 방위대 전용 // v1.66 /king 은 패왕전설 전용
@@ -95,6 +96,7 @@ server.on('upgrade', (req, socket, head) => { // 주소에 따라 배구(/ws)와
   if (p === '/ws') wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req));
   else if (p === '/fight') fwss.handleUpgrade(req, socket, head, ws => fwss.emit('connection', ws, req));
   else if (p === '/night') nwss.handleUpgrade(req, socket, head, ws => nwss.emit('connection', ws, req));
+  else if (p === '/brawl') rwss.handleUpgrade(req, socket, head, ws => rwss.emit('connection', ws, req));
   else if (p === '/shoot') swss.handleUpgrade(req, socket, head, ws => swss.emit('connection', ws, req));
   else if (p === '/quiz') qwss.handleUpgrade(req, socket, head, ws => qwss.emit('connection', ws, req));
   else if (p === '/zombie') zwss.handleUpgrade(req, socket, head, ws => zwss.emit('connection', ws, req));
