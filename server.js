@@ -4,7 +4,7 @@
    실행: npm install  →  npm start   (기본 포트 8080, 환경변수 PORT 로 변경) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
-const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Night = require('./night.js'), Brawl = require('./brawl.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
+const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Night = require('./night.js'), Soccer = require('./soccer.js'), Brawl = require('./brawl.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
 
 const SERVER_VER = '1.75'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
 const PORT = +process.env.PORT || 8080, ROOT = path.join(__dirname, '..');
@@ -85,6 +85,7 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
 const nwss = Night.attach(); // /night 는 학살공주 빱찌 2인 대전 전용
+const socwss = Soccer.attach(); // /soccer 는 빱알이 축구 방(방장 기준 중계)
 const rwss = Brawl.attach(); // v1.75 /brawl 은 빱알이 대난투 같이 하기 전용(서버가 경기를 계산)
 const fwss = Fight.attach(server); // v1.30 /fight 는 격투 전용
 const swss = Shoot.attach(); // v1.37 /shoot 은 슈팅 전용
@@ -96,6 +97,7 @@ server.on('upgrade', (req, socket, head) => { // 주소에 따라 배구(/ws)와
   if (p === '/ws') wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req));
   else if (p === '/fight') fwss.handleUpgrade(req, socket, head, ws => fwss.emit('connection', ws, req));
   else if (p === '/night') nwss.handleUpgrade(req, socket, head, ws => nwss.emit('connection', ws, req));
+  else if (p === '/soccer') socwss.handleUpgrade(req, socket, head, ws => socwss.emit('connection', ws, req));
   else if (p === '/brawl') rwss.handleUpgrade(req, socket, head, ws => rwss.emit('connection', ws, req));
   else if (p === '/shoot') swss.handleUpgrade(req, socket, head, ws => swss.emit('connection', ws, req));
   else if (p === '/quiz') qwss.handleUpgrade(req, socket, head, ws => qwss.emit('connection', ws, req));
