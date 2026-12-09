@@ -10,12 +10,12 @@ function mkCtx() { const sb = { console, performance: require('perf_hooks').perf
 try { SCRIPT = new vm.Script(fs.readFileSync(path.join(__dirname, 'brawl_logic.js'), 'utf8'), { filename: 'brawl_logic.js' }); const c = mkCtx(); VER = c.NAPI.VERSION; NCH = c.NAPI.NCH; NMAP = c.NAPI.NMAP; }
 catch (e) { SCRIPT = null; console.error('brawl: 계산 코드를 읽지 못함', e && e.message); }
 const rooms = new Map(); let ridN = 0, pidN = 0, midN = 0, W = null;
-const DEF_SET = { n: 4, team: 0, lv: 2, map: -1, lives: 3, time: 180, items: 1, weather: 1, boss: 1 };
+const DEF_SET = { goal: 0, n: 4, team: 0, lv: 2, map: -1, lives: 3, time: 180, items: 1, weather: 1, boss: 1 };
 const KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyZ', 'KeyX', 'KeyC', 'KeyD', 'KeyA', 'KeyS', 'Space']);
 const send = (ws, m) => { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); };
 const int = (v, a, b, d) => { v = Math.floor(+v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
 const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>&"']/g, '').trim().slice(0, 10) || '손님';
-function cleanSet(s, r) { const o = r.set; s = s || {}; return { n: int(s.n, Math.max(2, r.players.length), 8, o.n), team: s.team ? 1 : 0, lv: int(s.lv, 1, 3, o.lv), map: int(s.map, -1, NMAP - 1, o.map), lives: int(s.lives, 1, 5, o.lives), time: [120, 180, 300].includes(+s.time) ? +s.time : o.time, items: s.items ? 1 : 0, weather: s.weather ? 1 : 0, boss: s.boss ? 1 : 0 }; }
+function cleanSet(s, r) { const o = r.set; s = s || {}; return { n: int(s.n, Math.max(2, r.players.length), 8, o.n), team: s.team ? 1 : 0, lv: int(s.lv, 1, 3, o.lv), map: int(s.map, -1, NMAP - 1, o.map), lives: int(s.lives, 1, 5, o.lives), time: [120, 180, 300].includes(+s.time) ? +s.time : o.time, items: s.items ? 1 : 0, weather: s.weather ? 1 : 0, boss: s.boss ? 1 : 0, goal: int(s.goal, 0, 2, o.goal || 0) }; }   /* v0.21 목표 대결 */
 function roomList() { return [...rooms.values()].map(r => ({ id: r.id, host: (r.players.find(p => p.pid === r.host) || {}).name || '?', n: r.players.length, playing: !!r.match })); }
 function lobby(r) { const players = r.players.map(q => ({ pid: q.pid, name: q.name, ci: q.ci })); for (const p of r.players) send(p.ws, { t: 'lobby', id: r.id, host: r.host, me: p.pid, playing: !!r.match, players, set: r.set }); }
 function listAll() { if (!W) return; const m = JSON.stringify({ t: 'rooms', list: roomList() }); for (const ws of W.clients) if (ws.hi && !ws.room) send(ws, m); }
