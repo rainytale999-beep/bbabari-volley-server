@@ -4,9 +4,9 @@
    실행: npm install  →  npm start   (기본 포트 8080, 환경변수 PORT 로 변경) */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
-const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Night = require('./night.js'), Soccer = require('./soccer.js'), Brawl = require('./brawl.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'); // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
+const Core = require('./core.js'), R = require('./room.js'), Fight = require('./fight.js'), Night = require('./night.js'), Soccer = require('./soccer.js'), Brawl = require('./brawl.js'), Shoot = require('./shoot.js'), Quiz = require('./quiz.js'), Zombie = require('./zombie.js'), King = require('./king.js'), Bbt = require('./bbt.js'), Bbd = require('./bbd.js'), Katana = require('./katana.js'); // v1.76 빱찌3D 카타나 채팅(/katana) // v1.70 빱트리스!!(/bbt) // v1.66 빱찌의 패왕전설(/king) // v1.63 잠못드는 빱찌의 밤(/zombie) // v1.46 지구정복 자격시험(/quiz) // v1.30 격투 연결 중계(배구와 따로)
 
-const SERVER_VER = '1.75'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
+const SERVER_VER = '1.76'; // 첫 화면 글자에 표시(배포가 반영됐는지 확인용)
 const PORT = +process.env.PORT || 8080, ROOT = path.join(__dirname, '..');
 const MAX_ROOMS = 40, MAX_SPECS = 10, DT = Core.DT;
 const MIME = { '.woff2': 'font/woff2', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.txt': 'text/plain; charset=utf-8' };
@@ -84,6 +84,7 @@ const server = http.createServer((req, res) => {
 });
 
 const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
+const kawss = Katana.attach(); // v1.76 /katana 는 카타나 같이 접속한 사람끼리 채팅
 const nwss = Night.attach(); // /night 는 학살공주 빱찌 2인 대전 전용
 const socwss = Soccer.attach(); // /soccer 는 빱알이 축구 방(방장 기준 중계)
 const rwss = Brawl.attach(); // v1.75 /brawl 은 빱알이 대난투 같이 하기 전용(서버가 경기를 계산)
@@ -96,6 +97,7 @@ server.on('upgrade', (req, socket, head) => { // 주소에 따라 배구(/ws)와
   const p = (req.url || '').split('?')[0];
   if (p === '/ws') wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req));
   else if (p === '/fight') fwss.handleUpgrade(req, socket, head, ws => fwss.emit('connection', ws, req));
+  else if (p === '/katana') kawss.handleUpgrade(req, socket, head, ws => kawss.emit('connection', ws, req));
   else if (p === '/night') nwss.handleUpgrade(req, socket, head, ws => nwss.emit('connection', ws, req));
   else if (p === '/soccer') socwss.handleUpgrade(req, socket, head, ws => socwss.emit('connection', ws, req));
   else if (p === '/brawl') rwss.handleUpgrade(req, socket, head, ws => rwss.emit('connection', ws, req));
