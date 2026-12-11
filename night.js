@@ -18,6 +18,8 @@ function onMsg(ws, m, raw) {
     r.peers.push(ws); ws.room = code; send(ws, { t: 'joined', room: code, role: ws.role, n: r.peers.length });
     if (o) { send(o, { t: 'peer', on: true, name: ws.name, role: ws.role }); send(ws, { t: 'peer', on: true, name: o.name, role: o.role }); } return; }
   const o = other(ws); if (!o) return;
+  if ((m.t === 'st' || m.t === 'start') && ws.role !== 'bbabjji') return;   // 상태·시작은 방장(빱찌)만, 명령은 만두만 보낼 수 있다
+  if (m.t === 'cmd' && ws.role !== 'mandu') return;
   if (m.t === 'st' || m.t === 'cmd' || m.t === 'start' || m.t === 'end' || m.t === 'ev') send(o, raw);   // 그대로 전달
 }
 function attach() { const w = new WebSocketServer({ noServer: true, maxPayload: 16384 });
