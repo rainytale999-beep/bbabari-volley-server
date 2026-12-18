@@ -11,7 +11,7 @@ try { SCRIPT = new vm.Script(fs.readFileSync(path.join(__dirname, 'brawl_logic.j
 catch (e) { SCRIPT = null; console.error('brawl: 계산 코드를 읽지 못함', e && e.message); }
 const rooms = new Map(); let ridN = 0, pidN = 0, midN = 0, W = null;
 const DEF_SET = { goal: 0, n: 4, team: 0, lv: 2, map: -1, lives: 3, time: 180, items: 1, weather: 1, boss: 1 };
-const KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyZ', 'KeyX', 'KeyC', 'KeyD', 'KeyA', 'KeyS', 'Space']);
+const KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyZ', 'KeyX', 'KeyC', 'KeyD', 'KeyF', 'KeyA', 'KeyS', 'Space']);
 const send = (ws, m) => { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); };
 const int = (v, a, b, d) => { v = Math.floor(+v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
 const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>&"']/g, '').trim().slice(0, 10) || '손님';
