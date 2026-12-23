@@ -1,9 +1,9 @@
 /* ===== 방(로비) 규칙·스냅샷 직렬화 — 브라우저와 서버가 같이 쓴다 ===== */
 const RC = (typeof module !== 'undefined' && module.exports && typeof Core === 'undefined') ? require('./core.js') : Core;
-const ACTS = ['idle', 'bump', 'spike', 'super', 'block', 'dive', 'charge'], STK = ['down', 'stun', 'hop', 'sleep', 'frozen', 'wrap', 'puppet', 'float', 'sad', 'flat', 'giant', 'half', 'boost', 'shrink', 'tub', 'rev'];
+const ACTS = ['idle', 'bump', 'spike', 'super', 'block', 'dive', 'charge'], STK = ['down', 'stun', 'hop', 'sleep', 'frozen', 'wrap', 'puppet', 'float', 'sad', 'flat', 'giant', 'half', 'boost', 'shrink', 'tub', 'rev', 'bread', 'fresh', 'moon', 'drop', 'tun'];
 
 function randCh(used) { const all = RC.CHARS.map((c, i) => i), free = all.filter(i => !used.includes(i)), pool = free.length ? free : all; return pool[Math.floor(Math.random() * pool.length)]; }
-function mkRoom(n) { return { n, stage: 'random', target: 10, diff: 'normal', ctrl: 'normal', items: true, chal: '', boss: '', owner: '', slots: [] }; }
+function mkRoom(n) { return { n, stage: 'random', target: 10, diff: 'normal', ctrl: 'normal', items: true, fair: false, chal: '', boss: '', owner: '', slots: [] }; }
 function layoutRoom(room, humans) { // 사람을 양 팀에 번갈아 앉히고 나머지는 PC
   const n = room.n, slots = new Array(n * 2).fill(null);
   humans.forEach((h, i) => { const team = room.boss ? 0 : i % 2, k = room.boss ? i : i >> 1; /* v1.28 보스전: 사람은 모두 우리 팀 */ if (k < n) slots[team * n + k] = { kind: 'human', id: h.id, name: h.name, ch: h.ch, rnd: !!h.rnd }; if (h.doped) { slots[team * n + k].doped = true; slots[team * n + k].dope = h.dope || 0; } });
@@ -50,7 +50,7 @@ function roomApply(room, id, op, owner) { // 로비 조작 한 건. 문제가 �
   if (op.t === 'pctrl') { if (si < 0 || !RC.CTRLS[op.v]) return 'bad'; (room.pc = room.pc || {})[id] = op.v; return null; } // v1.59 조작 난이도는 사람마다 따로(room.pc: 사람 id → 조작 난이도)
   if (op.t === 'role') { if (si < 0 || !RC.ROLES[op.r]) return 'bad'; room.slots[si].role = op.r; return null; } // v0.95 역할
   if (op.t === 'dope') { // v0.64 도핑: 자기 자리에서 경기 전 한 번만
-    if (si < 0) return 'bad'; const sl = room.slots[si]; if (sl.doped) return '도핑은 경기 전에 한 번만 할 수 있어요'; sl.doped = true; sl.dope = RC.rollDope(); return null;
+    if (si < 0) return 'bad'; if (room.fair) return '실력전에서는 도핑을 쓸 수 없어요'; const sl = room.slots[si]; if (sl.doped) return '도핑은 경기 전에 한 번만 할 수 있어요'; sl.doped = true; sl.dope = RC.rollDope(); return null;
   }
   if (op.t === 'move') {
     if (si < 0 || !Number.isInteger(op.slot) || !room.slots[op.slot] || room.slots[op.slot].kind !== 'bot') return 'bad';
@@ -66,7 +66,8 @@ function roomApply(room, id, op, owner) { // 로비 조작 한 건. 문제가 �
     if (k === 'diff') { if (!RC.DIFFS[v]) return 'bad'; room.diff = v; return null; }
     if (k === 'ctrl') { if (!RC.CTRLS[v]) return 'bad'; room.ctrl = v; return null; }
     if (k === 'target') { if (![10, 14, 20].includes(v)) return 'bad'; room.target = v; return null; }
-    if (k === 'items') { room.items = !!v; return null; }
+    if (k === 'items') { room.items = !!v; if (v) room.fair = false; return null; }
+    if (k === 'fair') { room.fair = !!v; room.items = !v; return null; } // v2.53 실력전: 아이템과 도핑 없이
     if (k === 'shuffle') { // v1.40 랜덤으로 팀 섞기: 사람을 양 팀에 고르게(번갈아) 나누고 자리도 무작위로. 같은 팀에 같은 캐릭터가 겹치지 않는 배치를 고른다
       if (room.boss) return '보스전에서는 팀을 섞을 수 없어요'; const hs = room.slots.filter(q => q.kind === 'human'), bots = room.slots.filter(q => q.kind !== 'human');
       if (hs.length < 2) return '2명 이상 있을 때 섞을 수 있어요';
@@ -83,13 +84,13 @@ function roomApply(room, id, op, owner) { // 로비 조작 한 건. 문제가 �
       room.slots = pick || fall || room.slots; fixTeams(room); room.shuf = (room.shuf | 0) + 1; return null;
     }
     if (k === 'boss') { if (v !== '' && !(RC.BOSSES && RC.BOSSES[v])) return 'bad'; const hs = humansOf(room); if (v && hs.length > 3) return '보스전은 3명까지 할 수 있어요'; room.boss = v; if (v) { room.chal = ''; room.n = 3; } layoutRoom(room, hs); return null; } // v1.28 보스전
-    if (k === 'chal') { if (room.boss && v) return '보스전에서는 도전과제를 할 수 없어요'; if (v !== '' && !RC.CHAL[v]) return 'bad'; if (v && humansOf(room).length > 1) return '도전 모드는 혼자 할 때만 돼요'; room.chal = v; if (v && room.n !== 1) { room.n = 1; layoutRoom(room, humansOf(room)); } return null; } // v0.95
+    if (k === 'chal') { if (room.boss && v) return '보스전에서는 도전과제를 할 수 없어요'; if (v !== '' && !RC.CHAL[v]) return 'bad'; if (v && humansOf(room).length > 1) return '도전과제는 혼자 할 때만 할 수 있어요'; room.chal = v; if (v && room.n !== 1) { room.n = 1; layoutRoom(room, humansOf(room)); } return null; } // v0.95
   }
   return 'bad';
 }
 function pctrlOf(room, s) { return s && s.kind === 'human' ? (room.pc && RC.CTRLS[room.pc[s.id]] ? room.pc[s.id] : room.ctrl || 'normal') : ''; } // 그 자리 사람의 조작 난이도(PC는 '')
 function pickStage(room) { return room.stage === 'random' ? RC.STAGES[Math.floor(Math.random() * RC.STAGES.length)].id : room.stage; }
-function gameCfg(room, stage) { rollBots(room); markUsed(room); return { boss: room.boss || '', chal: room.chal || '', stage, target: room.target, diff: room.diff, /* v1.85 랠리 도전도 고른 난이도의 PC */ ctrl: room.ctrl || 'normal', items: room.items, slots: room.slots.map(s => ({ role: s.role || 'all', ch: s.ch, name: s.name, bot: s.kind === 'bot', ctrl: pctrlOf(room, s), dope: s.kind === 'human' && s.doped ? s.dope || 0 : 0, doped: s.kind === 'human' && !!s.doped })) }; }
+function gameCfg(room, stage) { rollBots(room); markUsed(room); return { boss: room.boss || '', chal: room.chal || '', stage, target: room.target, diff: (room.boss || room.chal) && room.diff === 'auto' ? 'normal' : room.diff, /* v1.85 랠리 도전도 고른 난이도의 PC */ ctrl: room.ctrl || 'normal', items: room.items && !room.fair, slots: room.slots.map(s => ({ role: s.role || 'all', ch: s.ch, name: s.name, bot: s.kind === 'bot', ctrl: pctrlOf(room, s), dope: s.kind === 'human' && s.doped && !room.fair ? s.dope || 0 : 0, doped: s.kind === 'human' && !!s.doped && !room.fair })) }; }
 function metaOf(room, stage) { return { boss: room.boss || '', n: room.n, stage, target: room.target, diff: room.diff, ctrl: room.ctrl || 'normal', names: room.slots.map(s => s.name), chs: room.slots.map(s => s.ch), roles: room.slots.map(s => room.n === 1 ? 'all' : s.role || 'all'), bots: room.slots.map(s => s.kind === 'bot'), ctrls: room.slots.map(s => pctrlOf(room, s)), dopes: room.slots.map(s => s.kind === 'human' && s.doped ? s.dope || 0 : 0) }; }
 function newCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
 
@@ -105,11 +106,11 @@ function pack(S, evs, acks) { // acks(v0.60): 자리마다 [받은 입력 번호
     sh: S.shoe ? [r(S.shoe.x), r(S.shoe.y), r(S.shoe.z), f1(S.shoe.rot), S.shoe.by] : 0,
     gs: S.guest ? [S.guest.k, r(S.guest.x), r(S.guest.z), S.guest.dir, S.guest.st] : 0,
     rf: S.ref ? [S.ref.team, S.ref.n, S.ref.st, f1(S.ref.t)] : 0,
-    nl: S.netLive ? [S.netLive.team, f1(S.netLive.t), Math.round(S.netLive.dx), S.netLive.mode] : 0, bs: S.basin ? [S.basin.team, f1(S.basin.t)] : 0, eg: +S.env.g.toFixed(2), tf: S.thornF ? [S.thornF.team, ...S.thornF.pts.flat().map(r)] : 0, mm: S.mom ? [r(S.mom.x), r(S.mom.z), S.mom.st, f2(S.mom.t), S.mom.team] : 0,
+    nl: S.netLive ? [S.netLive.team, f1(S.netLive.t), Math.round(S.netLive.dx), S.netLive.mode] : 0, bs: S.basin ? [S.basin.team, f1(S.basin.t)] : 0, /* v2.50 새 필살기 */ nw: S.rose || S.plan || S.scrub || S.wait || S.breads.length || S.foam[0] > 0 || S.foam[1] > 0 ? [S.rose ? [S.rose.team, f1(S.rose.t), S.rose.n] : 0, S.plan ? [S.plan.team, f1(S.plan.t)] : 0, S.scrub ? [S.scrub.team, r(S.scrub.d), f2(S.scrub.t)] : 0, S.wait ? [S.wait.team, S.wait.st, f2(S.wait.t), S.wait.no] : 0, S.breads.map(q => [r(q.x), r(q.z), q.k, f1(q.t), q.by]), f1(Math.max(0, S.foam[0])), f1(Math.max(0, S.foam[1]))] : 0, eg: +S.env.g.toFixed(2), tf: S.thornF ? [S.thornF.team, ...S.thornF.pts.flat().map(r)] : 0, mm: S.mom ? [r(S.mom.x), r(S.mom.z), S.mom.st, f2(S.mom.t), S.mom.team] : 0,
     sm: S.steams.map(q => [r(q.x), r(q.z), f1(q.t), r(q.r)]), pg: S.pig ? [r(S.pig.x), r(S.pig.y), r(S.pig.z), S.pig.st, S.pig.dir] : 0, pz: S.pots.map(q => [r(q.x), r(q.z), f2(q.t)]), /* v0.63 전에는 이름이 pt 라서 위의 pt(단계 시간)를 덮어썼다 → 온라인에서 단계 시간이 깨져 있었음 */
-    p: S.players.map(p => [r(p.x), r(p.y), r(p.z), r(p.vx), r(p.vy), r(p.vz), p.gnd ? 1 : 0, ACTS.indexOf(p.act), f2(p.actT), f2(p.chg), r(p.hp), r(p.gauge), (p.ko ? 1 : 0) | (p.big > 0 ? 2 : 0) | (p.mini > 0 ? 4 : 0) | (p.fast > 0 ? 8 : 0) | (p.soot > 0 ? 16 : 0) | (p.toss ? 32 : 0) | (p.aimOn ? 64 | ((p.aimX + 1) << 7) | ((p.aimZ + 1) << 9) : 0) | (p.supBan ? 2048 : 0) | (p.tis > 0 ? 4096 : 0) | (Math.min(7, p.supN | 0) << 13) | (Math.min(7, p.supCap || 7) << 16) | ((p.item ? RC.ITEMS.findIndex(i => i.id === p.item) + 1 : 0) << 19) | (p.ck > 1 ? 1 << 22 : 0), r(p.diveX * 9), ...STK.map(k => f1(p.st[k]))]),
+    p: S.players.map(p => [r(p.x), r(p.y), r(p.z), r(p.vx), r(p.vy), r(p.vz), p.gnd ? 1 : 0, ACTS.indexOf(p.act), f2(p.actT), f2(p.chg), r(p.hp), r(p.gauge), (p.ko ? 1 : 0) | (p.big > 0 ? 2 : 0) | (p.mini > 0 ? 4 : 0) | (p.fast > 0 ? 8 : 0) | (p.soot > 0 ? 16 : 0) | (p.toss ? 32 : 0) | (p.aimOn ? 64 | ((p.aimX + 1) << 7) | ((p.aimZ + 1) << 9) : 0) | (p.supBan ? 2048 : 0) | (p.tis > 0 ? 4096 : 0) | (Math.min(7, p.supN | 0) << 13) | (Math.min(7, p.supCap || 7) << 16) | (((p.item ? RC.ITEMS.findIndex(i => i.id === p.item) + 1 : 0) & 7) << 19) | (((p.item ? RC.ITEMS.findIndex(i => i.id === p.item) + 1 : 0) >> 3) << 23) | (p.glove > 0 ? 1 << 25 : 0) | (p.spring > 0 ? 1 << 26 : 0) | (p.ck > 1 ? 1 << 22 : 0), r(p.diveX * 9), ...STK.map(k => f1(p.st[k] || 0))]),
     ak: [S.slowT > 0 ? 1 : 0, ...S.players.map((p, i) => p.bot ? 0 : [acks && acks[i] ? acks[i][0] : 0, acks && acks[i] ? acks[i][1] : 255, r((p.ck || 1) * 100), r((p.mom || 0) * 100), f1(p.st.moon || 0), f1(p.st.wet2 || 0), ...(p.act === 'dive' ? [r((p.diveX || 0) * 100), r((p.diveZ || 0) * 100), r(Math.max(0, (p.diveLen || 0) - Math.hypot(p.x - (p.diveX0 || 0), p.z - (p.diveZ0 || 0))))] : [])])],
-    it: S.items.map(i => [i.id, i.type, r(i.x), r(i.y), r(i.z), f1(i.t)]), pl: S.peels.map(q => [r(q.x), r(q.z)]), bo: S.boss ? packBoss(S, r, f1, f2) : 0, ev: evs };
+    it: S.items.map(i => [i.id, i.type, r(i.x), r(i.y), r(i.z), f1(i.t)]), pl: S.peels.map(q => [r(q.x), r(q.z)]), lf: S.lift ? [S.lift.team, f1(S.lift.t)] : 0, wh: S.wheels.length ? S.wheels.map(w => [w.id, r(w.x), r(w.z), f2(w.t), w.dir]) : 0, bo: S.boss ? packBoss(S, r, f1, f2) : 0, ev: evs };
 }
 
 const BOSS_STS = ['idle', 'move', 'toss', 'wind', 'spike', 'block', 'charge', 'flinch', 'groggy', 'cast', 'summon', 'tf', 'roar', 'shield', 'sweep', 'taunt', 'dead'], BOSS_EVS = ['tf', 'seize', 'orb', 'rage', 'doom'];

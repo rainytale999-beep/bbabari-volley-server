@@ -9,6 +9,8 @@ const rooms = new Map();
 const MAX_ROOMS = 100, MAX_SEAT = 3, NCH = 3, NSTAGE = 6, NDIFF = 4, FRAME_MS = 1000 / 30 /* v1.64 1초에 30번 나눠 준다(예전 20번): 조작이 화면에 닿기까지의 시간을 줄인다 */, TPF = 2 /* 묶음 하나 = 2틱 */, DIFFS = ['easy', 'normal', 'hard'], SNAP_MAX = 900000;
 const str = (v, n) => String(v == null ? '' : v).replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, n);
 const int = (v, a, b, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
+/* v1.69 새 화면(v 2)은 장비(g)·모은 치즈(z)를 함께 보내고 넷째 캐릭터(3)도 고를 수 있다. 예전 화면은 그대로 된다 */
+const gearOf = v => Array.isArray(v) ? v.filter(q => typeof q === 'string' && /^[a-z]{2,10}$/.test(q)).slice(0, 3) : [], chMax = ws => ws.v >= 2 ? 3 : NCH - 1;
 function send(ws, m) { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); }
 function newId() { let id; do { id = String(1000 + Math.floor(Math.random() * 9000)); } while (rooms.has(id)); return id; }
 function seatOf(r, ws) { return r.seats.indexOf(ws); }
@@ -25,13 +27,13 @@ function refOf(run) { return run.pl.findIndex(p => p.ws && !p.gone && !p.sync); 
 let zTimer = null, zTick = null;
 function zWake() { if (!zTimer && zTick) zTimer = setInterval(zTick, 5); }
 function startRun(r) {
-  const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
+  const pl = []; r.seats.forEach(ws => { if (ws) pl.push({ ws, name: ws.name, ch: ws.ch, g: ws.g, z: ws.z, cid: ws.cid, gone: false, sync: false, inp: emptyIn(), syncAt: 0 }); });
   const cr = r.carry && r.carry.stage === (r.cfg.stage | 0) ? r.carry.by : null; r.carry = null; // v1.67 앞 스테이지를 깨고 바로 다음 스테이지를 하면 목숨·체력을 이어 받는다(보너스 보상 포함)
   r.run = { f: 0, seed: (Math.random() * 2147483647) | 0, cfg: { stage: r.cfg.stage | 0, df: r.cfg.df == null ? 1 : r.cfg.df | 0, carry: cr ? pl.map(p => cr[p.cid] || null) : null }, pl, evq: [], hs: new Map(), t0: Date.now() };
   pl.forEach((p, i) => send(p.ws, startMsg(r, i, 0)));
   zWake();
 }
-function startMsg(r, me, resume) { const run = r.run; return { t: 'start', seed: run.seed, cfg: run.cfg, players: run.pl.map(p => ({ name: p.name, ch: p.ch })), me, resume: resume ? 1 : 0, f: run.f, tpf: TPF, fms: FRAME_MS }; }
+function startMsg(r, me, resume) { const run = r.run; return { t: 'start', seed: run.seed, cfg: run.cfg, players: run.pl.map(p => ({ name: p.name, ch: p.ch, g: p.g, z: p.z })), me, resume: resume ? 1 : 0, f: run.f, tpf: TPF, fms: FRAME_MS }; }
 function askSnap(r, to) { // 기준의 상태를 받아 to 번 사람에게 넘긴다(다음 묶음이 끝난 시점의 상태)
   const run = r.run, ref = refOf(run), now = Date.now(), p = run.pl[to]; if (ref < 0 || ref === to || !p || !p.ws) return false; if (now - p.syncAt < 4000) return true;
   p.syncAt = now; p.sync = true; send(run.pl[ref].ws, { t: 'snapReq', to, f: run.f + 1 }); return true;
@@ -39,7 +41,7 @@ function askSnap(r, to) { // 기준의 상태를 받아 to 번 사람에게 넘�
 function joinRun(r, ws) { // 진행 중인 방에 들어옴: 끊겼던 사람이면 제자리로, 새 사람이면 자리를 하나 더 만든다
   const run = r.run; let i = run.pl.findIndex(p => p.gone && p.cid && p.cid === ws.cid);
   if (i >= 0) { const p = run.pl[i]; p.ws = ws; p.gone = false; p.inp = emptyIn(); p.name = ws.name; run.evq.push({ k: 'back', p: i }); }
-  else { if (run.pl.length >= MAX_SEAT) return false; i = run.pl.length; run.pl.push({ ws, name: ws.name, ch: ws.ch, cid: ws.cid, gone: false, sync: true, inp: emptyIn(), syncAt: 0 }); run.evq.push({ k: 'join', p: i, name: ws.name, ch: ws.ch }); }
+  else { if (run.pl.length >= MAX_SEAT) return false; i = run.pl.length; run.pl.push({ ws, name: ws.name, ch: ws.ch, g: ws.g, z: ws.z, cid: ws.cid, gone: false, sync: true, inp: emptyIn(), syncAt: 0 }); run.evq.push({ k: 'join', p: i, name: ws.name, ch: ws.ch, g: ws.g, z: ws.z }); }
   run.pl[i].sync = true; run.pl[i].syncAt = 0; send(ws, startMsg(r, i, 1)); if (!askSnap(r, i)) { run.pl[i].sync = false; } return true;
 }
 function leaveRun(r, ws) { const run = r.run; if (!run) return; const i = run.pl.findIndex(p => p.ws === ws); if (i < 0) return; const p = run.pl[i]; p.ws = null; p.gone = true; p.sync = false; p.inp = emptyIn(); run.evq.push({ k: 'gone', p: i });
@@ -72,7 +74,7 @@ function onMsg(ws, m) {
   if (t === 'snap') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref < 0 || run.pl[ref].ws !== ws) return; const to = run.pl[int(m.to, 0, MAX_SEAT - 1, -1)]; if (!to || !to.ws || typeof m.s !== 'string' || m.s.length > SNAP_MAX) return;
     send(to.ws, { t: 'snap', f: int(m.f, 0, 1e9, 0), s: m.s }); to.sync = false; return; }
   if (t === 'end') { const r = rooms.get(ws.room), run = r && r.run; if (!run) return; const ref = refOf(run); if (ref >= 0 && run.pl[ref].ws === ws) { const c = m.carry; r.carry = null; if (c && Number.isInteger(c.stage) && Array.isArray(c.c)) { const by = {}; run.pl.forEach((p, i) => { const v = c.c[i]; if (v && p.cid) by[p.cid] = { l: int(v.l, 0, 3, 2), h: Math.max(0.01, Math.min(1, +v.h || 0)) }; }); r.carry = { stage: c.stage, by }; } endRun(r); } return; } // 기준이 "끝났다"고 하면 대기실로
-  if (t === 'hello') { ws.name = str(m.name, 10) || '빱알이'; ws.ch = int(m.ch, 0, NCH - 1, 0); ws.cid = str(m.cid, 24); return send(ws, { t: 'hi' }); }
+  if (t === 'hello') { ws.name = str(m.name, 10) || '빱알이'; ws.v = int(m.v, 0, 9, 0); ws.g = gearOf(m.g); ws.z = int(m.z, 0, 18, 0); { const c = int(m.ch, 0, chMax(ws), 0), r0 = rooms.get(ws.room); if (!r0) ws.ch = c; } ws.cid = str(m.cid, 24); return send(ws, { t: 'hi', v: 2 }); }
   if (t === 'list') return send(ws, { t: 'rooms', list: listOf() });
   if (t === 'create') {
     if (ws.room) leaveRoom(ws); if (rooms.size >= MAX_ROOMS) return send(ws, { t: 'err', m: '방이 가득 찼어요. 잠시 뒤에 다시 시도해 주세요.' });
@@ -89,7 +91,7 @@ function onMsg(ws, m) {
   }
   if (t === 'leave') { if (ws.room) leaveRoom(ws); return send(ws, { t: 'left' }); }
   const r = rooms.get(ws.room); if (!r) return; const i = seatOf(r, ws); if (i < 0) return;
-  if (t === 'ch') { if (r.run) return; const c = int(m.ch, 0, NCH - 1, 0); if (r.seats.some(s => s && s !== ws && s.ch === c)) return send(ws, { t: 'err', m: '다른 사람이 고른 캐릭터예요.' }); ws.ch = c; return pushInfo(r); }
+  if (t === 'ch') { if (r.run) return; const c = int(m.ch, 0, chMax(ws), 0); if (r.seats.some(s => s && s !== ws && s.ch === c)) return send(ws, { t: 'err', m: '다른 사람이 고른 캐릭터예요.' }); ws.ch = c; return pushInfo(r); }
   if (t === 'ready') { if (r.run) return; r.ready[i] = !!m.v; return pushInfo(r); }
   if (t === 'cfg') { if (ws !== r.host || r.run) return; if (Number.isInteger(m.stage) && m.stage >= 0 && m.stage < NSTAGE) r.cfg.stage = m.stage; if (Number.isInteger(m.df) && m.df >= 0 && m.df < NDIFF) r.cfg.df = m.df; if (typeof m.title === 'string') r.title = str(m.title, 20) || r.title; return pushInfo(r); }
   if (t === 'start') { if (ws !== r.host || r.run) return; if (r.seats.some((s, k) => s && s !== r.host && !r.ready[k])) return send(ws, { t: 'err', m: '아직 준비하지 않은 사람이 있어요.' }); startRun(r); return pushInfo(r); }
@@ -98,7 +100,7 @@ function onMsg(ws, m) {
 function attach() {
   const sw = new WebSocketServer({ noServer: true, maxPayload: 1 << 20 });
   sw.on('connection', ws => {
-    ws.room = null; ws.last = Date.now(); ws.cnt = 0; ws.name = '빱알이'; ws.ch = 0; ws.cid = '';
+    ws.room = null; ws.last = Date.now(); ws.cnt = 0; ws.name = '빱알이'; ws.ch = 0; ws.cid = ''; ws.v = 0; ws.g = []; ws.z = 0;
     ws.on('message', (raw, isBin) => { ws.last = Date.now(); if (isBin || ++ws.cnt > 160) return ws.terminate(); let m; try { m = JSON.parse(raw.toString()); } catch (e) { return; } if (!m || typeof m !== 'object') return; try { onMsg(ws, m); } catch (e) { console.error('king msg', e); } });
     ws.on('pong', () => { ws.last = Date.now(); }); ws.on('close', () => leaveRoom(ws)); ws.on('error', () => { });
   });

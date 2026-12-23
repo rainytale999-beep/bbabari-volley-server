@@ -5,19 +5,19 @@
    방: 최대 8명, 방 목록에서 골라 들어감. 빈 자리는 CPU. 경기 중에 나간 사람은 CPU가 이어받음. */
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
-let SCRIPT = null, VER = '?', NCH = 15, NMAP = 8;
+let SCRIPT = null, VER = '?', NCH = 15, NMAP = 8, MUTS = ['none'];
 function mkCtx() { const sb = { console, performance: require('perf_hooks').performance, setTimeout, clearTimeout, setInterval, clearInterval }; vm.createContext(sb); SCRIPT.runInContext(sb); return sb; }
-try { SCRIPT = new vm.Script(fs.readFileSync(path.join(__dirname, 'brawl_logic.js'), 'utf8'), { filename: 'brawl_logic.js' }); const c = mkCtx(); VER = c.NAPI.VERSION; NCH = c.NAPI.NCH; NMAP = c.NAPI.NMAP; }
+try { SCRIPT = new vm.Script(fs.readFileSync(path.join(__dirname, 'brawl_logic.js'), 'utf8'), { filename: 'brawl_logic.js' }); const c = mkCtx(); VER = c.NAPI.VERSION; NCH = c.NAPI.NCH; NMAP = c.NAPI.NMAP; MUTS = c.NAPI.MUTS || MUTS; }
 catch (e) { SCRIPT = null; console.error('brawl: 계산 코드를 읽지 못함', e && e.message); }
 const rooms = new Map(); let ridN = 0, pidN = 0, midN = 0, W = null;
-const DEF_SET = { goal: 0, n: 4, team: 0, lv: 2, map: -1, lives: 3, time: 180, items: 1, weather: 1, boss: 1 };
-const KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyZ', 'KeyX', 'KeyC', 'KeyD', 'KeyF', 'KeyA', 'KeyS', 'Space']);
+const DEF_SET = { goal: 0, n: 4, team: 0, lv: 2, map: -1, lives: 3, time: 180, items: 1, weather: 1, boss: 1, gim: 1, mut: 'none' };   /* v0.24 무대 장치·특별 규칙 */
+const KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyZ', 'KeyX', 'KeyC', 'KeyD', 'KeyF', 'KeyA', 'KeyS', 'Space', 'Digit1', 'Digit2', 'Digit3', 'Digit4']);   /* 숫자 = 말풍선(v0.24) */
 const send = (ws, m) => { if (ws && ws.readyState === 1) ws.send(typeof m === 'string' ? m : JSON.stringify(m)); };
 const int = (v, a, b, d) => { v = Math.floor(+v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
 const cleanName = v => String(v == null ? '' : v).replace(/[\u0000-\u001f<>&"']/g, '').trim().slice(0, 10) || '손님';
-function cleanSet(s, r) { const o = r.set; s = s || {}; return { n: int(s.n, Math.max(2, r.players.length), 8, o.n), team: s.team ? 1 : 0, lv: int(s.lv, 1, 3, o.lv), map: int(s.map, -1, NMAP - 1, o.map), lives: int(s.lives, 1, 5, o.lives), time: [120, 180, 300].includes(+s.time) ? +s.time : o.time, items: s.items ? 1 : 0, weather: s.weather ? 1 : 0, boss: s.boss ? 1 : 0, goal: int(s.goal, 0, 2, o.goal || 0) }; }   /* v0.21 목표 대결 */
+function cleanSet(s, r) { const o = r.set; s = s || {}; return { n: int(s.n, Math.max(2, r.players.length), 8, o.n), team: s.team ? 1 : 0, lv: int(s.lv, 1, 4, o.lv), map: int(s.map, -1, NMAP - 1, o.map), lives: int(s.lives, 1, 5, o.lives), time: [120, 180, 300].includes(+s.time) ? +s.time : o.time, items: s.items ? 1 : 0, weather: s.weather ? 1 : 0, boss: s.boss ? 1 : 0, goal: int(s.goal, 0, 2, o.goal || 0), gim: s.gim === 0 ? 0 : 1, mut: MUTS.includes(s.mut) ? s.mut : 'none' }; }   /* v0.21 목표 대결 */
 function roomList() { return [...rooms.values()].map(r => ({ id: r.id, host: (r.players.find(p => p.pid === r.host) || {}).name || '?', n: r.players.length, playing: !!r.match })); }
-function lobby(r) { const players = r.players.map(q => ({ pid: q.pid, name: q.name, ci: q.ci })); for (const p of r.players) send(p.ws, { t: 'lobby', id: r.id, host: r.host, me: p.pid, playing: !!r.match, players, set: r.set }); }
+function lobby(r) { const players = r.players.map(q => ({ pid: q.pid, name: q.name, ci: q.ci, sk: q.sk })); for (const p of r.players) send(p.ws, { t: 'lobby', id: r.id, host: r.host, me: p.pid, playing: !!r.match, players, set: r.set }); }
 function listAll() { if (!W) return; const m = JSON.stringify({ t: 'rooms', list: roomList() }); for (const ws of W.clients) if (ws.hi && !ws.room) send(ws, m); }
 function leave(ws) {
   const r = ws.room; if (!r) return; ws.room = null; const p = r.players.find(q => q.ws === ws); r.players = r.players.filter(q => q.ws !== ws);
@@ -25,11 +25,11 @@ function leave(ws) {
   if (!r.players.length) { r.match = null; r.ctx = null; rooms.delete(r.id); } else { if (r.host === (p && p.pid)) r.host = r.players[0].pid; r.set.n = Math.max(r.set.n, r.players.length); lobby(r); }
   send(ws, { t: 'left' }); listAll();
 }
-function enter(ws, r, ci) { const p = { ws, pid: ++pidN, name: ws.name, ci: int(ci, 0, NCH - 1, 0), slot: -1, ack: 0, rdy: false }; r.players.push(p); ws.room = r; r.set.n = Math.max(r.set.n, r.players.length); lobby(r); listAll(); }
+function enter(ws, r, m) { const p = { ws, pid: ++pidN, name: ws.name, ci: int(m.ci, 0, NCH - 1, 0), sk: int(m.sk, 0, 9, 0), slot: -1, ack: 0, rdy: false }; r.players.push(p); ws.room = r; r.set.n = Math.max(r.set.n, r.players.length); lobby(r); listAll(); }
 function start(r) {
   const hn = r.players.length; r.set.n = Math.max(2, r.set.n, hn); const mi = r.set.map >= 0 ? r.set.map : Math.floor(Math.random() * NMAP);
   const picked = r.players.map(p => p.ci), pool = Array.from({ length: NCH }, (_, i) => i).filter(i => !picked.includes(i)).sort(() => Math.random() - .5), cis = [], humans = [];
-  for (let i = 0; i < r.set.n; i++) { if (i < hn) { const p = r.players[i]; p.slot = i; p.ack = 0; p.rdy = false; cis.push(p.ci); humans.push({ slot: i, name: p.name }); } else cis.push(pool.length ? pool[(i - hn) % pool.length] : Math.floor(Math.random() * NCH)); }
+  for (let i = 0; i < r.set.n; i++) { if (i < hn) { const p = r.players[i]; p.slot = i; p.ack = 0; p.rdy = false; cis.push(p.ci); humans.push({ slot: i, name: p.name, sk: p.sk }); } else cis.push(pool.length ? pool[(i - hn) % pool.length] : Math.floor(Math.random() * NCH)); }
   r.ctx = mkCtx(); r.mid = ++midN; r.ctx.NAPI.start(Object.assign({ dim: 0 }, r.set), mi, cis, humans, r.mid);
   r.match = { acc: 0, last: Date.now(), sent: 0, t0: Date.now(), go: false };
   for (const p of r.players) send(p.ws, { t: 'start', mid: r.mid, set: r.set, map: mi, cis, humans, you: p.slot });
@@ -59,13 +59,13 @@ function onMsg(ws, m) {
   const r = ws.room, p = r && r.players.find(q => q.ws === ws);
   if (m.t === 'k') { if (!r || !r.match || !p || p.slot < 0 || !KEYS.has(m.k)) return; p.ack = int(m.s, 0, 1e9, p.ack); try { r.ctx.NAPI.key(p.slot, m.k, m.d ? 1 : 0); } catch (e) { console.error('brawl key', e); } return; }
   if (m.t === 'list') return send(ws, { t: 'rooms', list: roomList() });
-  if (m.t === 'create') { if (r) return; if (rooms.size >= 30) return send(ws, { t: 'err', s: '방이 너무 많아요. 잠시 뒤에 다시 해 주세요' }); const nr = { id: 'r' + (++ridN), host: 0, players: [], set: Object.assign({}, DEF_SET), match: null, ctx: null, mid: 0 }; rooms.set(nr.id, nr); enter(ws, nr, m.ci); nr.host = nr.players[0].pid; lobby(nr); listAll(); return; }
-  if (m.t === 'join') { if (r) return; const jr = rooms.get(String(m.id)); if (!jr) return send(ws, { t: 'err', s: '방이 없어졌어요' }); if (jr.match) return send(ws, { t: 'err', s: '경기 중인 방이에요. 끝나면 들어갈 수 있어요' }); if (jr.players.length >= 8) return send(ws, { t: 'err', s: '방이 가득 찼어요' }); return enter(ws, jr, m.ci); }
+  if (m.t === 'create') { if (r) return; if (rooms.size >= 30) return send(ws, { t: 'err', s: '방이 너무 많아요. 잠시 뒤에 다시 해 주세요' }); const nr = { id: 'r' + (++ridN), host: 0, players: [], set: Object.assign({}, DEF_SET), match: null, ctx: null, mid: 0 }; rooms.set(nr.id, nr); enter(ws, nr, m); nr.host = nr.players[0].pid; lobby(nr); listAll(); return; }
+  if (m.t === 'join') { if (r) return; const jr = rooms.get(String(m.id)); if (!jr) return send(ws, { t: 'err', s: '방이 없어졌어요' }); if (jr.match) return send(ws, { t: 'err', s: '경기 중인 방이에요. 끝나면 들어갈 수 있어요' }); if (jr.players.length >= 8) return send(ws, { t: 'err', s: '방이 가득 찼어요' }); return enter(ws, jr, m); }
   if (!r || !p) return;
   if (m.t === 'leave') return leave(ws);
   if (m.t === 'rdy') { if (r.match && +m.i === r.mid) p.rdy = true; return; }
   if (r.match) return;
-  if (m.t === 'pick') { p.ci = int(m.ci, 0, NCH - 1, p.ci); return lobby(r); }
+  if (m.t === 'pick') { p.ci = int(m.ci, 0, NCH - 1, p.ci); p.sk = int(m.sk, 0, 9, 0); return lobby(r); }
   if (m.t === 'set') { if (p.pid !== r.host) return; r.set = cleanSet(m.set, r); return lobby(r); }
   if (m.t === 'start') { if (p.pid !== r.host) return; return start(r); }
 }

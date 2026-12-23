@@ -20,75 +20,100 @@ const K = { L: 1, R: 2, U: 4, D: 8, A: 16, S: 32, X: 64, I: 128 }; // I: 아이�
 
 const CHARS = [
   { id: 'bbabjji', name: '빱찌', title: '치즈 도둑 아이돌', spd: 4, jmp: 3.5, pow: 2.5, tec: 3.5, gut: 2.5, type: 'instant', sup: 'ufo',
-    supName: '빱알이 우주선 호출', supDesc: '빱알이 우주선이 날아와 공을 납치한다. 상대 코트 위에서 "어디 떨굴까~" 하고 약 올리다가 냅다 수직 투하. 깔리면 납작해진다. 돌아가는 길에 상대 통장(필살 게이지)도 털어 간다. 떨어질 자리에서 나이스로 받아 내면 우주선이 폭파돼 3점 동안 필살기를 못 쓴다.',
-    pasName: '바둥바둥', pasDesc: '넘어져도 금방 일어난다. 넘어진 채 바둥거리는 발에 공이 맞으면 가끔 그게 또 리시브가 된다.' },
+    supName: '빱알이 우주선 호출', supDesc: '빱알이 우주선이 날아와 공을 낚아채요. 상대 코트 위에서 "어디 떨굴까~" 하고 약을 올리다가 그대로 내리꽂아요. 깔리면 납작해지고, 돌아가는 길에 상대 필살기 게이지도 빼앗아 가요. 떨어질 자리에서 나이스로 받아 내면 우주선이 터져서 3점 동안 필살기를 못 써요.',
+    pasName: '바둥바둥', pasDesc: '넘어져도 금방 일어나요. 넘어진 채 바둥거리던 발에 공이 맞아 리시브가 될 때도 있어요.' },
   { id: 'goseum', name: '고슴도치', title: '빱알이 대장', spd: 2.5, jmp: 3, pow: 4.5, tec: 2.5, gut: 3, type: 'spike', sup: 'thorn',
-    supName: '엉덩이 추적 가시공', supDesc: '공에 가시와 성난 눈썹이 돋아나 가장 가까운 상대의 엉덩이를 끝까지 쫓아간다. 찔리면 "앗 따가!" 하며 엉덩이를 잡고 폴짝폴짝. 상대 바닥에도 가시가 깔린다(2점 동안).',
-    pasName: '대장의 가시 장벽', pasDesc: '블로킹 범위가 넓고, 막은 공이 더 세게 튕겨 나간다.' },
-  { id: 'barcode', name: '바코드', title: '걸어다니는 계산대', spd: 3, jmp: 2.5, pow: 3, tec: 5, gut: 3, type: 'spike', sup: 'bogo',
-    supName: '삑! 2+1 행사', supDesc: '공이 세 개로 늘어난다. 진짜는 하나, 나머지 둘은 사은품 두루마리 휴지. 휴지를 받은 사람은 민망해서 굳는다. "행사 종료되었습니다."',
-    pasName: '정밀 스캔', pasDesc: '토스와 리시브가 빗나가지 않는다. 우리 코트 낙하 지점에는 "여기!" 가격표까지 붙는다.' },
+    supName: '엉덩이 추적 가시공', supDesc: '공에 가시와 성난 눈썹이 돋아나 가장 가까운 상대의 엉덩이를 끝까지 쫓아가요. 찔리면 "앗 따가!" 하며 엉덩이를 잡고 폴짝폴짝 뛰어요. 상대 바닥에도 2점 동안 가시가 깔려요.',
+    pasName: '대장의 가시 장벽', pasDesc: '블로킹 범위가 넓고 막은 공이 더 세게 튕겨 나가요.' },
+  { id: 'barcode', name: '바코드', title: '걸어 다니는 계산대', spd: 3, jmp: 2.5, pow: 3, tec: 5, gut: 3, type: 'spike', sup: 'bogo',
+    supName: '삑! 2+1 행사', supDesc: '공이 세 개로 늘어나요. 진짜는 하나고, 나머지 둘은 사은품으로 딸려 온 두루마리 휴지예요. 휴지를 받은 사람은 민망해서 굳어 버려요.',
+    pasName: '정밀 스캔', pasDesc: '토스와 리시브가 빗나가지 않아요. 우리 코트에 공이 떨어질 곳에는 "여기!"라고 적힌 가격표가 붙어요.' },
   { id: 'sene', name: '세네', title: '안테나 서너 개', spd: 4.5, jmp: 3, pow: 2.5, tec: 4, gut: 2.5, type: 'instant', sup: 'puppet',
-    supName: '리모컨 해킹', supDesc: '안테나로 상대 전원을 1점 동안 해킹한다. 상대는 세네가 움직이는 대로 거울처럼 따라 움직일 수밖에 없다. 세네가 점프하면 다 같이 점프한다. (당한 쪽은 ← →를 번갈아 빠르게 누르면 풀린다)',
-    pasName: '더듬이 감지', pasDesc: '다이빙 리시브 거리가 길다.' },
+    supName: '리모컨 해킹', supDesc: '안테나로 상대를 모두 해킹해요. 이번 점수가 날 때까지 상대는 세네가 움직이는 대로 거울처럼 따라 움직이고, 세네가 점프하면 다 같이 점프해요. (당한 쪽은 ← →를 번갈아 빠르게 누르면 풀려요)',
+    pasName: '더듬이 감지', pasDesc: '다이빙 리시브가 더 멀리 나가요.' },
   { id: 'dalgareum', name: '달가름', title: '문워크 장인', spd: 3, jmp: 4.5, pow: 3.5, tec: 3.5, gut: 2.5, type: 'instant', sup: 'float',
-    supName: '달나라 관광', supDesc: '달을 반으로 쩍 갈라 상대 코트의 중력을 꺼 버린다. 상대 전원이 둥실 떠올라 허우적대고, 끝나면 엉덩방아를 찧는다. (당한 쪽은 ← →를 번갈아 빠르게 누르면 일찍 내려온다)',
-    pasName: '저중력 체질', pasDesc: '점프가 높고 체공 시간이 길다. 착지한 뒤 잠깐 빨라진다.' },
-  { id: 'jiae', name: '지애수이시보', title: '리본 체조 국가대표(자칭)', spd: 3, jmp: 4, pow: 2, tec: 4, gut: 3, type: 'instant', sup: 'wrap',
-    supName: '돌돌말이 김밥', supDesc: '리본으로 공 근처의 상대 둘을 김밥처럼 돌돌 만다. 말린 상대는 통통 튀는 것 말고는 아무것도 못 한다. (1:1이면 한 줄)',
-    pasName: '리본 리치', pasDesc: '리시브·토스가 닿는 범위가 넓다.' },
+    supName: '달나라 관광', supDesc: '달을 반으로 쩍 갈라 상대 코트의 중력을 꺼 버려요. 상대는 모두 둥실 떠올라 허우적대다가, 끝나면 엉덩방아를 찧어요. (당한 쪽은 ← →를 번갈아 빠르게 누르면 일찍 내려와요)',
+    pasName: '달나라 체질', pasDesc: '높이 뛰고 오래 떠 있어요. 착지하면 잠깐 빨라져요.' },
+  { id: 'jiae', name: '지애수이시보', title: '자칭 리본 체조 국가대표', spd: 3, jmp: 4, pow: 2, tec: 4, gut: 3, type: 'instant', sup: 'wrap',
+    supName: '돌돌말이 김밥', supDesc: '리본으로 공 가까이 있는 상대 둘을 김밥처럼 돌돌 말아요. 말린 상대는 통통 뛰는 것 말고는 아무것도 못 해요. (1:1에서는 한 명)',
+    pasName: '기다란 리본', pasDesc: '리시브와 토스가 닿는 범위가 넓어요.' },
   { id: 'bami', name: '밤이도', title: '밤송이 헬멧', spd: 2, jmp: 2.5, pow: 4, tec: 3, gut: 4, type: 'spike', sup: 'hot',
-    supName: '군밤 폭탄 돌리기', supDesc: '공이 심지 달린 군밤 폭탄이 된다. 3초 뒤 터지는데, 터질 때 공이 있는 쪽 코트 전원이 새까맣게 그을려 날아간다. 우리 쪽으로 돌아오면 우리가 터진다.',
-    pasName: '밤송이 헤딩', pasDesc: '강한 공을 머리로 맞아도 안 넘어진다. 오히려 머리로 받는 게 더 정확하다.' },
+    supName: '군밤 폭탄 돌리기', supDesc: '공이 심지 달린 군밤 폭탄으로 변해 3초 뒤에 터져요. 터질 때 공이 있는 쪽 선수들은 모두 새까맣게 그을려 날아가요. 우리 쪽으로 돌아오면 우리가 날아가요.',
+    pasName: '밤송이 헤딩', pasDesc: '강한 공을 머리에 맞아도 넘어지지 않아요. 오히려 머리로 받을 때 더 정확해요.' },
   { id: 'mandu', name: '만두의코고는소리', title: '자면서 배구하는 만두', spd: 2, jmp: 2.5, pow: 4.5, tec: 3, gut: 4, type: 'instant', sup: 'snore',
-    supName: '드르렁 자장가', supDesc: '코 고는 소리로 상대 전원을 재운다. 공에 맞으면 콧물 풍선이 터지며 깬다. 문제는 본인도 잠깐 잔다는 것.',
-    pasName: '낮잠 충전', pasDesc: '가만히 서 있으면 필살 게이지가 저절로 찬다.' },
-  { id: 'iseu', name: '이스', title: '머리 위의 각얼음', spd: 3.5, jmp: 3.5, pow: 3, tec: 3.5, gut: 2.5, type: 'spike', sup: 'ice',
-    supName: '꽁꽁 스파이크', supDesc: '얼음공 발사. 받은 사람은 얼음 동상이 되어 컬링 스톤처럼 미끄러져 가고, 상대 코트 바닥은 빙판이 된다.',
-    pasName: '쿨한 성격', pasDesc: '스턴·넘어짐 같은 상태 이상이 절반만 지속된다.' },
+    supName: '드르렁 자장가', supDesc: '코 고는 소리로 상대를 모두 재워요. 공에 맞으면 콧물 풍선이 터지면서 깨어나요. 문제는 자기도 잠깐 잠든다는 거예요.',
+    pasName: '낮잠 충전', pasDesc: '가만히 서 있으면 필살기 게이지가 저절로 차요.' },
+  { id: 'iseu', name: '이스', title: '머리 위 각얼음', spd: 3.5, jmp: 3.5, pow: 3, tec: 3.5, gut: 2.5, type: 'spike', sup: 'ice',
+    supName: '꽁꽁 스파이크', supDesc: '얼음공을 때려요. 받은 사람은 얼음 동상이 되어 컬링 스톤처럼 미끄러져 가고, 상대 코트는 빙판이 돼요.',
+    pasName: '쿨한 성격', pasDesc: '기절하거나 넘어졌을 때 두 배 빨리 회복해요.' },
   // v0.38 신규 6명 (능력치 합 16)
   { id: 'chiwa', name: '만두', title: '덜덜 떠는 치와와', spd: 4.5, jmp: 4, pow: 2.5, tec: 3, gut: 3, type: 'instant', sup: 'giant',
-    supName: '거대 치와와 멍멍 펀치', supDesc: '펑! 하고 거대 치와와로 변신(12초). 몸이 커지고 더 빠르고 높이 뛴다. 짖을 때마다 화면이 흔들리고, 이때 스파이크는 받는 사람을 쓰러뜨리는 앞발 스파이크. 끝나면 "깨갱…" 하고 더 작게 쪼그라들어 덜덜 떤다.',
-    pasName: '덜덜 꼬마', pasDesc: '몸집이 작아 강한 공에 몸으로 맞는 판정이 작다.' },
-  { id: 'mungbek', name: '멍베크', title: '흙땅콩 시바 모자', spd: 3.5, jmp: 3, pow: 3, tec: 3.5, gut: 3, type: 'instant', sup: 'net',
-    supName: '춤추는 네트', supDesc: '네트에 눈·입·다리가 생겨 자리를 옮긴다. 우리가 토스하면 네트가 공 뒤로 달려가 공이 상대 코트에 떨어지고, 상대가 넘기려는 공은 네트가 마중 나가 막는다. (한 번 쓰면 끝, 최대 12초)',
-    pasName: '킁킁 추적', pasDesc: '상대가 넘긴 공을 쫓을 때 12% 빨라진다.' },
+    supName: '거대 치와와 멍멍 펀치', supDesc: '펑! 하고 12초 동안 거대 치와와로 변신해요. 몸이 커지고 더 빨리 달리며 더 높이 뛰어요. 짖을 때마다 화면이 흔들리고, 앞발 스파이크를 받은 사람은 쓰러져요. 끝나면 더 작게 쪼그라들어 덜덜 떨어요.',
+    pasName: '쪼꼬미 몸집', pasDesc: '몸집이 작아서 강한 공에 덜 맞아요.' },
+  { id: 'mungbek', name: '멍베크', title: '땅콩 지킴이', spd: 3.5, jmp: 3, pow: 3, tec: 3.5, gut: 3, type: 'instant', sup: 'net',
+    supName: '춤추는 네트', supDesc: '네트에 눈, 입, 다리가 생겨 돌아다녀요. 우리가 토스하면 네트가 공 뒤로 달려가 공을 상대 코트로 넘겨 주고, 상대가 넘기려는 공은 마중 나가 막아요. (한 번 쓰면 끝, 최대 12초)',
+    pasName: '킁킁 추적', pasDesc: '상대가 넘긴 공을 쫓아갈 때 12% 빨라져요.' },
   { id: 'midwae', name: '미돼', title: '엄마 껌딱지 돼지', spd: 2.5, jmp: 2.5, pow: 4, tec: 2.5, gut: 4.5, type: 'spike', sup: 'mom',
-    supName: '엄마 돼지 출동', supDesc: '"엄마아~!" 하고 공을 살짝 넘기면, 상대 코트 뒤 땅에서 파마머리 엄마 돼지가 솟아올라 "누가 우리 애 울렸어!" 하며 상대 코트 앞쪽으로 강스파이크.',
-    pasName: '꿀꿀 저금통', pasDesc: '우리 팀이 점수를 낼 때마다 필살 게이지가 더 찬다.' },
+    supName: '엄마 돼지 출동', supDesc: '"엄마아~!" 하고 공을 살짝 넘기면 상대 코트 뒤 땅속에서 파마머리 엄마 돼지가 솟아올라요. "누가 우리 애 울렸어!" 하며 상대 코트 앞쪽에 강스파이크를 꽂아요.',
+    pasName: '꿀꿀 저금통', pasDesc: '우리 팀이 득점할 때마다 필살기 게이지가 더 차요.' },
   { id: 'banban', name: '반반', title: '흑백 반쪽 백작', spd: 3, jmp: 3, pow: 3.5, tec: 3.5, gut: 3, type: 'instant', sup: 'half',
-    supName: '반띵 저주', supDesc: '흑백 소용돌이로 8초 동안 상대 전원의 크기·속도·점프·손 닿는 거리·스파이크 힘을 모두 절반으로. 목소리도 "삐약".',
-    pasName: '흑백 교대', pasDesc: '서브할 때마다 흰색(리시브 정확도↑)과 검은색(스파이크 힘↑)이 번갈아 바뀐다.' },
+    supName: '반띵 저주', supDesc: '흑백 소용돌이가 8초 동안 상대 모두의 크기, 속도, 점프, 리시브 범위, 스파이크 힘을 절반으로 줄여요. 목소리까지 "삐약" 하고 작아져요.',
+    pasName: '흑백 교대', pasDesc: '서브할 때마다 흰색(더 정확한 리시브)과 검은색(더 센 스파이크)이 번갈아 바뀌어요.' },
   { id: 'snurse', name: '스너스', title: '응급실 에이스', spd: 3, jmp: 3, pow: 2, tec: 4, gut: 4, type: 'instant', sup: 'heal',
-    supName: '링거 대잔치', supDesc: '거대 주사기가 "뿅!" 날아와 우리 편 전원 체력 가득, 다른 우리 편 필살 게이지 절반 충전(본인은 0%), 상대편의 필살기 게이지 조금 감소, 3초 동안 "기운 펄펄!" 빨라진다.',
-    pasName: '응급처치', pasDesc: '근처 우리 편이 넘어지면 빨리 일어난다. 랠리 사이 체력 회복 2배. 리시브가 닿는 범위가 조금 넓다.' },
+    supName: '링거 대잔치', supDesc: '거대한 주사기가 "뿅!" 하고 날아와 우리 팀 체력을 가득 채우고, 동료의 필살기 게이지를 절반 채워요(내 게이지는 안 차요). 상대 게이지는 조금 줄고, 우리 팀은 3초 동안 빨라져요.',
+    pasName: '응급처치', pasDesc: '근처에서 동료가 넘어지면 빨리 일으켜요. 랠리 사이에 체력이 두 배로 회복되고 리시브가 닿는 범위도 조금 넓어요.' },
   { id: 'darai', name: '다라이트', title: '고무 대야 수비대장', spd: 2.5, jmp: 3, pow: 2.5, tec: 3, gut: 4.5, type: 'instant', sup: 'basin',
-    supName: '고무 다라이 철벽', supDesc: '고무 다라이가 숨어서 기다리다가, 상대 공이 네트를 넘어오면(스파이크·서브·살짝 넘긴 공 모두) 휙 날아와 "퉁!" 하고 1번 무조건 막는다. 막은 다라이는 튕겨 나가 사라진다(20초 안에 공격이 없으면 그냥 사라짐).',
-    pasName: '튼튼 다라이', pasDesc: '강한 공에 맞아도 넘어지지 않고 "텅!" 하며 잠깐 멈칫한다.' },
+    supName: '고무 다라이 철벽', supDesc: '고무 다라이가 숨어서 기다리다가, 상대가 넘긴 공이 네트를 넘어오면 휙 날아와 "퉁!" 하고 한 번 막아 줘요. 서브, 스파이크, 살짝 넘긴 공을 가리지 않아요. 20초 안에 공이 안 넘어오면 그냥 사라져요.',
+    pasName: '튼튼한 다라이', pasDesc: '강한 공에 맞아도 넘어지지 않고 "텅!" 하며 잠깐 멈칫하기만 해요.' },
+  // v2.50 신규 6명 (능력치 합 16)
+  { id: 'benihu', name: '베니후', title: '빨간 부채 도사', spd: 4, jmp: 3.5, pow: 3.5, tec: 3, gut: 2, type: 'spike', sup: 'gust',
+    supName: '붉은 회오리 후~', supDesc: '부채로 "후~" 하고 부치면 공이 붉은 회오리를 두르고 좌우로 휘청거리며 날아가요. 어설프게 받으면 회오리에 말려 빙글빙글 날아가고, 옆에 있던 동료까지 휩쓸려요.',
+    pasName: '맞바람 부채', pasDesc: '상대가 세게 친 공이 넘어오면 맞바람이 불어 24% 느려져요.' },
+  { id: 'bbang', name: '빵먹고놀자', title: '하루 다섯 끼 빵돌이', spd: 2.5, jmp: 3, pow: 3, tec: 3.5, gut: 4, type: 'instant', sup: 'bread',
+    supName: '갓 구운 빵 나왔습니다', supDesc: '상대 코트 구석에 갓 구운 빵이 나타나요. 냄새에 홀린 상대는 공도 까맣게 잊고 빵을 먹으러 가요. (당한 쪽은 ← →를 번갈아 빠르게 누르면 정신을 차려요)',
+    pasName: '빵심', pasDesc: '체력이 30% 덜 닳고 지쳐도 능력치가 절반만 떨어져요.' },
+  { id: 'chiyak', name: '치약칫솔', title: '3분 양치 전도사', spd: 4, jmp: 3, pow: 2.5, tec: 3.5, gut: 3, type: 'instant', sup: 'scrub',
+    supName: '치카치카 대청소', supDesc: '거대한 칫솔이 상대 코트를 네트부터 끝선까지 쓱싹 밀어 버려요. 밀려난 상대는 미끄러져 넘어지고 코트는 7초 동안 미끌미끌한 거품 바닥이 돼요.',
+    pasName: '상쾌한 발걸음', pasDesc: '나이스로 리시브하거나 토스하면 3초 동안 18% 빨라져요.' },
+  { id: 'gidarim', name: '기나긴기다림', title: '번호표 9999번 손님', spd: 2.5, jmp: 3.5, pow: 3.5, tec: 3.5, gut: 3, type: 'spike', sup: 'wait',
+    supName: '잠시만 기다려 주세요', supDesc: '때린 공이 네트 위에서 "잠시만 기다려 주세요" 하고 멈춰요. 상대가 하염없이 기다리는 사이 "띵동!" 하고 가장 빈 곳에 꽂혀요.',
+    pasName: '대기만성', pasDesc: '랠리가 길어질수록 점점 빨라지고 스파이크도 세져요(최대 16%).' },
+  { id: 'prurose', name: '프르로세', title: '파란 장미 가문의 막내', spd: 3, jmp: 4, pow: 3, tec: 4, gut: 2, type: 'instant', sup: 'rose',
+    supName: '기적의 파란 장미', supDesc: '우리 코트에 파란 장미가 숨어서 피어요. 바닥에 떨어지려는 공을 꽃잎이 다시 띄워 줘요. 파란 장미의 꽃말은 "기적"이에요. (20초, 두 번까지)',
+    pasName: '우아한 조준', pasDesc: '스파이크가 코트 밖으로 나가지 않고 노린 곳에 더 정확하게 꽂혀요.' },
+  { id: 'jisehan', name: '지세한', title: '지나치게 세세한 박사', spd: 3.5, jmp: 3, pow: 3, tec: 4, gut: 2.5, type: 'instant', sup: 'plan',
+    supName: '지나치게 자세한 작전', supDesc: '줄자로 잰 작전 지도를 쫙 펼쳐요. 15초 동안 우리 팀의 리시브와 토스가 모두 나이스가 되고, 더 빠르고 세져요. 강한 공에 맞아도 계산한 대로 튕겨 내요. 1:1에서는 효과가 더 커요.',
+    pasName: '오차 0.1mm', pasDesc: '나이스로 인정되는 타이밍이 45% 더 넉넉해요.' },
 ];
 const STAGES = [
-  { id: 'beach', tip: '모래가 푹신해서 다이빙 후 금방 일어나요. 가끔 파도에 젖으면 느려져요.', name: '백사장', g: 1, desc: '기본 코트. 모래가 푹신해서 다이빙 후 금방 일어난다.' },
-  { id: 'gym', tip: '천장이 낮아서 높이 띄운 공이 천장·벽에 튕겨요.', name: '실내경기장', g: 1, ceil: 120, desc: '천장이 낮다. 높이 띄운 공이 천장과 벽에 팅팅 튕긴다.' },
-  { id: 'planet', tip: '중력이 약해서 높이 뛰고 공도 천천히 떨어져요. 가끔 무중력 돌풍이 불어요.', name: '외계의 별', g: 0.74, desc: '치즈별은 저중력. 높이 뛰고 공도 천천히 떨어진다.' },
-  { id: 'river', tip: '서브 때마다 불어오는 방향이 바뀌는 바람이 공을 밀어내요.', name: '강변', g: 1, windy: 1, desc: '강바람이 분다. 서브 때마다 풍향이 바뀌니 풍향계를 볼 것.' },
-  { id: 'snow', tip: '눈밭이라 미끄러워요. 멈출 때 주르륵 밀리고 다이빙이 멀리 나가요.', name: '눈마을', g: 1, slip: 1, desc: '눈밭이라 미끄럽다. 멈출 때 주르륵 밀리고 다이빙이 멀리 나간다.' },
-  { id: 'market', tip: '아이템이 훨씬 자주 나와요. 가끔 떨이 세일로 두 개가 한꺼번에!', name: '야시장', g: 1, fest: 1, desc: '축제의 밤. 아이템이 훨씬 자주 나온다.' },
-  { id: 'bath', tip: '가끔 수증기가 코트를 가려요. 젖은 타일이라 살짝 미끄러워요.', name: '목욕탕', g: 1, wet: 1, steam: 1, desc: '대중목욕탕. 가끔 수증기가 코트를 가리고, 젖은 타일이라 살짝 미끄럽다.' },
-  { id: 'roof', tip: '가끔 비둘기가 날아와 공을 쳐서 방향을 바꿔 놓아요.', name: '옥상', g: 1, pigeon: 1, desc: '노을 지는 옥상. 가끔 비둘기가 날아와 공을 "퍽!" 친다.' },
-  { id: 'candy', tip: '말랑한 젤리 바닥이라 점프가 더 높아요.', name: '과자 나라', g: 1, jelly: 1, desc: '젤리 바닥이라 점프가 높고 통통 튄다.' },
-  { id: 'volcano', tip: '화산이 쿠웅! 하면 군고구마가 떨어져요. 바닥 그림자를 피하세요.', name: '화산섬', g: 1, quake: 1, desc: '가끔 화산이 쿠웅! 하늘에서 군고구마가 떨어진다. 그림자를 피할 것.' },
+  { id: 'beach', tip: '모래가 푹신해서 다이빙한 뒤에 금방 일어나요. 가끔 파도에 젖으면 느려져요.', name: '백사장', g: 1, desc: '기본 코트예요. 모래가 푹신해서 다이빙한 뒤에 금방 일어나요.' },
+  { id: 'gym', tip: '천장이 낮아서 높이 띄운 공이 천장과 벽에 튕겨요.', name: '실내경기장', g: 1, ceil: 120, desc: '천장이 낮아요. 높이 띄운 공이 천장과 벽에 맞고 튕겨 나와요.' },
+  { id: 'planet', tip: '중력이 약해서 높이 뛰고 공도 천천히 떨어져요. 가끔 무중력 돌풍이 불어요.', name: '외계의 별', g: 0.74, desc: '중력이 약한 별이에요. 높이 뛰고 공도 천천히 떨어져요.' },
+  { id: 'river', tip: '바람이 공을 밀어내요. 바람 방향은 서브할 때마다 바뀌어요.', name: '강변', g: 1, windy: 1, desc: '강바람이 불어요. 서브할 때마다 바람 방향이 바뀌니 풍향계를 보세요.' },
+  { id: 'snow', tip: '눈밭이라 미끄러워요. 멈출 때 주르륵 밀리지만 다이빙은 더 멀리 나가요.', name: '눈마을', g: 1, slip: 1, desc: '눈밭이라 미끄러워요. 멈출 때 주르륵 밀리지만 다이빙은 더 멀리 나가요.' },
+  { id: 'market', tip: '아이템이 훨씬 자주 나와요. 가끔 떨이 세일로 두 개가 한꺼번에 나와요.', name: '야시장', g: 1, fest: 1, desc: '축제가 열린 밤이에요. 아이템이 훨씬 자주 나와요.' },
+  { id: 'bath', tip: '가끔 수증기가 코트를 가려요. 타일이 젖어 있어서 살짝 미끄러워요.', name: '목욕탕', g: 1, wet: 1, steam: 1, desc: '동네 목욕탕이에요. 가끔 수증기가 코트를 가리고, 타일이 젖어 있어서 살짝 미끄러워요.' },
+  { id: 'roof', tip: '가끔 비둘기가 날아와 공을 쳐서 방향을 바꿔 놓아요.', name: '옥상', g: 1, pigeon: 1, desc: '노을이 지는 옥상이에요. 가끔 비둘기가 날아와 공을 쳐요.' },
+  { id: 'candy', tip: '말랑한 젤리 바닥이라 더 높이 뛸 수 있어요.', name: '과자 나라', g: 1, jelly: 1, desc: '젤리 바닥이라 더 높이 뛰고 통통 튀어요.' },
+  { id: 'volcano', tip: '화산이 터지면 군고구마가 떨어져요. 바닥의 그림자를 피하세요.', name: '화산섬', g: 1, quake: 1, desc: '가끔 화산이 터져서 하늘에서 군고구마가 떨어져요. 그림자를 피하세요.' },
 ];
 const ITEMS = [
-  { id: 'cheese', name: '치즈', desc: '내 필살기 게이지 +50' }, // v0.51 아이템 리뉴얼: 바닥에서 주워 원할 때(F) 사용
-  { id: 'big', name: '거대화 우유', desc: '8초 동안 내가 커진다(블로킹·스파이크 강해짐)' },
-  { id: 'fast', name: '번개 신발', desc: '6초 동안 우리 팀 전원 아주 빨라짐' },
-  { id: 'mini', name: '꼬꼬마 버섯', desc: '6초 동안 상대 전원이 작아진다' },
-  { id: 'banana', name: '바나나', desc: '상대 코트에 바나나 껍질 4개 투척' },
-  { id: 'balloon', name: '풍선공', desc: '4초 동안 공이 둥실둥실 느려진다(수비용)' },
-  { id: 'heal', name: '체력 도시락', desc: '우리 팀 체력 +60, 넘어진 사람 바로 일어남' },
+  { id: 'cheese', name: '치즈', desc: '내 필살기 게이지가 40 차요' }, // v0.51 아이템 리뉴얼: 바닥에서 주워 원할 때(F) 사용
+  { id: 'big', name: '거대화 우유', desc: '12초 동안 몸이 커져서 스파이크가 세지고, 강한 공도 배로 튕겨 내요' },
+  { id: 'fast', name: '번개 신발', desc: '9초 동안 우리 팀이 모두 빨라지고 지치지 않아요' },
+  { id: 'mini', name: '꼬꼬마 버섯', desc: '6초 동안 상대 팀이 모두 작아져요' },
+  { id: 'banana', name: '바나나', desc: '상대 코트에 바나나 껍질 세 개를 던져요' },
+  { id: 'balloon', name: '풍선공', desc: '4초 동안 공이 풍선처럼 천천히 날아가요' },
+  { id: 'heal', name: '체력 도시락', desc: '우리 팀 체력이 60 차고, 넘어진 사람도 바로 일어나요' },
+  { id: 'glove', name: '자석 장갑', desc: '8초 동안 우리 팀의 리시브 범위가 25% 넓어져요' }, // v2.52
+  { id: 'spring', name: '용수철 신발', desc: '12초 동안 우리 팀이 더 높이 뛰고 스파이크도 세져요' },
+  { id: 'hammer', name: '뿅망치', desc: '공 가까이 있는 상대 한 명이 어질어질해져요' },
+  { id: 'wheel', name: '구르는 치즈', desc: '커다란 치즈가 상대 코트를 굴러갔다가 돌아와요' }, // v2.53
+  { id: 'hole', name: '두더지 삽', desc: '땅굴을 파고 가서 공이 떨어질 자리에서 솟아올라요' },
+  { id: 'lift', name: '쑥쑥 네트', desc: '8초 동안 상대가 칠 때만 네트가 쑥 올라가요' },
 ];
 // v0.45 필살기 상성(가위바위보): 수비형 > 공격형 > 방해형 > 수비형. 상대 컷인 중에 D로 맞받으면 '필살기 대결'
-const SCAT = { goseum: 'atk', barcode: 'atk', bami: 'atk', iseu: 'atk', midwae: 'atk', sene: 'dis', dalgareum: 'dis', jiae: 'dis', mandu: 'dis', banban: 'dis', bbabjji: 'def', chiwa: 'def', mungbek: 'def', snurse: 'def', darai: 'def' };
+const SCAT = { goseum: 'atk', barcode: 'atk', bami: 'atk', iseu: 'atk', midwae: 'atk', sene: 'dis', dalgareum: 'dis', jiae: 'dis', mandu: 'dis', banban: 'dis', bbabjji: 'def', chiwa: 'def', mungbek: 'def', snurse: 'def', darai: 'def', benihu: 'atk', gidarim: 'atk', bbang: 'dis', chiyak: 'dis', prurose: 'def', jisehan: 'def' };
 const CATN = { atk: '공격형', dis: '방해형', def: '수비형' }, BEATS = { def: 'atk', atk: 'dis', dis: 'def' };
 for (const c of CHARS) c.cat = SCAT[c.id];
 const DIFFS = {
@@ -102,9 +127,9 @@ const SPK_CHG = 0.72, SPK_HOLD = 0.5, SPK_POW = 1.0; // v1.16 강스파이크 �
 const RCV_K = 0.9; // v1.16 사람의 리시브(상대 공 받기) 손 닿는 거리 10% 줄임(모든 난이도)
 const AIR_K = 0.8, AIR_R = 250, AIR_ZK = 0.55, AIR_LEAD = 0.13, /* v1.39 스파이크 점프 때 공 쪽으로 더 잘 따라감(전: 0.62·215, 앞뒤 0.3, 앞서 보기 0.1초) */ DEP_K = 0.29, DEP_R = 150, DEP_AIR = 0.34, DIV_K = 0.5; // v1.31 리시브·스파이크 자동 이동 살짝 더(전: 0.55·200, 깊이 0.25·140·공중 0.3) // v1.22 자동 따라가기 더 약하게(공중 앞뒤 끌기는 ak의 30%; v1.21: 공중 0.8·260, 깊이 0.5·190·공중 0.65 / v1.20: 1.0·320, 0.62·230·0.8, 다이빙은 공 쪽으로 100%)
 const CTRLS = { // 조작 난이도
-  easy: { name: '쉬움', desc: '공 근처에서 자리 자동 맞춤 · 판정 넉넉 · 꾹 누르고 있으면 알아서 스파이크 · 버튼 안내 · 대신 속도·점프·공 세기 같은 성능이 5% 낮음', zk: 0.55, reach: 1.14, assist: 1.3, perf: 0.12, auto: true, buf: 0.18, mag: 0.5 } /* v2.05 mag: 공이 떨어질 자리 근처에서 좌우 키를 놓으면 좌우도 저절로 맞춰 줌(모바일 조작 보조) */ /* v1.16 perf 0.15→0.12, buf 0.22→0.18 */,
-  normal: { name: '보통', desc: '깊이 자동 맞춤 · 버튼 안내. 스파이크 타이밍은 직접 맞춘다', zk: 0.63, reach: 1.05, assist: 1.12, perf: 0.08, auto: false, buf: 0.14 } /* v1.16 perf 0.1→0.08, buf 0.18→0.14 */, // v0.23: 조금 쉽게(전: zk 0.68, reach 1, assist 1, perf 0.075, buf 0.16)
-  pro: { name: '수동', desc: '도움 없음. 앞뒤 위치와 타이밍을 전부 직접 맞춘다(버튼 안내도 꺼짐)', zk: 1, reach: 1, assist: 0, perf: 0.06, auto: false, buf: 0 } /* v1.16 perf 0.075→0.06 */,
+  easy: { name: '쉬움', desc: '공 근처에서는 자리를 저절로 맞춰 주고, 타이밍도 넉넉하고, 버튼 안내가 나와요. 꾹 누르고 있으면 알아서 스파이크해요. 대신 속도, 점프, 공 세기가 5% 낮아요.', zk: 0.55, reach: 1.14, assist: 1.3, perf: 0.12, auto: true, buf: 0.18, mag: 0.5 } /* v2.05 mag: 공이 떨어질 자리 근처에서 좌우 키를 놓으면 좌우도 저절로 맞춰 줌(모바일 조작 보조) */ /* v1.16 perf 0.15→0.12, buf 0.22→0.18 */,
+  normal: { name: '보통', desc: '앞뒤 위치는 저절로 맞춰 주고 버튼 안내가 나와요. 스파이크 타이밍은 직접 맞춰요.', zk: 0.63, reach: 1.05, assist: 1.12, perf: 0.08, auto: false, buf: 0.14 } /* v1.16 perf 0.1→0.08, buf 0.18→0.14 */, // v0.23: 조금 쉽게(전: zk 0.68, reach 1, assist 1, perf 0.075, buf 0.16)
+  pro: { name: '수동', desc: '도움이 없어요. 앞뒤 위치와 타이밍을 모두 직접 맞추고, 버튼 안내도 안 나와요.', zk: 1, reach: 1, assist: 0, perf: 0.06, auto: false, buf: 0 } /* v1.16 perf 0.075→0.06 */,
 };
 /* v0.64 도핑: 로비에서 시작 전에 한 번 누르면 능력치가 무작위로 바뀐다. 50% = 모든 능력치 별 0.5칸(0.5~10칸). [별 변화, 확률%] — 나머지는 그대로 */
 const DOPE_T = [[0.2, 2], [0.15, 4], [0.1, 6], [0.05, 8], [-0.05, 25], [-0.1, 15]]; // v1.36 변동폭 절반: -10%~+20%(전 -20%~+40%). v1.05 범위 -20%~+40%(100% = 능력치 1칸): 좋아짐 20%(+40% 2%), 그대로 40%, 나빠짐 40%
@@ -112,6 +137,7 @@ function rollDope() { let r = Math.random() * 100; for (const [d, pc] of DOPE_T)
 function dopeLabel(d) { return d ? (d > 0 ? '+' : '') + Math.round(d * 100) + '%' : '그대로'; }
 const DOPED = {};
 function chOf(p) { const c = CHARS[p.ch], d = p.dope; if (!d) return c; const k = p.ch + '|' + d; if (!DOPED[k]) { const o = Object.assign({}, c), f = v => Math.max(0.5, Math.min(10, v + d)); /* 0.5~10칸 */ o.spd = f(c.spd); o.jmp = f(c.jmp); o.pow = f(c.pow); o.tec = f(c.tec); o.gut = f(c.gut); DOPED[k] = o; } return DOPED[k]; } // 그 선수의 실제 능력치(도핑 반영)
+function slick(S, T) { return S.ice[T] > 0 || !!(S.foam && S.foam[T] > 0); } // 빙판(이스) · 치약 거품(치약칫솔, v2.50)
 function supHow(ch) { return CHARS[ch].type === 'instant' ? 'D를 누르면 바로 발동' : '점프해서 공 가까이에서 D'; }
 function magX(S, p, inp) { const ck = ctl(S, p), b = S.ball, L = S.pred && S.pred.land; // v2.05 쉬움: 떨어질 자리에서 230 안쪽이고 좌우 키를 안 누르면 그 자리로 절반 속도로 끌어 줌
   if (!ck.mag || p.bot || !p.gnd || !L || b.held || b.cap || S.phase !== 'rally' || sideOf(L.x) !== p.team || (inp & (K.L | K.R)) || p.act === 'dive' || busy(p) || noTouch(S, p)) return null;
@@ -129,30 +155,36 @@ function netD(team, d) { return team === 0 ? NETX - d * XS : NETX + d * XS; } //
 function oppD(team, d) { return team === 0 ? NETX + d * XS : NETX - d * XS; }
 function sideOf(x) { return x < NETX ? 0 : 1; }
 function psc(p) { const s = p.st || {}; return (p.big > 0 ? 1.4 : 1) * (p.mini > 0 ? 0.62 : 1) * (s.giant > 0 ? 2.2 : 1) /* v1.31 1.9→2.2 */ * (s.shrink > 0 ? 0.55 : 1) * (s.half > 0 ? 0.5 : 1); }
-function busy(p) { const s = p.st; return s.down > 0 || s.stun > 0 || s.hop > 0 || s.sleep > 0 || s.frozen > 0; }
+function busy(p) { const s = p.st; return s.down > 0 || s.stun > 0 || s.hop > 0 || s.sleep > 0 || s.frozen > 0 || s.tun > 0; }
 function cool(p) { return chOf(p).id === 'iseu' ? 0.4 : 1; }
 function tq(c) { return 3 + (c.tec - 3) * 0.75; } // v0.50 기술 1칸 효과(승률 영향이 너무 커서 0.75배)
 function gutMul(p) { return (1 + (3 - chOf(p).gut) * 0.17) * cool(p) / balK(p) / ezK(p); } // v0.37: 능력치 차이를 더 크게(맷집 1 → 1.3배, 5 → 0.7배)
 function balK(p) { return p.bal || 1; } // v1.53 숨은 밸런스: 점수 1점 차마다 앞선 팀 -1.5%, 뒤진 팀 +1.5%(보스전 제외, 화면에 안 보임)
-function balUpd(S) { for (const q of S.players) { const d = S.boss ? 0 : S.score[q.team] - S.score[1 - q.team]; q.bal = clamp(1 - 0.015 * d, 0.6, 1.4); } }
-function fat(p) { return (0.78 + 0.22 * clamp(p.hp, 0, 100) / 100) * balK(p); } // 체력이 떨어질수록 능력치가 내려간다(체력 0이면 78%)
-function tire(p, amt, mv) { if (p.ko || p.hp <= 10) return; p.hp = Math.max(10, p.hp - amt * (mv ? 1 : STA.act) * (0.97 + (3 - chOf(p).gut) * 0.09) / balK(p) / ezK(p)); } // 움직이고 치는 데 드는 체력. 근성이 높으면 덜 지친다. 이것만으로는 10 아래로 안 내려간다
+const CHB = {1: {bbabjji: 0.985, goseum: 0.945, barcode: 1.036, sene: 1.001, dalgareum: 0.928, jiae: 0.901, bami: 1.065, mandu: 0.998, iseu: 0.99, chiwa: 1.025, mungbek: 0.986, midwae: 1.021, banban: 1.055, snurse: 1.059, darai: 1.035, benihu: 0.972, bbang: 0.971, chiyak: 0.992, gidarim: 0.976, prurose: 0.973, jisehan: 1.045}, 2: {bbabjji: 1.017, goseum: 0.927, barcode: 1.042, sene: 1.001, dalgareum: 1.036, jiae: 0.983, bami: 1.012, mandu: 0.904, iseu: 1.029, chiwa: 1.147, mungbek: 0.96, midwae: 0.956, banban: 0.954, snurse: 1.045, darai: 1.082, benihu: 1.033, bbang: 0.942, chiyak: 0.97, gidarim: 0.915, prurose: 1.002, jisehan: 1.032}, 3: {bbabjji: 1.02, goseum: 0.959, barcode: 1.048, sene: 0.963, dalgareum: 0.979, jiae: 1.04, bami: 1.067, mandu: 0.889, iseu: 1.017, chiwa: 1.082, mungbek: 0.968, midwae: 1.0, banban: 0.991, snurse: 0.993, darai: 1.071, benihu: 1.048, bbang: 0.962, chiyak: 0.962, gidarim: 0.965, prurose: 0.957, jisehan: 1.024}}; // v2.52 캐릭터별 숨은 균형값(PC끼리 수천 판 붙여 승률이 40~60%에 모이도록 맞춘 값, 능력치 전체에 조금씩 곱함)
+function chB(S, p) { return S.boss || S.chal ? 1 : ((CHB[S.n] || {})[chOf(p).id] || 1); }
+function gkC(S, p) { const id = chOf(p).id; return S.boss || S.chal || S.n < 2 ? (id === 'chiwa' ? 1.3 : 1) : id === 'chiwa' && S.n === 2 ? 1.45 : id === 'mandu' ? 0.86 : 1; } // v2.52 필살기 게이지 차는 빠르기: 2:2 치와와는 빠르게, 만두의코고는소리는 조금 느리게(승률 측정으로 정함)
+function balUpd(S) { for (const q of S.players) { const d = S.boss ? 0 : S.score[q.team] - S.score[1 - q.team]; q.bal = clamp(1 - 0.015 * d, 0.6, 1.4) * chB(S, q); } }
+function fat(p) { const lo = chOf(p).id === 'bbang' ? 0.88 : 0.78; /* v2.50 빵심 */ return (lo + (1 - lo) * clamp(p.hp, 0, 100) / 100) * balK(p); } // 체력이 떨어질수록 능력치가 내려간다(체력 0이면 78%)
+function tire(p, amt, mv) { if (p.ko || p.hp <= 10 || p.fast > 0) return; if (chOf(p).id === 'bbang') amt *= 0.7; amt *= pkK(p, 'tire'); p.hp = Math.max(10, p.hp - amt * (mv ? 1 : STA.act) * (0.97 + (3 - chOf(p).gut) * 0.09) / balK(p) / ezK(p)); } // 움직이고 치는 데 드는 체력. 근성이 높으면 덜 지친다. 이것만으로는 10 아래로 안 내려간다
 function pSpeed(S, p) {
   const c = chOf(p), s = p.st;
-  return (385 + (c.spd - 3) * 14) * ezK(p) * MOVE_K * roleK(p, 'spd') * (p.fast > 0 ? 1.4 : 1) * (s.sad > 0 ? 0.62 : 1) * (s.wrap > 0 ? 0.3 : 1) * (s.moon > 0 ? 1.3 : 1) * (s.giant > 0 ? 1.28 : 1) /* v1.15 거대 치와와는 빠르다(v1.31 1.2→1.28) */ * (s.wet2 > 0 ? 0.7 : 1) * (p.ck || 1) * (S.env.slip ? 1 + 0.2 * (p.mom || 0) : 1) * (p.mini > 0 ? 1.08 : 1) * (p.big > 0 ? 0.92 : 1) * fat(p) * (s.half > 0 ? 0.5 : 1) * (p.tis > 0 ? 0.7 : 1) * (s.boost > 0 ? 1.25 : 1) * (s.giant > 0 ? 0.92 : 1)
+  return (385 + (c.spd - 3) * 14) * ezK(p) * MOVE_K * roleK(p, 'spd') * (p.fast > 0 ? 1.5 : 1) * (s.sad > 0 ? 0.62 : 1) * (s.wrap > 0 ? 0.3 : 1) * (s.moon > 0 ? 1.3 : 1) * (s.giant > 0 ? 1.28 : 1) /* v1.15 거대 치와와는 빠르다(v1.31 1.2→1.28) */ * (s.wet2 > 0 ? 0.7 : 1) * (p.ck || 1) * (S.env.slip ? 1 + 0.2 * (p.mom || 0) : 1) * (p.mini > 0 ? 1.08 : 1) * (p.big > 0 ? 0.92 : 1) * fat(p) * (s.half > 0 ? 0.5 : 1) * (p.tis > 0 ? 0.7 : 1) * (s.boost > 0 ? 1.25 : 1) * (s.giant > 0 ? 0.92 : 1)
+    * pkK(p, 'spd') * (s.fresh > 0 ? 1.18 : 1) * (c.id === 'gidarim' ? 1 + lateK(S) : 1) * (S.plan && S.plan.team === p.team ? (S.n === 1 ? 1.4 : 1.28) : 1) /* v2.50 개운한 입김 · 대기만성 · 지나치게 자세한 작전 */
     * (c.id === 'mungbek' && S.ball && !S.ball.held && S.ball.lastTeam >= 0 && S.ball.lastTeam !== p.team ? 1.12 : 1);
 }
-function pGrav(S, p, raw) { return (raw || !p.jf ? 1 : 1 / (p.jf * p.jf)) * GP * (p.act === 'block' && S.env.g < 1 ? 1 : S.env.g) * (chOf(p).id === 'dalgareum' ? 0.76 : 1) * (S.env.jelly ? 0.86 : 1); } // 과자 나라: 젤리 바닥이라 높이 뜬다
+const DAL_FALL = 1.3, DAL_BLK = 118;
+function lateK(S) { return S.phase === 'rally' ? clamp((S.rallyHits || 0) * 0.02, 0, 0.16) : 0; } // v2.50 기나긴기다림 '대기만성': 랠리 터치 1번마다 2%(최대 16%)
+function pGrav(S, p, raw) { return (raw || !p.jf ? 1 : 1 / (p.jf * p.jf)) * GP * (p.act === 'block' && S.env.g < 1 ? 1 : S.env.g) * (chOf(p).id === 'dalgareum' ? ((p.st && p.st.drop > 0) || (p.act === 'block' && (p.vy > 0 || p.bot)) ? DAL_FALL : 0.76) : 1) /* v2.50 치고 나면 얼른 내려와 수비로 돌아간다 */ * (S.env.jelly ? 0.86 : 1); } // 과자 나라: 젤리 바닥이라 높이 뜬다
 const ROLES = { // v0.98 역할: 비슷한 실력이면 역할을 잘 해내는 쪽이 이긴다(2대2·3대3, 1대1은 만능)
-  all: { name: '만능', short: '만', icon: '⭐', desc: '능력 그대로', up: ['모든 능력 그대로'], down: [] },
-  libero: { name: '리베로', short: '리', icon: '🧤', desc: '수비 잘함 / 공격·점프↓', up: ['받기 범위 +20%', '리시브 정확 +40%', '다이빙 +25%', '강타를 55% 버팀'], down: ['스파이크 힘 -20%', '점프 -12%'] },
-  setter: { name: '세터', short: '세', icon: '🙌', desc: '토스 잘함 / 공격·리시브↓', up: ['토스 정확 +50%', '내 토스로 동료 스파이크 +20%', '이동 속도 +8%'], down: ['스파이크 힘 -15%', '리시브 -10%'] },
-  spiker: { name: '스파이커', short: '스', icon: '💥', desc: '공격 잘함 / 받기↓', up: ['스파이크 힘 +18%', '점프 +10%', '스파이크 아웃 -25%', '블로킹 +15%'], down: ['받기 범위 -15%', '리시브 -20%'] } }; // v1.02 한쪽 능력에 크게 몰아준다(v1.36 변동폭 절반으로)
+  all: { name: '만능', short: '만', icon: '⭐', desc: '능력 그대로', up: ['모든 능력이 원래 그대로예요'], down: [] },
+  libero: { name: '리베로', short: '리', icon: '🧤', desc: '수비가 뛰어난 대신 공격과 점프가 약해요', up: ['리시브 범위 +20%', '리시브 정확도 +40%', '다이빙 거리 +25%', '강한 공을 버티는 힘 +55%'], down: ['스파이크 힘 -20%', '점프 -12%'] },
+  setter: { name: '세터', short: '세', icon: '🙌', desc: '토스가 뛰어난 대신 공격과 리시브가 약해요', up: ['토스 정확도 +50%', '내 토스를 때린 동료 스파이크 +20%', '이동 속도 +8%'], down: ['스파이크 힘 -15%', '리시브 -10%'] },
+  spiker: { name: '스파이커', short: '스', icon: '💥', desc: '공격이 뛰어난 대신 리시브가 약해요', up: ['스파이크 힘 +18%', '점프 +10%', '스파이크 아웃 -25%', '블로킹 +15%'], down: ['리시브 범위 -15%', '리시브 -20%'] } }; // v1.02 한쪽 능력에 크게 몰아준다(v1.36 변동폭 절반으로)
 const RK = { libero: { reach: 1.2, rcv: 1.4, dive: 1.25, tough: 0.55, spk: 0.8, jmp: 0.88, blk: 0.8 }, setter: { toss: 1.5, setb: 1.2, spd: 1.08, spk: 0.85, rcv: 0.9 }, spiker: { spk: 1.18, jmp: 1.1, out: 0.75, blk: 1.15, reach: 0.85, rcv: 0.8 } }; // v1.36 변동폭 절반(전: 리베로 reach 1.4 rcv 1.8 dive 1.5 tough 0.8 spk 0.6 jmp 0.75 blk 0.6 / 세터 toss 2 setb 1.4 spd 1.15 spk 0.7 rcv 0.8 / 스파이커 spk 1.35 jmp 1.2 out 0.5 blk 1.3 reach 0.7 rcv 0.6)
 function roleK(p, k) { const r = RK[roleOf(p)]; return r && r[k] != null ? r[k] : 1; }
 function roleOf(p) { return p && p.role && ROLES[p.role] ? p.role : 'all'; }
-function powV(c, p) { return (1155 + (c.pow - 3) * 200) * ezK(p); } // 파워 → 스파이크·강서브 공 속도(파워 3 = 예전과 같음)
-function jumpV(p) { return (914 + (chOf(p).jmp - 3) * 80) * Math.sqrt(ezK(p)) /* 높이 -5% */ * balK(p) * roleK(p, 'jmp') * (1 + ((p.ck || 1) - 1) * 0.5) * (0.9 + 0.1 * clamp(p.hp, 0, 100) / 100) * (p.st && p.st.half > 0 ? 0.75 : 1) * (p.st && p.st.giant > 0 ? 1.15 : 1); } /* v1.31 1.1→1.15 */ // v1.15 거대 치와와는 더 높이
+function powV(c, p) { return (1155 + (c.pow - 3) * 200) * ezK(p) * (p ? pkK(p, 'pow') : 1); } // 파워 → 스파이크·강서브 공 속도(파워 3 = 예전과 같음)
+function jumpV(p) { return (914 + (chOf(p).jmp - 3) * 80) * Math.sqrt(ezK(p)) /* 높이 -5% */ * balK(p) * Math.sqrt(pkK(p, 'jmp') * (p.spring > 0 ? 1.2 : 1)) * roleK(p, 'jmp') * (1 + ((p.ck || 1) - 1) * 0.5) * (0.9 + 0.1 * clamp(p.hp, 0, 100) / 100) * (p.st && p.st.half > 0 ? 0.75 : 1) * (p.st && p.st.giant > 0 ? 1.15 : 1); } /* v1.31 1.1→1.15 */ // v1.15 거대 치와와는 더 높이
 function jumpH(S, p) { const v = jumpV(p); return v * v / (2 * pGrav(S, p, 1)); }
 function aiJumpH(S, p) { return Math.min(jumpH(S, p), AI_JH * 1.17 / (S.env.g || 1)); } // v2.18 PC는 점프가 아주 높은 캐릭터라도 보통 높이(점프 3.5 기준)에서 친다: 타점을 너무 높게 잡아 띄운 공이 거기까지 안 올라오면 스파이크를 못 하던 문제(달가름 PC 승률 7%)
 const AI_JH = 954 * 954 / (2 * 2300);
@@ -169,9 +201,9 @@ function mkPlayer(i, cfg, n) {
   const team = i < n ? 0 : 1, slot = i % n, h = HOMES[n][slot];
   return { i, team, slot, ch: cfg.ch, name: cfg.name, bot: !!cfg.bot, x: netD(team, h[0]), y: GY, z: h[1] * ZD, vx: 0, vy: 0, vz: 0, gnd: true,
     act: 'idle', actT: 0, hitDone: false, diveX: 1, diveZ: 0, inReach: 0, chg: 0, chgHold: 0, pw: 1,
-    st: { down: 0, stun: 0, hop: 0, sleep: 0, frozen: 0, wrap: 0, puppet: 0, float: 0, sad: 0, flat: 0, giant: 0, half: 0, boost: 0, shrink: 0, tub: 0, rev: 0 }, pupBy: -1, fell: false, bufA: 0, jumpHold: false, bounce: 0, bowled: false, sky: false, prevIn: 0,
+    st: { down: 0, stun: 0, hop: 0, sleep: 0, frozen: 0, wrap: 0, puppet: 0, float: 0, sad: 0, flat: 0, giant: 0, half: 0, boost: 0, shrink: 0, tub: 0, rev: 0, bread: 0, fresh: 0, drop: 0, moon: 0, tun: 0 }, pupBy: -1, fell: false, bufA: 0, jumpHold: false, bounce: 0, bowled: false, sky: false, prevIn: 0,
     big: 0, mini: 0, fast: 0, soot: 0, gauge: 0, hp: 100, ko: false, hitCd: 0, inp: 0, prev: 0, perfect: false,
-    stats: { spk: 0, rcv: 0, blk: 0, fall: 0, pts: 0, sup: 0 }, ai: { serveAt: 0 } };
+    glove: 0, spring: 0, stats: { spk: 0, rcv: 0, blk: 0, fall: 0, pts: 0, sup: 0, it: 0, ace: 0, ctr: 0, sav: 0 }, ai: { serveAt: 0 } };
 }
 
 function newGame(cfg) {
@@ -181,13 +213,13 @@ function newGame(cfg) {
     wind: 0, score: [0, 0], target: cfg.target || 7, diff: cfg.diff || 'normal', ctrl: CTRLS[cfg.ctrl] ? cfg.ctrl : 'normal', itemsOn: cfg.items !== false,
     serveTeam: Math.random() < 0.5 ? 0 : 1, serveIdx: [0, 0], server: 0, pointTeam: -1,
     ball: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rot: 0, lastTeam: -1, lastP: -1, touches: 0, noP: -1, power: false, sup: null, supTeam: -1, cap: false, held: true, teamCd: 0, float: 0, home: 0, fuse: 0, serial: 0, chain: 0, nice: 0, quick: false },
-    decoys: [], ufo: null, players: [], items: [], peels: [], ice: [0, 0], itemT: rnd(6, 10) * (st.fest ? 0.4 : 1), itemT2: [rnd(20, 35), rnd(20, 35)], itemId: 1,
+    decoys: [], ufo: null, players: [], items: [], peels: [], wheels: [], lift: null, ice: [0, 0], foam: [0, 0], rose: null, plan: null, scrub: null, wait: null, breads: [], /* v2.50 새 필살기 상태 */ itemT: rnd(6, 10) * (st.fest ? 0.4 : 1), itemT2: [rnd(20, 35), rnd(20, 35)], itemId: 1,
     freezeT: 0, stopT: 0, slowT: 0, slowN: 0, cut: null, ev: [], evId: 1, teamAI: [{ serial: -1, chaser: -1 }, { serial: -1, chaser: -1 }], winner: -1, rallyHits: 0, pred: null, netLive: null, basin: null, ref: { st: 0, t: 0, team: -1, n: 0 }, mom: null, steams: [], pig: null, pots: [], envT: rnd(8, 12), swap: 0, swapNext: false, swapN: (cfg.target || 7) >= 10 ? Math.round((cfg.target || 7) / 2) : 0 }; // swapN: 이 점수마다 코트 체인지(10점→5, 14점→7, 20점→10)
   for (let i = 0; i < (cfg.boss ? n : n * 2); i++) S.players.push(mkPlayer(i, cfg.slots[i], n));
   if (cfg.boss) { S.target = 20; S.swapN = 0; S.serveTeam = 0; bossInit(S, cfg.boss); }
   if (cfg.chal && CHAL[cfg.chal]) { S.chal = { k: cfg.chal, n: 0, cur: 0, best: 0, sc: 0, tgt: null, side: -1, done: 0 }; S.itemsOn = false; S.target = 99; } // v0.95 혼자 하기 도전 모드
   for (const p of S.players) { p.role = n === 1 ? 'all' : (ROLES[cfg.slots[p.i].role] ? cfg.slots[p.i].role : 'all'); p.dope = cfg.slots[p.i].dope || 0; p.ctrl = !p.bot && CTRLS[cfg.slots[p.i].ctrl] ? cfg.slots[p.i].ctrl : undefined; /* v2.06 */ if (cfg.slots[p.i].doped) S.ev.push([S.evId++, 'txt', Math.round(p.x), Math.round(p.y - 170), Math.round(p.z), '도핑 ' + dopeLabel(p.dope) + (p.dope ? '!' : ''), p.dope > 0 ? 1 : p.dope < 0 ? 2 : 0]); }
-  for (const p of S.players) { p.supN = 0; p.supCap = supCapOf(S.target); p.gk = gaugeKOf(S.target); }
+  for (const p of S.players) { p.supN = 0; p.supCap = supCapOf(S.target); p.gk = gaugeKOf(S.target) * gkC(S, p); p.bal = chB(S, p); }
   startServe(S);
   return S;
 }
@@ -201,11 +233,12 @@ function home(S, p) {
 function swapSides(S) { // 코트 체인지: 두 팀이 좌우를 바꾼다(코드 안의 team 번호는 '왼쪽/오른쪽'이므로 선수·점수·서브 순서를 함께 맞바꾼다)
   S.swap ^= 1; S.score = [S.score[1], S.score[0]]; S.serveTeam = 1 - S.serveTeam; S.serveIdx = [S.serveIdx[1], S.serveIdx[0]]; S.teamAI = [S.teamAI[1], S.teamAI[0]]; S.ice = [S.ice[1], S.ice[0]];
   for (const p of S.players) { p.team = 1 - p.team; p.x = CW - p.x; p.vx = -p.vx; } balUpd(S);
-  for (const q of S.peels) q.x = CW - q.x; S.items.length = 0;
+  for (const q of S.peels) q.x = CW - q.x; S.items.length = 0; S.wheels.length = 0; S.lift = null;
   if (S.thornF) { S.thornF.team = 1 - S.thornF.team; for (const q of S.thornF.pts) q[0] = CW - q[0]; }
   /* v1.12 팀 번호로 기억하는 것들도 같이 바꾼다(전에는 코트 체인지 뒤 춤추는 네트·다라이·심판 뒤끝·떠블 사용 여부가 상대 팀 것이 됐다) */
   if (S.netLive) { const L = S.netLive; L.team = 1 - L.team; L.dx = -L.dx; L.tx = -L.tx; }
   if (S.basin) S.basin.team = 1 - S.basin.team;
+  for (const k of ['rose', 'plan', 'scrub', 'wait']) if (S[k]) S[k].team = 1 - S[k].team; S.foam = [S.foam[1], S.foam[0]]; for (const q of S.breads) q.x = CW - q.x; // v2.50
   if (S.ref && S.ref.team >= 0) S.ref.team = 1 - S.ref.team;
   if (S.streak && S.streak.team >= 0) S.streak.team = 1 - S.streak.team;
   if (S.dbl) { S.dbl.used = [S.dbl.used[1], S.dbl.used[0]]; if (S.dbl.on >= 0) S.dbl.on = 1 - S.dbl.on; }
@@ -223,7 +256,7 @@ function startServe(S) {
   if (!S.tick) { const sp = S.players[S.server]; sp.x = netD(team, SRV); sp.z = ZD / 2; sp.atSrv = true; } // 경기 첫 서브
   const b = S.ball;
   b.ultra = false; b.vx = b.vy = b.vz = 0; b.lastTeam = -1; b.lastP = -1; b.noP = -1; b.touches = 0; b.power = false; b.sup = null; b.supTeam = -1; b.cap = false; b.held = true; b.float = 0; b.home = 0; b.fuse = 0; b.teamCd = 0; b.chain = 0; b.nice = 0; b.quick = false; b.serial++;
-  S.decoys = []; S.ufo = null; S.mom = null; S.pig = null; S.pots = []; S.steams = []; S.envT = S.env.fest ? rnd(14, 24) : rnd(13, 20); /* v1.31 경기장 효과 덜 자주: 랠리 시작 13~20초 뒤(전 6~10초) */ /* v1.26 야시장 떨이 세일은 랠리 시작 14~24초 뒤(전엔 6~10초라 거의 매 랠리) */ S.ice[0] = S.ice[1] = 0; S.items.length = 0;
+  S.lift = null; S.decoys = []; S.ufo = null; S.mom = null; S.pig = null; S.pots = []; S.steams = []; S.envT = S.env.fest ? rnd(14, 24) : rnd(13, 20); /* v1.31 경기장 효과 덜 자주: 랠리 시작 13~20초 뒤(전 6~10초) */ /* v1.26 야시장 떨이 세일은 랠리 시작 14~24초 뒤(전엔 6~10초라 거의 매 랠리) */ S.ice[0] = S.ice[1] = 0; S.items.length = 0; S.foam[0] = S.foam[1] = 0; S.scrub = null; S.wait = null; S.plan = null; S.breads = []; // v2.50 (푸른 장미는 다라이처럼 다음 랠리까지 남는다)
   S.wind = S.env.windy ? Math.round(rnd(-1, 1) * 230) : 0;
   if (S.chal) chalServe(S);
   for (const q of S.players) if (q.pupN > 0) q.st.puppet = 30; // 세네 해킹은 서브가 바뀌어도 이어진다
@@ -234,6 +267,8 @@ function startServe(S) {
 }
 
 /* ---------- 공 궤적 계산 ---------- */
+const LIFT = 88; // v2.53 네트 태엽: 올라가는 높이
+function netTop(S) { const L = S.lift; return L && L.t > 0 && S.ball.lastTeam >= 0 && S.ball.lastTeam !== L.team && !S.ball.srv ? NETTOP - LIFT : NETTOP; }
 function cz(z) { return clamp(z, 24, ZD - 24); }
 function lob(S, b, tx, tz, ty, apexY) {
   const g = ballG(S, b), hh = heat(S); if (hh > 0) apexY = ty - (ty - apexY) * (1 - 0.45 * hh); // 랠리가 길면 띄운 공도 낮고 빠르게
@@ -248,28 +283,28 @@ function lobOver(S, b, team, d, tz, e, apexY) { // 네트를 반드시 넘기는
   for (let i = 0; i < 30; i++) { // v1.36 네트 바로 앞을 노려도 넘어가게(전 14번)
     lob(S, b, tx, tz, GY - BR, apexY);
     const tn = (NETX - b.x) / (b.vx || 1e-6), yn = b.y + b.vy * tn + 0.5 * g * tn * tn;
-    if (tn <= 0 || yn < NETTOP - BR - 16 - (b.srv || b.held ? 60 : 0)) return; // v1.36 서브는 공기 저항까지 생각해 여유를 더 둔다
+    if (tn <= 0 || yn < netTop(S) - BR - 16 - (b.srv || b.held ? 60 : 0)) return; // v1.36 서브는 공기 저항까지 생각해 여유를 더 둔다
     apexY -= 45;
   }
 }
 function drive(S, b, tx, tz, ty, speed) {
   tz = cz(tz);
   const g = ballG(S, b), dx = tx - b.x, dy = ty - b.y, dz = tz - b.z;
-  let T = Math.hypot(dx, dy, dz) / (speed * BALL_K);
+  let T = Math.hypot(dx, dy, dz) / (speed * BALL_K); const nt = netTop(S);
   for (let i = 0; i < 40; i++) {
     const vx = dx / T, vy = (dy - 0.5 * g * T * T) / T;
     let ok = true;
     if ((b.x - NETX) * (tx - NETX) < 0) {
       for (const nx of [NETX - NETW / 2 - 4, NETX + NETW / 2 + 4]) {
         const tn = (nx - b.x) / vx, yn = b.y + vy * tn + 0.5 * g * tn * tn;
-        if (yn > NETTOP - BR - 10) ok = false;
+        if (yn > nt - BR - 10) ok = false;
       }
     }
     if (ok && S.env.ceil && vy < 0 && b.y - vy * vy / (2 * g) < S.env.ceil + BR + 12) break; // 천장이 있으면 천장에 닿을 만큼 높이 띄우지 않는다(아래 로브로)
     if (ok) { b.vx = vx; b.vy = vy; b.vz = dz / T; return T; }
     T *= 1.1;
   }
-  lob(S, b, tx, tz, ty, NETTOP - 120); return 1;
+  lob(S, b, tx, tz, ty, nt - 120); return 1;
 }
 function ballStep(S, q, dt, real) {
   if (!q.nog) {
@@ -285,9 +320,9 @@ function ballStep(S, q, dt, real) {
   if (q.z < 6) { q.z = 6; q.vz = Math.abs(q.vz) * 0.7; if (real) ev(S, 'wall', q.x, q.y, q.z); }
   if (q.z > ZD - 6) { q.z = ZD - 6; q.vz = -Math.abs(q.vz) * 0.7; if (real) ev(S, 'wall', q.x, q.y, q.z); }
   if (S.env.ceil && q.y < S.env.ceil + BR) { q.y = S.env.ceil + BR; q.vy = Math.abs(q.vy) * 0.8; if (real) { ev(S, 'wall', q.x, q.y, q.z); if (q.srv) q.ceilFault = true; } }
-  const hw = NETW / 2;
-  if (q.y > NETTOP - BR && Math.abs(q.x - NETX) < hw + BR && !(S.netLive && S.netLive.mode)) {
-    const cx = clamp(q.x, NETX - hw, NETX + hw), cy = Math.max(q.y, NETTOP);
+  const hw = NETW / 2, nt = S.lift ? netTop(S) : NETTOP;
+  if (q.y > nt - BR && Math.abs(q.x - NETX) < hw + BR && !(S.netLive && S.netLive.mode)) {
+    const cx = clamp(q.x, NETX - hw, NETX + hw), cy = Math.max(q.y, nt);
     let dx = q.x - cx, dy = q.y - cy, d = Math.hypot(dx, dy);
     if (d < BR) {
       if (d < 0.01) { dx = q.vx < 0 ? 1 : -1; dy = 0; d = 1; }
@@ -323,7 +358,7 @@ const GAUGE_K = 0.45; // 필살기 게이지가 차는 속도(전체 배율)
 function supCapOf(t) { return t <= 7 ? 99 : t <= 10 ? 1 : t <= 14 ? 2 : t <= 20 ? 3 : 99; } // v0.48 경기당 필살기 횟수(10점 1·14점 2·20점 3, 연습·미리보기는 무제한)
 function gaugeKOf(t) { return t <= 7 ? 1 : t <= 10 ? 1.45 : t <= 14 ? 1.35 : t <= 20 ? 1.3 : 1; } // 목표 점수별 게이지 차는 속도
 function supLocked(p) { return p.supBan > 0 || (p.supN | 0) >= (p.supCap || 99); }
-function addGauge(p, v) { p.gauge = supLocked(p) ? 0 : clamp(p.gauge + v * GAUGE_K * (p.gk || 1), 0, 100); }
+function addGauge(p, v) { p.gauge = supLocked(p) ? 0 : clamp(p.gauge + v * GAUGE_K * (p.gk || 1) * pkK(p, 'gauge'), 0, 100); }
 function hurt(S, p, d) {
   if (p.ko) return;
   p.hp -= d * (1 + (3 - chOf(p).gut) * 0.14) / balK(p) / ezK(p);
@@ -336,18 +371,19 @@ function hurt(S, p, d) {
 function noTouch(V, p) { // 파티(2:2·3:3): 방금 공을 친 사람은 연달아 못 친다(토스→스파이크, 토스→토스 혼자 하기 금지). 동료가 전부 기절·얼음·잠·김밥 상태일 때만 봐준다
   const b = V.ball; if (V.mom && V.mom.st === 0 && p.team !== V.mom.team && b.lastTeam === V.mom.team) return true; // 엄마 돼지에게 가는 공은 못 건드린다
   if (V.n < 2 || b.noP !== p.i || b.lastTeam !== p.team) return false;
-  for (const q of V.players) if (q.i !== p.i && q.team === p.team && !(q.ko || q.st.frozen > 0 || q.st.sleep > 0 || q.st.wrap > 0)) return true;
+  for (const q of V.players) if (q.i !== p.i && q.team === p.team && !(q.ko || q.st.frozen > 0 || q.st.sleep > 0 || q.st.wrap > 0 || q.st.bread > 0)) return true;
   return false;
 }
 function touch(S, p, kind) {
   const b = S.ball;
+  if (b.lastTeam >= 0 && b.lastTeam !== p.team) S.atk = b.lastP >= 0 && (b.lastKind === 'spike' || b.lastKind === 'block' || b.sup) ? { p: b.lastP, t: b.lastTeam } : null; else if (b.lastTeam === p.team) S.atk = null; // v2.53 방금 받은 공이 강한 공격이었는지 적어 둔다(두 번째 터치부터는 지운다)
   if (kind === 'block' || b.lastTeam !== p.team) { b.chain = 0; b.nice = 0; b.cpl = []; }
   if (kind === 'bump') { b.chain++; (b.cpl = b.cpl || []).push(p.i); } else { b.chain = 0; b.nice = 0; b.cpl = []; }
   b.flt = 0; b.lastKind = kind; // v1.12 마지막으로 친 방식(다라이는 공격만 막는다)
   b.quick = false;
   if (kind === 'block') { b.lastTeam = p.team; b.touches = 0; }
   else if (b.lastTeam === p.team) b.touches++; else { b.lastTeam = p.team; b.touches = 1; }
-  b.full = false; b.out = false; b.ultra = false; b.srv = false; b.setBy = -1; b.lastP = p.i; b.noP = kind === 'bump' || kind === 'spike' ? p.i : -1; b.serial++; b.teamCd = 0.2; p.hitCd = 0.3; p.hitDone = true; S.rallyHits++; // 블로킹·몸에 맞은 공은 같은 사람이 이어서 쳐도 된다
+  b.full = false; b.out = false; b.ultra = false; b.srv = false; b.setBy = -1; b.lastP = p.i; b.noP = kind === 'bump' || kind === 'spike' ? p.i : -1; b.serial++; b.teamCd = 0.2; p.hitCd = 0.3; p.hitDone = true; S.rallyHits++; if (!p.gnd && chOf(p).id === 'dalgareum') p.st.drop = 2; /* v2.50 */ // 블로킹·몸에 맞은 공은 같은 사람이 이어서 쳐도 된다
   if (S.chal && S.chal.k === 'rally' && !p.bot && kind !== 'block' && S.phase === 'rally') { const dp = chalAdd(S, p.perfect ? 3 : 1); if (p.perfect) ev(S, 'txt', p.x, p.y - 190, p.z, '+' + dp + ' 나이스!', 1); } // v1.81 랠리 점수
   if (b.touches > 3) { ev(S, 'txt', b.x, b.y - 40, b.z, '포 히트! (4번 터치)', 2); point(S, 1 - p.team, -1); return false; }
   return true;
@@ -356,14 +392,15 @@ function point(S, team, scorer) {
   if (S.phase !== 'rally') return;
   if (S.chal) return chalPoint(S, team, scorer);
   if (S.boss) return bossPoint(S, team, scorer);
-  S.guestN = (S.guestN || 0) + 1; if (!S.guest && !S.tut && S.guestN >= 4 && Math.random() < 0.13) { S.guestN = 0; const k = Math.random() < 0.55 ? 0 : 1, dir = Math.random() < 0.5 ? 1 : -1; S.guest = { k, dir, st: 0, t: 0, x: dir > 0 ? -220 : CW + 220, z: ZD - 24 }; ev(S, 'txt', dir > 0 ? 160 : CW - 160, GY - 120, ZD - 24, k ? '(고양이다)' : '멍멍!', 0); } // v0.95 깜짝 손님(점수 사이에만)
+  S.guestN = (S.guestN || 0) + 1; if (!S.guest && !S.tut && S.guestN >= 4 && Math.random() < 0.13) { S.guestN = 0; const k = Math.random() < 0.55 ? 0 : 1, dir = Math.random() < 0.5 ? 1 : -1; S.guest = { k, dir, st: 0, t: 0, x: dir > 0 ? -220 : CW + 220, z: ZD - 24 }; ev(S, 'txt', dir > 0 ? 160 : CW - 160, GY - 120, ZD - 24, k ? '야옹!' : '멍멍!', 0); } // v0.95 깜짝 손님(점수 사이에만)
   { const R = S.ref; if (R) { if (R.n > 0) R.n--; if (R.st !== 2) { R.st = 1; R.t = 0; } } } // v0.95 심판: 점수마다 휘슬, 뒤끝 남은 횟수 줄이기
   { const sk = S.streak || (S.streak = { team: -1, n: 0 }); if (sk.team === team) sk.n++; else { sk.team = team; sk.n = 1; } // v0.55 기세: 3연속 득점마다 게이지 조금
     if (sk.n >= 3 && sk.n % 3 === 0) { for (const q of S.players) if (q.team === team) addGauge(q, 8); ev(S, 'txt', netD(team, 320), 230, ZD / 2, '기세!', 1, 1); } }
   if (S.thornF && --S.thornF.n <= 0) S.thornF = null; for (const q of S.players) { if (q.tis > 0) q.tis--; if (q.supBan > 0) q.supBan--; if (q.pupN > 0 && --q.pupN <= 0) q.st.puppet = 0; }
-  const dv = S.dbl && S.dbl.on >= 0 ? 2 : 1; if (dv === 2) { ev(S, 'txt', NETX, 250, ZD / 2, team === S.dbl.on ? '떠블 성공! +2' : '떠블 실패… 상대 +2', team === S.dbl.on ? 1 : 3, 1); S.dbl.on = -1; } // v0.95 묻고 떠블로 가
+  const dv = S.dbl && S.dbl.on >= 0 ? 2 : 1; if (dv === 2) { ev(S, 'txt', NETX, 250, ZD / 2, team === S.dbl.on ? '더블 성공! +2' : '더블 실패… 상대 +2', team === S.dbl.on ? 1 : 3, 1); S.dbl.on = -1; } // v0.95 묻고 떠블로 가
   S.slowCmb = false; S.slowT = 0; S.score[team] += dv; S.phase = 'point'; S.phaseT = 0; S.pointTeam = team;
   for (const T of [0, 1]) { const d = S.score[1 - T] - S.score[T], k = d >= 9 ? 0.15 : d >= 7 ? 0.12 : d >= 5 ? 0.08 : 0; for (const q of S.players) if (q.team === T) { if (k > 0 && !(q.ck > 1)) ev(S, 'txt', q.x, q.y - 170, q.z, '추격!', 1); q.ck = 1 + k; } } balUpd(S); // v0.55 추격: 5점 차 이상 지는 팀 능력 +8~15%
+  if (scorer >= 0 && !S.tut) ev(S, 'mvp', S.players[scorer].x, S.players[scorer].y, 0, scorer, S.players[scorer].team); // v2.50 득점 한마디
   if (scorer >= 0) { S.players[scorer].stats.pts++; addGauge(S.players[scorer], 22); } // v0.49 내 공격으로 점수를 내면 크게
   for (const p of S.players) { addGauge(p, p.team === team ? (chOf(p).id === 'midwae' ? 22 : 10) : 14); if (p.team === team && p.gnd && !busy(p)) { p.vy = -rnd(330, 470); p.gnd = false; p.act = 'idle'; p.chg = 0; } }
   if (S.serveTeam !== team) { S.serveTeam = team; S.serveIdx[team]++; }
@@ -404,7 +441,7 @@ function supReceive(S, p, perfect) {
     b.sup = null; b.home = 0; addGauge(p, 15); // v0.55 카운터: 필살기 공을 나이스로 받으면 바로 상대 코트로 빠르게 되돌린다
     if (!touch(S, p, 'bump')) return true;
     b.power = true; drive(S, b, oppD(p.team, rnd(330, 540)), rnd(60, ZD - 60), GY - BR, 1300); p.act = 'bump'; p.hitDone = true;
-    ev(S, 'hit', b.x, b.y, b.z, 3, p.i); ev(S, 'txt', p.x, p.y - 160, p.z, '카운터!!', 1, 1); S.stopT = 0.08; p.stats.rcv++;
+    ev(S, 'hit', b.x, b.y, b.z, 3, p.i); ev(S, 'txt', p.x, p.y - 160, p.z, '카운터!!', 1, 1); S.stopT = 0.12; p.stats.rcv++; p.stats.ctr = (p.stats.ctr | 0) + 1;
     return true;
   }
   const dir = b.vx >= 0 ? 1 : -1;
@@ -415,6 +452,10 @@ function supReceive(S, p, perfect) {
   else if (k === 'paw') { knock(S, p, 1.3, dir); hurt(S, p, 20); ev(S, 'bonk', p.x, p.y - 60, p.z, '앞발에 꾹!', 3); popBall(S, p, 160, 300, 430); }
   else if (k === 'slap') { knock(S, p, 1.0, dir); hurt(S, p, 12); ev(S, 'bonk', p.x, p.y - 60, p.z, '네트한테 맞았다!', 3); popBall(S, p, 160, 300, 430); }
   else if (k === 'mom') { knock(S, p, 1.4, dir); hurt(S, p, 22); ev(S, 'bonk', p.x, p.y - 60, p.z, '엄마 무서워!', 3); popBall(S, p, 150, 320, 440); }
+  else if (k === 'gust') { // v2.50 붉은 회오리: 받은 사람과 곁의 동료가 빙글빙글 날아간다
+    knock(S, p, 1.5, dir); p.vy = -rnd(900, 1050); p.vx = dir * rnd(180, 260); hurt(S, p, 24); ev(S, 'gustHit', p.x, p.y - 60, p.z, p.i); ev(S, 'bonk', p.x, p.y - 60, p.z, '휘리리릭~', 3); popBall(S, p, 330, 170, 330);
+    for (const q of S.players) if (q !== p && q.team === p.team && !q.ko && !busy(q) && Math.hypot(q.x - p.x, q.z - p.z) < 240 * XS) { knock(S, q, 1.2, q.x >= p.x ? 1 : -1); hurt(S, q, 8); ev(S, 'txt', q.x, q.y - 150, q.z, '나도?!', 2); } }
+  else if (k === 'wait') { knock(S, p, 1.2, dir); hurt(S, p, 22); ev(S, 'bonk', p.x, p.y - 60, p.z, '갑자기 왔다!', 3); popBall(S, p, 170, 300, 430); }
   else if (k === 'ice') { p.st.frozen = 2.0 * gm; p.act = 'idle'; p.vx = dir * 330; hurt(S, p, 18); ev(S, 'freeze', p.x, p.y - 60, p.z, '꽁꽁!', 3); popBall(S, p, 110, 340, 420); }
   b.sup = null;
   return true;
@@ -433,9 +474,12 @@ function hitBump(S, p, viaDive) {
   if (supReceive(S, p, perfect)) return;
   const d = dirKeys(p, viaDive ? 0 : p.inp);
   const vin = Math.hypot(b.vx, b.vy, b.vz) * (b.power ? 1 : 0.55);
-  const wasOpp = b.lastTeam !== p.team, air = !p.gnd && !viaDive, srvK = S.rallyHits === 0 && wasOpp ? (b.ultra ? 0.95 : 1.15) : 1; // v0.51 서브 리시브는 쉽게, 초강서브는 어렵게
+  const byE = b.y, wasOpp = b.lastTeam !== p.team, air = !p.gnd && !viaDive, srvK = S.rallyHits === 0 && wasOpp ? (b.ultra ? 0.95 : 1.15) : 1; // v0.51 서브 리시브는 쉽게, 초강서브는 어렵게
   if (!touch(S, p, 'bump')) return;
   if (perfect) b.nice++;
+  if (wasOpp && (byE > GY - 92 || (viaDive && byE > GY - 125)) && S.rallyHits > 1) { addGauge(p, 7); S.stopT = Math.max(S.stopT || 0, 0.07); p.stats.sav = (p.stats.sav | 0) + 1; ev(S, 'save', p.x, byE, p.z, p.i); } // v2.50 아슬아슬 세이브: 바닥에 닿기 직전 공을 살리면 게이지 덤
+  if (!p.bot && wasOpp && !perfect && !viaDive && !air) ev(S, 'late', p.x, p.y - 150, p.z, p.i); // v2.50 왜 나이스가 아니었는지 알려 준다(누른 때가 늦음)
+  if (perfect && c.id === 'chiyak') { if (!(p.st.fresh > 0.5)) ev(S, 'txt', p.x, p.y - 200, p.z, '개운해!', 4); p.st.fresh = 3; } // v2.50 개운한 입김
   if (!wasOpp && roleOf(p) === 'setter') b.setBy = p.i; // v0.98 세터 토스: 동료 스파이크 힘↑
   const rl = roleOf(p); if (perfect && ((rl === 'libero' && wasOpp) || (rl === 'setter' && !wasOpp))) addGauge(p, 10); // v0.95 역할 퍼펙트 보너스(v0.98 +10)
   const n = b.touches, skill = (820 + (tq(c) - 3) * 170) * fat(p) * srvK * botK(S, p, 'bskill') * (p.ck || 1) * (wasOpp ? roleK(p, 'rcv') : roleK(p, 'toss'));
@@ -499,12 +543,12 @@ function shotPreview(S, p, inp) { // 내 서브·스파이크가 날아갈 길(�
   } else { // 스파이크: 공이 내 손에 가장 가까워질 곳에서 때린다고 보고, 거기서 조준한 곳까지
     const r = { x: b0.x, y: b0.y, z: b0.z, vx: b0.vx, vy: b0.vy, vz: b0.vz, float: b0.float || 0, out: false }, hx = p.x + f * 16, hy = p.y - 100; let best = 1e9;
     for (let i = 0; i < 60; i++) { const dd = Math.hypot(r.x - hx, r.y - hy); if (dd < best) { best = dd; q.x = r.x; q.y = r.y; q.z = r.z; } ballStep(S, r, DT, false); if (r.y + BR >= GY) break; }
-    const a = spikeAim(p, inp); drive(S, q, a.x, a.z, GY - BR, powV(c, p) * fat(p) * (0.76 + 0.52 * (p.chg || 0)) * (p.big > 0 ? 1.1 : 1) * (p.mini > 0 ? 0.85 : 1) * (1 + heat(S))); }
+    const a = spikeAim(p, inp); drive(S, q, a.x, a.z, GY - BR, powV(c, p) * fat(p) * (0.76 + 0.52 * (p.chg || 0)) * (p.big > 0 ? 1.2 : 1) * (p.spring > 0 ? 1.12 : 1) * (p.mini > 0 ? 0.85 : 1) * (1 + heat(S))); }
   const pts = []; for (let i = 0; i < 300; i++) { ballStep(S, q, DT, false); if (i % 3 === 0) pts.push([q.x, q.y, q.z]); if (q.y + BR >= GY) { pts.push([q.x, GY - BR, q.z]); break; } }
   return pts;
 }
 function spikeTarget(S, p, d, acc) { // acc: 오차 배율(연결 공격이면 작아진다)
-  acc = acc || 1; const T = p.team, c = chOf(p), e = rnd(-1, 1) * (16 + (6 - tq(c)) * 16) * acc * (2 - balK(p)) / ezK(p), ez = rnd(-1, 1) * (10 + (6 - tq(c)) * 11) * acc * (2 - balK(p)) / ezK(p);
+  acc = (acc || 1) * (chOf(p).id === 'prurose' ? 0.55 : 1) * (S.plan && S.plan.team === p.team ? 0.4 : 1); const T = p.team, c = chOf(p), e = rnd(-1, 1) * (16 + (6 - tq(c)) * 16) * acc * (2 - balK(p)) / ezK(p), ez = rnd(-1, 1) * (10 + (6 - tq(c)) * 11) * acc * (2 - balK(p)) / ezK(p);
   if (!p.bot && p.spkOn && p.spkSx != null) return { x: clamp(oppD(T, p.spkSx) + e * 0.7, 50, CW - 50), z: cz(p.spkSz + ez * 0.7) }; // v1.94 사람이 정한 과녁(오차 조금 작게)
   const dist = d.fwd ? 525 : d.back ? 185 : 350;
   return { x: clamp(oppD(T, dist) + e, 50, CW - 50), z: cz(laneZ(p, d, p.z) + ez) };
@@ -528,12 +572,12 @@ function hitSpike(S, p) {
   const tg = spikeTarget(S, p, d, acc), full = p.pw >= 1.26; b.full = !p.gnd && full;
   const duo = air && !S.tut && S.players.find(q => q !== p && q.team === p.team && !q.gnd && !q.ko && q.jumpAt != null && p.jumpAt != null && Math.abs(q.jumpAt - p.jumpAt) <= 0.3 && Math.hypot(q.x - p.x, q.z - p.z) < 260 * XS); // v0.95 합동 스파이크: 같은 팀 둘이 0.3초 안에 같이 뛰면 힘↑(게이지와 무관)
   if (duo) { mul *= 1.15; ev(S, 'duo', p.x, p.y, p.z, p.i, duo.i); ev(S, 'txt', (p.x + duo.x) / 2, p.y - 250, (p.z + duo.z) / 2, '합동 스파이크!!', 1, 1); }
-  const sp = powV(c, p) * fat(p) * roleK(p, 'spk') * (setB >= 0 ? roleK(S.players[setB], 'setb') : 1) * p.pw * (p.gnd ? 0.62 : 1) * (p.big > 0 ? 1.1 : 1) * (p.mini > 0 ? 0.85 : 1) * (1 + heat(S)) * mul * (p.st.giant > 0 ? 1.85 : 1) /* v1.15 1.4→1.6, v1.31 →1.85 */ * (p.st.half > 0 ? 0.45 : 1) * (c.id === 'banban' && p.bw ? 1.1 : 1) * (chance ? 1.5 : 1) * (p.ck || 1);
+  const sp = powV(c, p) * fat(p) * roleK(p, 'spk') * (setB >= 0 ? roleK(S.players[setB], 'setb') : 1) * p.pw * (p.gnd ? 0.62 : 1) * (p.big > 0 ? 1.2 : 1) * (p.spring > 0 ? 1.12 : 1) * (p.mini > 0 ? 0.85 : 1) * (1 + heat(S)) * mul * (p.st.giant > 0 ? 1.85 : 1) /* v1.15 1.4→1.6, v1.31 →1.85 */ * (p.st.half > 0 ? 0.45 : 1) * (c.id === 'banban' && p.bw ? 1.1 : 1) * (chance ? 1.5 : 1) * (p.ck || 1) * (c.id === 'gidarim' ? 1 + lateK(S) : 1) * (S.plan && S.plan.team === p.team ? (S.n === 1 ? 1.6 : 1.35) : 1);
   b.home = 0;
   drive(S, b, tg.x, tg.z, GY - BR, sp); b.power = !p.gnd && p.pw > (p.bot ? 0.9 : SPK_POW); // 강스파이크 어렵게는 사람만(PC 공격은 그대로)
   if (!b.sup && !(p.st.giant > 0) && !S.tut) { // v0.41 스파이크 아웃: 힘·기술·조준 칸(끝·옆줄)·타이밍(손에서 먼 곳)·랠리 과열로 늘고, 연결 공격이면 줄어든다
     const s2 = psc(p), off = clamp(d3(b.x, b.y, b.z, p.x + fdir(p) * 16 * s2, p.y - 80 * s2, p.z) / (100 * s2 * ctl(S, p).reach), 0, 1);
-    const po = (OUT.spk + (6 - tq(c)) * OUT.tec + (p.pw >= 1.26 ? OUT.full : p.pw > 1.1 ? OUT.strong : 0) + (d.fwd ? OUT.deep : 0) + (d.far || d.near ? OUT.side : 0) + off * off * OUT.late + heat(S) * OUT.heat) * (p.gnd ? 0.5 : 1) * acc * roleK(p, 'out');
+    const po = (OUT.spk + (6 - tq(c)) * OUT.tec + (p.pw >= 1.26 ? OUT.full : p.pw > 1.1 ? OUT.strong : 0) + (d.fwd ? OUT.deep : 0) + (d.far || d.near ? OUT.side : 0) + off * off * OUT.late + heat(S) * OUT.heat) * (p.gnd ? 0.5 : 1) * acc * roleK(p, 'out') * (c.id === 'prurose' || (S.plan && S.plan.team === p.team) ? 0 : 1) * pkK(p, 'out'); // v2.50 우아한 조준·자세한 작전은 아웃 없음
     if (Math.random() < po) { b.out = true; b.outK = 'spike'; drive(S, b, oppD(p.team, 640 + rnd(25, 70)), tg.z, GY - BR, sp); }
   }
   if (p.st.giant > 0 && !p.gnd) { b.sup = 'paw'; b.supTeam = p.team; b.power = true; ev(S, 'txt', p.x, p.y - 260, p.z, '앞발 스파이크!!', 3, 1); }
@@ -542,7 +586,7 @@ function hitSpike(S, p) {
   if (air && !S.tut && !S.shoe && Math.random() < (S.shoeP != null ? S.shoeP : full ? 0.25 : 0.035)) { const fw = p.team === 0 ? 1 : -1; S.shoe = { x: p.x, y: p.y - 10, z: p.z, vx: fw * 0.6 * Math.abs(b.vx) + fw * 200, vy: -380, vz: (b.vz || 0) * 0.5, rot: 0, by: p.i, gnd: 0, hit: -1 }; ev(S, 'txt', p.x, p.y - 210, p.z, '앗, 내 신발!', 3); } // v0.95 신발 날아감
   if (tag) { ev(S, 'txt', p.x, p.y - (full ? 232 : 180), p.z, tag, 1, 1); addGauge(p, bonus); }
   if (chain >= 2 && cpl.length === 2 && cpl[0] !== cpl[1] && cpl[1] !== p.i) { for (const q of S.players) if (q.team === p.team) addGauge(q, 6); ev(S, 'txt', p.x, p.y - 290, p.z, '팀플레이!', 1); } // v0.55 리시브·토스·스파이크를 다른 사람이 이어 가면 팀 게이지
-  S.stopT = air ? (full ? 0.08 : tag ? 0.06 : 0.05) : 0.03; /* v0.55 히트스톱: 약 0.03 / 강 0.05 / 풀파워 0.08 */
+  S.stopT = air ? (full ? 0.11 : tag ? 0.07 : 0.06) : 0.03; /* v0.55 히트스톱: 약 0.03 / 강 0.05 / 풀파워 0.08 */
   ev(S, 'hit', b.x, b.y, b.z, full ? 3 : tag ? 2 : air ? 1 : 0, p.i);
   p.stats.spk++; addGauge(p, full ? 14 : 9); tire(p, full ? 4.5 : 2.5);
 }
@@ -561,7 +605,7 @@ function hitBlock(S, p) {
     b.vx = f * (Math.abs(b.vx) * (boss ? 0.85 : 0.5) + (boss ? 240 : 190)); b.vy = wasPower ? (boss ? 420 : 240) : -160; b.vz *= 0.4; b.power = false;
     ev(S, 'block', b.x, b.y, b.z, 1); ev(S, 'txt', p.x, p.y - 190, p.z, boss ? '가시 장벽!' : '블로킹!', 1);
   }
-  p.stats.blk++; addGauge(p, 14); tire(p, 2); S.stopT = 0.09; ev(S, 'hit', b.x, b.y, b.z, 2, p.i);
+  p.stats.blk++; addGauge(p, 14); tire(p, 2); S.stopT = 0.11; ev(S, 'hit', b.x, b.y, b.z, 2, p.i);
 }
 function hitBody(S, p) {
   const b = S.ball, c = chOf(p), s = p.st;
@@ -573,8 +617,10 @@ function hitBody(S, p) {
   p.hitCd = 0.36; b.home = 0;
   if (s.down > 0 && c.id === 'bbabjji' && !p.ko && Math.random() < 0.5) { /* v0.50 바둥바둥 리시브는 절반 확률 */ lob(S, b, netD(T, 200) + rnd(-50, 50), p.z + rnd(-40, 40), GY - 240, GY - 430); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 1); ev(S, 'txt', p.x, p.y - 90, p.z, '바둥바둥 리시브!', 1); return; }
   if (strong && c.id === 'bami' && s.down <= 0) { lob(S, b, netD(T, 170) + rnd(-25, 25), (p.z + ZD / 2) / 2, GY - 240, GY - 450); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 3); ev(S, 'txt', p.x, p.y - 150, p.z, '밤송이 헤딩!', 1); p.stats.rcv++; return; }
+  if (strong && S.plan && S.plan.team === T && s.down <= 0) { lob(S, b, netD(T, 180), (p.z + ZD / 2) / 2, GY - 240, GY - 450); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 3); ev(S, 'txt', p.x, p.y - 150, p.z, '계산대로!', 1); p.stats.rcv++; return; } // v2.50 작전 중에는 강한 공에 몸을 맞아도 계산한 대로 튕겨 낸다
   if (strong && c.id === 'darai' && s.down <= 0) { s.stun = Math.max(s.stun, 0.45); lob(S, b, netD(T, 190) + rnd(-60, 60), p.z + rnd(-50, 50), GY - 240, GY - 420); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 2); ev(S, 'txt', p.x, p.y - 150, p.z, '텅!', 2); S.stopT = 0.08; return; }
   if (strong && p.bot && s.down <= 0 && s.frozen <= 0 && v <= 1150 && Math.random() < aiDf(S).dig * (S.boss ? 1 : 0.65)) { /* v1.36 PC 디그 0.65배 */ lob(S, b, netD(T, 190) + rnd(-60, 60), p.z + rnd(-50, 50), GY - 230, GY - 420); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 2); ev(S, 'txt', p.x, p.y - 150, p.z, '디그!', 1); p.stats.rcv++; return; } // v1.16 PC 강타 받아 내기(보통 25%·어려움 45%·지옥 60%)
+  if (strong && p.big > 0 && s.down <= 0 && s.frozen <= 0) { lob(S, b, netD(T, 190) + rnd(-50, 50), p.z + rnd(-40, 40), GY - 240, GY - 450); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 3); ev(S, 'txt', p.x, p.y - 190, p.z, '배치기!', 1); p.stats.rcv++; addGauge(p, 6); return; } // v2.53 거대화: 강한 공을 배로 튕겨 낸다
   if (strong && s.down <= 0 && s.frozen <= 0 && v <= 1150 && roleOf(p) === 'libero' && Math.random() < roleK(p, 'tough')) { lob(S, b, netD(T, 190) + rnd(-50, 50), p.z + rnd(-40, 40), GY - 240, GY - 440); b.power = false; ev(S, 'bump', b.x, b.y, b.z, 2); ev(S, 'txt', p.x, p.y - 150, p.z, '리베로 디그!', 1); p.stats.rcv++; addGauge(p, 6); return; } // v0.98 리베로: 강타를 절반 확률로 버텨 낸다
   if (strong && s.down <= 0 && s.frozen <= 0) {
     S.stopT = 0.13; ev(S, 'hit', b.x, b.y, b.z, 3, p.i);
@@ -614,7 +660,7 @@ function stripSpike(S, A) { // 공에 실은 필살기를 튕겨 낸다
   const b = S.ball, c = chOf(A);
   if (b.supTeam === A.team) { b.sup = null; b.home = 0; b.fuse = 0; } b.power = false; S.decoys = []; b.swapT = 0;
   if (S.mom && S.mom.team === A.team) S.mom = null;
-  if (c.sup === 'thorn') S.thornF = null; if (c.sup === 'ice') S.ice[1 - A.team] = 0;
+  if (c.sup === 'thorn') S.thornF = null; if (c.sup === 'ice') S.ice[1 - A.team] = 0; if (S.wait && S.wait.team === A.team) { S.wait = null; b.cap = false; b.vy = Math.max(b.vy, 60); }
 }
 function endCut(S, cut) {
   const A = S.players[cut.p], pend = S.pend === cut.p; S.pend = -1; if (!A) return;
@@ -633,7 +679,7 @@ function instantSuper(S, p) { // 컷인만 먼저 띄우고, 효과는 컷인이
 }
 function applyInstant(S, p) {
   const c = chOf(p), opp = S.players.filter(q => q.team !== p.team), b = S.ball;
-  if (S.boss && ['puppet', 'float', 'wrap', 'half', 'snore'].includes(c.sup)) { bossSuperHit(S, p, c.sup); if (c.sup === 'snore') { p.st.sleep = 0.4; } return; }
+  if (S.boss && ['puppet', 'float', 'wrap', 'half', 'snore', 'bread', 'scrub'].includes(c.sup)) { bossSuperHit(S, p, c.sup); if (c.sup === 'snore') { p.st.sleep = 0.4; } return; }
   if (c.sup === 'ufo') {
     if (b.cap || b.held || S.ufo) return;
     b.cap = true; b.vx = b.vy = b.vz = 0; b.home = 0; b.lastTeam = p.team; b.lastP = p.i; b.noP = -1; b.touches = 0; b.power = false; b.serial++;
@@ -652,16 +698,47 @@ function applyInstant(S, p) {
   } else if (c.sup === 'net') {
     S.netLive = { team: p.team, t: 12, by: p.i, dx: 0, tx: 0, mode: 0 }; /* v0.56 mode 1=우리 토스를 따라 우리 쪽으로 이동, 2=상대 공격을 마중 나가 상대 쪽으로 이동 */ ev(S, 'netlive', NETX, NETTOP, ZD / 2, p.team); ev(S, 'txt', NETX, NETTOP - 120, ZD / 2, '네트가 살아났다!', 1, 1);
   } else if (c.sup === 'half') {
-    for (const q of opp) { q.st.half = 8 * cool(q); /* v1.36 5초→8초 */ q.act = 'idle'; q.chg = 0; ev(S, 'half', q.x, q.y - 60, q.z); } ev(S, 'txt', oppD(p.team, 300), 220, ZD / 2, '반띵!! (삐약)', 3, 1);
+    for (const q of opp) { q.st.half = 8 * cool(q); /* v1.36 5초→8초 */ q.act = 'idle'; q.chg = 0; ev(S, 'half', q.x, q.y - 60, q.z); } ev(S, 'txt', oppD(p.team, 300), 220, ZD / 2, '반띵!! 삐약!', 3, 1);
   } else if (c.sup === 'heal') {
     for (const q of S.players) if (q.team === p.team) { q.hp = 100; if (q.ko) { q.ko = false; q.st.down = 0; } if (q !== p && chOf(q).sup !== 'heal') { q.supCap = (q.supCap || 99) + 1; /* 스너스가 채워 주면 1회 더 */ if (q.supBan) { q.supBan = 0; ev(S, 'txt', q.x, q.y - 170, q.z, '봉인 풀림!', 1); } else q.gauge = Math.min(100, q.gauge + 50); } /* v0.47 우리 편 +50, 봉인은 풀어 주기만 */ q.st.boost = 3; ev(S, 'heal', q.x, q.y - 60, q.z); }
     p.gauge = 0; for (const q of opp) q.gauge = Math.max(0, q.gauge - 25); ev(S, 'txt', p.x, p.y - 200, p.z, '기운 펄펄!', 1, 1); /* v0.45 상대 게이지 -25 */ if (opp[0]) ev(S, 'txt', opp[0].x, opp[0].y - 150, opp[0].z, '부럽다…', 0);
   } else if (c.sup === 'basin') {
     S.basin = { team: p.team, t: 20, by: p.i }; ev(S, 'basinOn', p.x, p.y - 120, p.z, p.team); ev(S, 'txt', p.x, p.y - 190, p.z, '다라이 대기! 공격해 봐~', 2); // v1.12 네트 위에 서 있지 않고 숨어 있다가, 상대가 공격하면 날아와 막는다
+  } else if (c.sup === 'bread') { // v2.50 상대마다 구석에 빵 하나씩. 홀린 사람은 stepPlayer 에서 빵으로 걸어간다
+    S.breads = []; let i = 0;
+    for (const q of opp) { if (q.ko) continue; const zf = opp.length === 1 ? (b.z > ZD / 2 ? 0.14 : 0.86) : [0.14, 0.86, 0.5][i % 3], bx = oppD(p.team, i % 3 === 2 ? 610 : 575); S.breads.push({ x: bx, z: ZD * zf, t: BREAD_T * (S.n > 1 ? 0.8 : 1) + 0.4, k: Math.floor(Math.random() * 4), by: q.i }); q.st.bread = BREAD_T * (S.n > 1 ? 0.8 : 1) * cool(q); q.act = 'idle'; q.chg = 0; q.shk = 0; i++; ev(S, 'bread', bx, GY - 30, ZD * zf); if (!q.bot) ev(S, 'txt', q.x, q.y - 190, q.z, '← → 빠르게 번갈아 눌러 정신 차리기!', 2); }
+    ev(S, 'txt', oppD(p.team, 300), 220, ZD / 2, '갓 구운 빵 나왔습니다~', 1, 1);
+  } else if (c.sup === 'scrub') { // v2.50 거대 칫솔이 네트 쪽에서 끝선까지 민다
+    S.scrub = { team: p.team, by: p.i, t: 0, d: 10, hit: {} }; ev(S, 'scrub', oppD(p.team, 40), GY, ZD / 2, p.team); ev(S, 'txt', oppD(p.team, 300), 220, ZD / 2, '치카치카 치카치카!', 4, 1);
+  } else if (c.sup === 'rose') {
+    S.rose = { team: p.team, t: ROSE_T, n: ROSE_N, by: p.i }; ev(S, 'rose', p.x, p.y - 80, p.z, p.team); ev(S, 'txt', netD(p.team, 320), 220, ZD / 2, '파란 장미가 피었다', 4, 1);
+  } else if (c.sup === 'plan') {
+    S.plan = { team: p.team, t: PLAN_T, by: p.i }; ev(S, 'plan', p.x, p.y - 120, p.z, p.team); ev(S, 'txt', p.x, p.y - 210, p.z, '작전 개시! 0.1mm도 틀리면 안 돼!', 1, 1);
   } else if (c.sup === 'snore') {
     for (const q of opp) { q.st.sleep = 3.0 * gutMul(q); q.act = 'idle'; q.chg = 0; ev(S, 'zzz', q.x, q.y - 100, q.z); }
     p.st.sleep = 0.4; ev(S, 'zzz', p.x, p.y - 100, p.z); ev(S, 'txt', p.x, p.y - 160, p.z, '…본인도 잠듦', 0);
   }
+}
+const BREAD_T = 2.8, ROSE_T = 20, ROSE_N = 2, PLAN_T = 15, FOAM_T = 7; // v2.50 새 필살기 길이(초)·횟수 — 밸런스 측정(tools/sim_super.js)으로 맞춘 값
+function stepNewSup(S) { // v2.50 칫솔·장미·작전·빵·대기 공의 시간 흐름
+  const b = S.ball, live = S.phase === 'rally';
+  if (live) { for (const T of [0, 1]) if (S.foam[T] > 0) S.foam[T] -= DT; if (S.rose && (S.rose.t -= DT) <= 0) S.rose = null; if (S.plan && (S.plan.t -= DT) <= 0) { ev(S, 'txt', netD(S.plan.team, 300), 230, ZD / 2, '작전 끝! 목이 쉬었다…', 0); S.plan = null; } }
+  if (S.breads.length) { for (const q of S.breads) { q.t -= DT; const o = S.players[q.by]; if (o && !(o.st.bread > 0) && q.t > 0.35) q.t = 0.35; } S.breads = S.breads.filter(q => q.t > 0); }
+  if (S.scrub) { const Q = S.scrub, T = 1 - Q.team, dir = Q.team === 0 ? 1 : -1; Q.t += DT; Q.d = Math.min(660, 10 + Math.max(0, Q.t - 0.18) * 620); const x = oppD(Q.team, Q.d);
+    for (const q of S.players) if (q.team === T && !q.ko && GY - q.y < 130 && (q.x - x) * dir < 34 * XS && (q.x - x) * dir > -70 * XS && !(q.st.down > 0 && Q.hit[q.i])) { // 칫솔 앞에 있으면 밀려난다
+      if (!Q.hit[q.i]) { Q.hit[q.i] = 1; q.act = 'idle'; q.chg = 0; hurt(S, q, 8); ev(S, 'txt', q.x, q.y - 150, q.z, '쓱싹!', 2); }
+      q.x = x + dir * 36 * XS; q.vx = dir * 420; q.st.stun = Math.max(q.st.stun, 0.12); }
+    if (Q.d >= 660 || !live) { for (const q of S.players) if (Q.hit[q.i] && live && !q.ko) { q.st.stun = 0; q.st.down = Math.max(q.st.down, 0.85 * gutMul(q)); q.stats.fall++; ev(S, 'slip', q.x, GY, q.z, '미끄덩~', 3); } if (live) { S.foam[T] = FOAM_T; ev(S, 'foam', oppD(Q.team, 330), GY, ZD / 2, T); } S.scrub = null; } }
+  if (S.wait) { const Q = S.wait; if (!live || !b.cap) { S.wait = null; return; } Q.t += DT; const hx = oppD(Q.team, 60), hy = NETTOP - 165;
+    if (Q.st === 0) { const k = Math.min(1, Q.t / 0.32); b.x = Q.x0 + (hx - Q.x0) * k; b.y = Q.y0 + (hy - Q.y0) * k - Math.sin(k * Math.PI) * 40; b.z = Q.z0 + (ZD / 2 - Q.z0) * k; if (k >= 1) { Q.st = 1; Q.t = 0; ev(S, 'wait', b.x, b.y, b.z, Q.no); ev(S, 'txt', b.x, b.y - 90, b.z, '잠시만 기다려 주세요', 0, 1); } }
+    else { b.x = hx; b.y = hy + Math.sin(Q.t * 3) * 7; b.z = ZD / 2; if (!Q.ding && Q.t >= Q.dur - 0.3) { Q.ding = 1; ev(S, 'ding', b.x, b.y, b.z); }
+      if (Q.t >= Q.dur) { const A = S.players[Q.by], c = chOf(A), os = openSpot(S, Q.team); b.cap = false; b.sup = null; b.home = 0; drive(S, b, os[0], os[1], GY - BR, powV(c, A) * 0.9); b.sup = 'wait'; b.supTeam = Q.team; b.power = true; b.lastTeam = Q.team; b.lastP = Q.by; b.touches = 0; b.noP = -1; b.teamCd = 0; b.serial++; S.wait = null; ev(S, 'txt', b.x, b.y - 60, b.z, '띵동! 고객님~', 1, 1); ev(S, 'spike', b.x, b.y, b.z, 1, -1); ev(S, 'hit', b.x, b.y, b.z, 3, -1); } } }
+}
+function roseSave(S) { // v2.50 푸른 장미: 우리 바닥에 떨어지는 공을 한 번 받아 준다. true 면 처리 끝
+  const R = S.rose, b = S.ball; if (!R || sideOf(b.x) !== R.team || S.phase !== 'rally' || b.x < 0 || b.x > CW) return false;
+  const T = R.team, x = b.x, z = b.z; R.n--; b.y = GY - BR - 2; b.sup = null; b.home = 0; b.power = false; b.out = false; b.srv = false; b.flt = 0; b.fuse = 0; S.decoys = [];
+  lob(S, b, netD(T, 190), (b.z + ZD / 2) / 2, GY - 240, GY - 500); b.lastTeam = T; b.lastP = R.by; b.noP = -1; b.touches = 1; b.chain = 1; b.nice = 0; b.cpl = []; b.quick = false; b.lastKind = 'bump'; b.setBy = -1; b.serial++; b.teamCd = 0; S.stopT = 0.12;
+  ev(S, 'roseSave', x, GY, z, T, R.n); ev(S, 'txt', x, GY - 170, z, R.n > 0 ? '기적!' : '마지막 기적!', 4, 1); if (R.n <= 0) S.rose = null; return true;
 }
 function hitSuper(S, p) {
   const b = S.ball, c = chOf(p), T = p.team;
@@ -676,8 +753,10 @@ function hitSuper(S, p) {
     S.mom = { team: T, st: 0, t: 0, x: oppD(T, 640), z: mz, by: p.i }; ev(S, 'mom', S.mom.x, GY, mz, T); ev(S, 'txt', p.x, p.y - 180, p.z, '엄마아~!', 1, 1);
     ev(S, 'bump', b.x, b.y, b.z, 1); p.stats.spk++; return;
   }
+  if (c.sup === 'wait') { b.sup = null; b.home = 0; b.float = 0; b.flt = 0; b.cap = true; b.vx = b.vy = b.vz = 0; S.wait = { team: T, by: p.i, st: 0, t: 0, dur: rnd(1.0, 2.4), x0: b.x, y0: b.y, z0: b.z, no: 9990 + Math.floor(Math.random() * 10) }; p.stats.spk++; ev(S, 'spike', b.x, b.y, b.z, 0, p.i); return; } // v2.50 공이 네트 위에서 기다린다
   b.sup = c.sup; b.supTeam = T; b.power = true; b.float = 0; b.home = 0; p.stats.spk++;
-  if (c.sup === 'thorn') { drive(S, b, tg.x, tg.z, GY - 200, sp * 0.95); b.home = 2.6; b.power = false; const pts = []; for (let i = 0; i < 5; i++) pts.push([oppD(T, 80 + i * 105 + rnd(-25, 25)), rnd(50, ZD - 50)]); S.thornF = { team: 1 - T, n: 2, pts }; ev(S, 'txt', oppD(T, 330), GY - 40, ZD / 2, '바닥에 가시가!', 3); } // v0.45 상대 바닥 가시: 2점 동안, 밟으면 잠깐 멈춤
+  if (c.sup === 'gust') { drive(S, b, tg.x, tg.z, GY - BR, sp * 1.02); b.gph = Math.random() < 0.5 ? 0 : Math.PI; ev(S, 'gust', b.x, b.y, b.z, p.i); ev(S, 'txt', p.x, p.y - 190, p.z, '후~~~!!', 3, 1); }
+  else if (c.sup === 'thorn') { drive(S, b, tg.x, tg.z, GY - 200, sp * 0.95); b.home = 2.6; b.power = false; const pts = []; for (let i = 0; i < 5; i++) pts.push([oppD(T, 80 + i * 105 + rnd(-25, 25)), rnd(50, ZD - 50)]); S.thornF = { team: 1 - T, n: 2, pts }; ev(S, 'txt', oppD(T, 330), GY - 40, ZD / 2, '바닥에 가시가!', 3); } // v0.45 상대 바닥 가시: 2점 동안, 밟으면 잠깐 멈춤
   else if (c.sup === 'hot') { drive(S, b, tg.x, tg.z, GY - BR, sp * 0.9); b.fuse = 3.0; }
   else if (c.sup === 'ice') { drive(S, b, tg.x, tg.z, GY - BR, sp); S.ice[1 - T] = 6.5; ev(S, 'freeze', oppD(T, 300), GY - 20, ZD / 2, '빙판 주의!', 3); }
   else if (c.sup === 'bogo') {
@@ -741,6 +820,10 @@ function netCross(S, from) { // 공이 네트를 넘는 순간: 춤추는 네트
   }
   return false;
 }
+function headwind(S, T) { // v2.50 베니후 '맞바람 부채': 상대가 세게 친 공이 T팀 코트로 넘어오는 순간 24% 느려진다
+  const b = S.ball; if (b.lastTeam === T || b.lastTeam < 0 || !b.power || b.cap || b.held) return; const p = S.players.find(q => q.team === T && chOf(q).id === 'benihu' && !q.ko && !busy(q)); if (!p) return;
+  b.vx *= 0.76; b.vz *= 0.76; b.vy = b.vy > 0 ? b.vy * 0.76 : b.vy; ev(S, 'headwind', b.x, b.y, b.z, p.i);
+}
 function openSpot(S, T) { // T팀이 노릴 상대 코트의 빈자리
   let best = null, bd = -1; for (let i = 0; i < 24; i++) { const cx = oppD(T, rnd(60, 420)), cz2 = rnd(40, ZD - 40); let d = 1e9; for (const o of S.players) if (o.team !== T && !o.ko) d = Math.min(d, Math.hypot(o.x - cx, (o.z - cz2) * 1.4)); if (d > bd) { bd = d; best = [cx, cz2]; } }
   return best;
@@ -774,7 +857,7 @@ function stepStage(S) { // 경기장 장치: 목욕탕 수증기, 옥상 비둘�
     if (g.st === 0 && g.t > 0.9) { g.st = 1; g.t = 0; }
     else if (g.st === 1) { const k = Math.min(1, g.t / 0.45); g.x += (b.x - g.x) * k; g.y += (b.y - g.y) * k; g.z += (b.z - g.z) * k;
       if (S.phase !== 'rally' || b.held || b.cap) { g.st = 2; g.t = 0; }
-      else if (g.t > 0.45 || d3(g.x, g.y, g.z, b.x, b.y, b.z) < 30) { b.vx += rnd(-1, 1) * 260; b.vz += rnd(-1, 1) * 160; b.vy = Math.min(b.vy, -rnd(150, 320)); ev(S, 'txt', b.x, b.y - 50, b.z, '퍽! (구구)', 2); ev(S, 'pigeon', b.x, b.y, b.z); g.st = 2; g.t = 0; }
+      else if (g.t > 0.45 || d3(g.x, g.y, g.z, b.x, b.y, b.z) < 30) { b.vx += rnd(-1, 1) * 260; b.vz += rnd(-1, 1) * 160; b.vy = Math.min(b.vy, -rnd(150, 320)); ev(S, 'txt', b.x, b.y - 50, b.z, '퍽! 구구!', 2); ev(S, 'pigeon', b.x, b.y, b.z); g.st = 2; g.t = 0; }
     } else if (g.st === 2) { g.x += 600 * DT * g.dir; g.y -= 300 * DT; if (g.t > 1.6) S.pig = null; }
   }
   if (S.shoe) { const h = S.shoe; if (!h.gnd) { h.vy += 1500 * S.env.g * DT; h.x += h.vx * DT; h.y += h.vy * DT; h.z = clamp(h.z + h.vz * DT, 10, ZD - 10); h.rot += 14 * DT * Math.sign(h.vx || 1);
@@ -793,7 +876,7 @@ function stepStage(S) { // 경기장 장치: 목욕탕 수증기, 옥상 비둘�
   S.envT -= DT; if (S.envT > 0) return;
   if (e.steam) { S.envT = rnd(15, 22); for (let i = 0; i < 2; i++) S.steams.push({ x: rnd(CW * 0.15, CW * 0.85), z: rnd(ZD * 0.2, ZD * 0.8), t: 4.5, r: rnd(150, 230) * XS }); ev(S, 'steam', NETX, GY - 200, ZD / 2); }
   else if (e.pigeon) { if (b.held || b.cap || b.y > GY - 260 || S.pig) { S.envT = 0.5; return; } S.envT = rnd(19, 28); const dir = Math.random() < 0.5 ? 1 : -1; S.pig = { st: 0, t: 0, x: dir > 0 ? -60 : CW + 60, y: 120, z: b.z, dir }; ev(S, 'txt', b.x, 200, b.z, '구구?', 2); }
-  else if (e.quake) { S.envT = rnd(24, 36); ev(S, 'quake', NETX, GY, ZD / 2); ev(S, 'shake', NETX, GY, ZD / 2, 2); ev(S, 'txt', NETX, 170, ZD / 2, '쿠웅! 군고구마 주의!', 3, 1);
+  else if (e.quake) { S.envT = rnd(24, 36); ev(S, 'quake', NETX, GY, ZD / 2); ev(S, 'shake', NETX, GY, ZD / 2, 2); ev(S, 'txt', NETX, 92, ZD / 2, '쿠웅! 군고구마 주의!', 3, 1);
     const n = S.n + 2; for (let i = 0; i < n; i++) { const tgt = Math.random() < 0.6 ? S.players[Math.floor(Math.random() * S.players.length)] : null; S.pots.push({ x: clamp(tgt ? tgt.x + rnd(-70, 70) : rnd(60, CW - 60), 40, CW - 40), z: clamp(tgt ? tgt.z + rnd(-50, 50) : rnd(30, ZD - 30), 20, ZD - 20), t: rnd(1.2, 1.9), hit: false }); } }
   else if (e.sand) { S.envT = rnd(26, 38); const T = Math.random() < 0.5 ? 0 : 1; ev(S, 'wave', netD(T, 540), GY, ZD / 2, T); ev(S, 'txt', netD(T, 420), 230, ZD / 2, '파도다!', 3); for (const p of S.players) if (p.team === T && Math.abs(p.x - NETX) > 420 * XS) { p.st.wet2 = 2.5; ev(S, 'txt', p.x, p.y - 140, p.z, '첨벙!', 2); } } // v0.51 백사장: 파도가 코트 뒤쪽을 덮쳐 2.5초 느려짐
   else if (e.fest) { S.envT = rnd(60, 80); /* v1.26 30~40초 → 60~80초 */ if (S.itemsOn) { spawnItem(S, 0); spawnItem(S, 1); ev(S, 'txt', NETX, 210, ZD / 2, '떨이 세일!', 3, 1); } } // v0.51 야시장: 아이템 두 개가 한꺼번에
@@ -841,7 +924,7 @@ function doServe(S, p, power, inp, chg, flt) {
 function ballNear(S, p, mul) {
   const b = S.ball, s = psc(p), f = fdir(p);
   if (b.held || b.cap) return false;
-  const ck = ctl(S, p), reach = 96 * s * (chOf(p).id === 'jiae' ? 1.2 : chOf(p).id === 'snurse' ? 1.05 : 1) * roleK(p, 'reach') * mul * ck.reach * botK(S, p, 'breach') * prsK(S, p) * (!p.bot && b.lastTeam >= 0 && b.lastTeam !== p.team ? RCV_K : 1);
+  const ck = ctl(S, p), reach = 96 * s * (chOf(p).id === 'jiae' ? 1.2 : chOf(p).id === 'snurse' ? 1.05 : 1) * roleK(p, 'reach') * pkK(p, 'reach') * (p.glove > 0 ? 1.25 : 1) * mul * (S.plan && S.plan.team === p.team ? (S.n === 1 ? 1.35 : 1.18) : 1) * ck.reach * botK(S, p, 'breach') * prsK(S, p) * (!p.bot && b.lastTeam >= 0 && b.lastTeam !== p.team ? RCV_K : 1);
   return Math.hypot(b.x - p.x - f * 10 * s, b.y - p.y + 56 * s, (b.z - p.z) * ck.zk) < reach; // 2.5D라 깊이를 맞추기 어렵다 → 깊이 차이는 덜 따진다
 }
 /* v0.60~0.61 온라인 전용: 내 캐릭터의 이동·점프·동작(받기·모으기·스파이크·블로킹·다이빙)을 화면에서 먼저 계산한다.
@@ -849,7 +932,7 @@ function ballNear(S, p, mul) {
    S = 가장 최근에 받은 서버 상태(+ env, pred), p = 내 캐릭터 사본, inp = 그 틱의 키, edge = 그 틱에 새로 눌린 키 */
 function predMove(S, p, inp, edge) {
   useCourt(S.n);
-  const c = chOf(p), s = p.st, inc = busy(p), ice = S.ice[p.team] > 0, ck = ctl(S, p), b = S.ball, serving = S.phase === 'serve' && S.server === p.i;
+  const c = chOf(p), s = p.st, inc = busy(p), ice = slick(S, p.team), ck = ctl(S, p), b = S.ball, serving = S.phase === 'serve' && S.server === p.i;
   let mx = 0, mz = 0;
   if (!inc && p.act !== 'dive') { mx = ((inp & K.R) ? 1 : 0) - ((inp & K.L) ? 1 : 0); mz = ((inp & K.D) ? 1 : 0) - ((inp & K.U) ? 1 : 0); }
   if (serving) { mx = 0; mz = 0; } // v2.03 stepPlayer 와 같음
@@ -915,7 +998,7 @@ function predMove(S, p, inp, edge) {
   if (p.act === 'charge') { if (serving) { /* 서브 모으기는 서버만 */ } else if (inp & K.S) p.chg = Math.min(1, (p.chg || 0) + DT / (p.bot ? 0.5 : SPK_CHG)); else { p.act = 'spike'; p.actT = 0; } } // (공이 지나갈 때 자동으로 때리는 것은 서버가 정한다)
   else if (p.act !== 'idle') { p.actT += DT; const dur = p.act === 'bump' ? 0.32 : p.act === 'spike' ? 0.36 : p.act === 'super' ? 0.55 : p.act === 'dive' ? (S.env.sand ? 0.62 : 0.82) : 9; if (p.actT >= dur) { p.act = 'idle'; p.actT = 0; } }
 }
-const SUP_ST = new Set(['giant', 'shrink', 'half', 'float', 'wrap', 'boost', 'sleep']);
+const SUP_ST = new Set(['giant', 'shrink', 'half', 'float', 'wrap', 'boost', 'sleep', 'bread', 'fresh']);
 function stepPlayer(S, p) {
   if (p.gone) { p.x = p.team === 0 ? -900 : CW + 900; p.vx = p.vz = 0; p.inp = 0; return; }
   if (p.chalSpk) { p.inp = 0; return; } // v1.81 스파이크 리시브의 상대 스파이커는 chalRecvStep이 움직임 // v0.95 도전 모드: 상대가 없는 종목
@@ -923,8 +1006,8 @@ function stepPlayer(S, p) {
   const wasFloat = s.float > 0, wasGiant = s.giant > 0;
   const live = S.phase === 'rally' || S.tut; // v1.36 필살기로 걸린 효과(거대화·반띵·둥실·김밥·잠·부스트)는 경기가 진행 중일 때만 시간이 간다
   for (const k in s) if (s[k] > 0 && (live || !SUP_ST.has(k))) s[k] = Math.max(0, s[k] - DT);
-  if (p.big > 0) p.big -= DT; if (p.mini > 0) p.mini -= DT; if (p.fast > 0) p.fast -= DT; if (p.soot > 0) p.soot -= DT; if (p.hitCd > 0) p.hitCd -= DT;
-  if (wasGiant && s.giant <= 0) { s.shrink = 1.3; s.stun = Math.max(s.stun, 0.7); ev(S, 'txt', p.x, p.y - 120, p.z, '깨갱…', 2); }
+  if (p.big > 0) p.big -= DT; if (p.mini > 0) p.mini -= DT; if (p.fast > 0) p.fast -= DT; if (p.glove > 0) p.glove -= DT; if (p.spring > 0) p.spring -= DT; if (p.soot > 0) p.soot -= DT; if (p.hitCd > 0) p.hitCd -= DT;
+  if (wasGiant && s.giant <= 0) { s.shrink = 1; s.stun = Math.max(s.stun, 0.4); /* v2.52 만두(치와와) 2:2 승률이 낮아 뒤끝을 줄임(전 1.3초·0.7초) */ ev(S, 'txt', p.x, p.y - 120, p.z, '깨갱…', 2); }
   if (s.giant > 0 && live && Math.round(s.giant / DT) % 95 === 0) { ev(S, 'txt', p.x, p.y - 290, p.z, '멍!!', 3); ev(S, 'shake', p.x, p.y, p.z, 1); for (const q of S.players) if (q.team !== p.team && !q.ko && q.gnd && q.st.down <= 0) { q.st.stun = Math.max(q.st.stun, 0.35 * cool(q)); q.act = 'idle'; q.chg = 0; ev(S, 'txt', q.x, q.y - 130, q.z, '움찔!', 0); } } // 짖을 때마다 상대가 움찔
   if (s.down > 0 && S.players.some(q => q !== p && q.team === p.team && chOf(q).id === 'snurse' && !q.ko && q.st.down <= 0 && Math.hypot(q.x - p.x, q.z - p.z) < 300)) s.down = Math.max(0, s.down - DT); // 스너스 응급처치: 근처면 두 배 빨리 일어난다
   if (c.id === 'snurse' && S.phase !== 'rally' && !p.ko) p.hp = Math.min(100, p.hp + STA.rest * DT);
@@ -938,10 +1021,11 @@ function stepPlayer(S, p) {
     const k = p.ko ? 0.035 : 0.07; for (const n of ['down', 'stun', 'frozen', 'sleep', 'flat']) if (s[n] > 0) s[n] = Math.max(0, s[n] - k);
     ev(S, 'wig', p.x, p.y - 50, p.z, p.i);
   }
-  if (!p.bot && (s.puppet > 0 || s.float > 0)) { // v1.15 해킹·무중력은 좌우 방향키를 번갈아 빠르게 누르면 풀린다
+  if (!p.bot && (s.puppet > 0 || s.float > 0 || s.bread > 0)) { // v1.15 해킹·무중력은 좌우 방향키를 번갈아 빠르게 누르면 풀린다
     p.shk = Math.max(0, (p.shk || 0) - DT * 1.5); const d = (raw & K.L) ? 1 : (raw & K.R) ? 2 : 0;
     if (d && p.lastLR && d !== p.lastLR) { p.shk++; ev(S, 'wig', p.x, p.y - 50, p.z, p.i);
       if (s.float > 0) { s.float = Math.max(0, s.float - 0.22); if (s.float <= 0) ev(S, 'txt', p.x, p.y - 150, p.z, '버둥버둥 탈출!', 1); }
+      if (s.bread > 0) { s.bread = Math.max(0, s.bread - 0.24); if (s.bread <= 0) ev(S, 'txt', p.x, p.y - 150, p.z, '정신 차렸다!', 1); }
       if (s.puppet > 0 && p.shk >= 10) { s.puppet = 0; p.pupN = 0; p.shk = 0; ev(S, 'txt', p.x, p.y - 150, p.z, '해킹 풀림!', 1); } }
     if (d) p.lastLR = d;
   } else p.shk = 0;
@@ -951,11 +1035,16 @@ function stepPlayer(S, p) {
     const src = S.players[p.pupBy]; const si = src ? src.inp : 0;
     inp = ((si & 1) << 1) | ((si & 2) >> 1) | (si & (K.U | K.D)) | (p.gnd ? (si & K.S) : 0);
   }
+  if (s.tun > 0) { inp = 0; p.vx = p.vz = 0; p.wasTun = 1; } else if (p.wasTun) { p.wasTun = 0; ev(S, 'dig', p.x, GY, p.z, p.i, 1); }
+  if (s.bread > 0) { // v2.50 빵 냄새에 홀림: 제 빵으로 걸어가 먹는다
+    const q = S.breads.find(o => o.by === p.i); inp = 0;
+    if (q) { const dx = q.x - p.x, dz = q.z - p.z, near = Math.hypot(dx, dz) < 40 * XS; if (!near) { if (Math.abs(dx) > 8) inp |= dx > 0 ? K.R : K.L; if (Math.abs(dz) > 8) inp |= dz > 0 ? K.D : K.U; } else if (!q.eat) { q.eat = 1; ev(S, 'txt', p.x, p.y - 150, p.z, '냠냠!', 0); } if (near) p.hp = Math.min(100, p.hp + 4 * DT); }
+  }
   const serving = S.phase === 'serve' && S.server === p.i;
   if (serving && !p.atSrv) { const hx0 = netD(p.team, SRV); if (Math.abs(p.x - hx0) < 12) p.atSrv = true; else if (S.phaseT > 3.5) { p.x = hx0; p.vx = 0; p.atSrv = true; } }
   const toSrv = serving && !p.atSrv, inc = busy(p), reset = (S.phase === 'serve' && (S.phaseT < 0.9 || toSrv)) || S.phase === 'swap';
   let mx = 0, mz = 0;
-  const spd = pSpeed(S, p) * (p.act === 'charge' && p.gnd ? 0.6 : 1) * (toSrv ? 1.7 : 1), ice = S.ice[p.team] > 0;
+  const spd = pSpeed(S, p) * (p.act === 'charge' && p.gnd ? 0.6 : 1) * (s.bread > 0 ? 0.62 : 1) * (toSrv ? 1.7 : 1), ice = slick(S, p.team);
   if (reset) { const h = home(S, p); mx = Math.abs(h[0] - p.x) < 10 ? 0 : (h[0] > p.x ? 1 : -1); mz = Math.abs(h[1] - p.z) < 10 ? 0 : (h[1] > p.z ? 1 : -1); inp = 0; }
   else if (!inc && p.act !== 'dive') { mx = ((inp & K.R) ? 1 : 0) - ((inp & K.L) ? 1 : 0); mz = ((inp & K.D) ? 1 : 0) - ((inp & K.U) ? 1 : 0); }
   if (serving && !reset) { mx = 0; mz = 0; } // v2.03 서브: 캐릭터는 끝선 가운데에 서 있고, 방향키(↑↓←→)는 모두 과녁만 움직임
@@ -963,7 +1052,7 @@ function stepPlayer(S, p) {
   // 스파이크 조준: S로 뛰어 힘을 모으는(또는 휘두르는) 동안에는 공을 칠 자리로 저절로 날아가고, 방향키는 때릴 곳(상대 코트)만 고른다
   const spkAim = !p.bot && !serving && !p.gnd && p.act === 'charge' && !inc; // v1.95 스파이크: 누른 채 떠 있는 동안 몸은 공 쪽으로 저절로, 방향키는 과녁만
   if (spkAim) { mx = 0; mz = 0; }
-  const aimAir = !p.bot && ck.assist > 0 && !p.gnd && (p.act === 'spike' || p.act === 'charge' || (p.jumpHold && p.act === 'idle')) && !serving && !inc && !reset && s.puppet <= 0 && s.wrap <= 0 && s.float <= 0;
+  const aimAir = !p.bot && ck.assist > 0 && !p.gnd && (p.act === 'spike' || p.act === 'charge' || (p.jumpHold && p.act === 'idle')) && !serving && !inc && !reset && s.puppet <= 0 && s.wrap <= 0 && s.float <= 0 && !(s.bread > 0);
   if (aimAir) {
     const b = S.ball, ux = mx, uz = mz, ak = AIR_K * Math.min(1.08, ck.assist / 1.12); /* v1.21 도움을 약하게: 방향키 + 끄는 힘 일부 */
     if (S.phase === 'rally' && !b.held && !b.cap && !noTouch(S, p) && (sideOf(b.x) === p.team || Math.abs(b.x - NETX) < 90 * XS) && Math.abs(b.x - p.x) < AIR_R * XS) {
@@ -972,7 +1061,7 @@ function stepPlayer(S, p) {
     }
   }
   if (mx && mz && !aimAir) { mx *= 0.7071; mz *= 0.7071; }
-  if (!aimAir && !spkAim && !p.bot && ck.assist > 0 && !inc && !reset && !serving && p.act !== 'dive' && S.phase === 'rally' && s.puppet <= 0 && s.wrap <= 0 && !(inp & (K.U | K.D)) && !noTouch(S, p)) { // 깊이 자동 맞춤
+  if (!aimAir && !spkAim && !p.bot && ck.assist > 0 && !inc && !reset && !serving && p.act !== 'dive' && S.phase === 'rally' && s.puppet <= 0 && s.wrap <= 0 && !(s.bread > 0) && !(inp & (K.U | K.D)) && !noTouch(S, p)) { // 깊이 자동 맞춤
     const b = S.ball, L = S.pred && S.pred.land; let tz = null;
     if (!b.held && !b.cap) {
       if (!p.gnd && Math.abs(b.x - p.x) < 190) tz = b.z;
@@ -980,7 +1069,7 @@ function stepPlayer(S, p) {
     }
     if (tz !== null && Math.abs(tz - p.z) > 5) mz = clamp((tz - p.z) / 36, -1, 1) * Math.min(1, (p.gnd ? DEP_K : DEP_AIR) * ck.assist);
   }
-  { const m2 = !reset && !serving && s.puppet <= 0 && s.wrap <= 0 ? magX(S, p, inp) : null; if (m2 !== null) mx = m2; } // v2.05 쉬움: 좌우 자리 자동 맞춤
+  { const m2 = !reset && !serving && s.puppet <= 0 && s.wrap <= 0 && !(s.bread > 0) ? magX(S, p, inp) : null; if (m2 !== null) mx = m2; } // v2.05 쉬움: 좌우 자리 자동 맞춤
   if (p.act === 'dive') { // 정해진 거리(diveLen)만큼만 미끄러진다
     if (p.actT < 0.26) { const v = 600 + (c.id === 'sene' ? 260 : 0); p.vx = p.diveX * v; p.vz = p.diveZ * v; }
     else { const fr = (ice ? 600 : S.env.slip ? 1300 : S.env.wet ? 1900 : 2600) * DT, v = Math.hypot(p.vx, p.vz); if (v > fr) { p.vx *= (v - fr) / v; p.vz *= (v - fr) / v; } else p.vx = p.vz = 0; }
@@ -997,7 +1086,7 @@ function stepPlayer(S, p) {
   if (p.item && S.phase === 'rally' && !p.ko && (p.bot ? botItem(S, p) : (edge & K.I))) useItem(S, p); // v0.51 F로 아이템 사용
   if (supLocked(p)) p.gauge = 0;
   if (S.thornF && S.thornF.team === p.team && p.gnd && !p.ko && !(s.stun > 0) && !(s.thcd > 0)) for (const q of S.thornF.pts) if (Math.hypot(p.x - q[0], (p.z - q[1]) * 1.3) < 34 * XS) { s.stun = 0.45; s.thcd = 1.3; hurt(S, p, 3); ev(S, 'txt', p.x, p.y - 140, p.z, '따끔!', 2); break; } // v0.45 바닥 가시를 밟으면 잠깐 멈춤
-  if (!p.bot && !reset && s.puppet <= 0 && ((serving && S.ball.held) || (S.phase === 'rally' && !p.gnd))) { // v0.40 조준 칸: 서브·점프 중 방향키를 한 번 누를 때마다 목표가 한 칸씩 옮겨지고, 손을 떼도 유지된다
+  if (!p.bot && !reset && s.puppet <= 0 && !(s.bread > 0) && ((serving && S.ball.held) || (S.phase === 'rally' && !p.gnd))) { // v0.40 조준 칸: 서브·점프 중 방향키를 한 번 누를 때마다 목표가 한 칸씩 옮겨지고, 손을 떼도 유지된다
     const F = fdir(p) > 0 ? K.R : K.L, Bk = F === K.R ? K.L : K.R;
     if (!p.aimOn) { p.aimOn = true; p.aimX = inp & F ? 1 : inp & Bk ? -1 : 0; p.aimZ = inp & K.U ? -1 : inp & K.D ? 1 : 0; p.aimSx = 350; p.aimSz = p.aimSz0 = p.z; }
     else if (!serving && !((inp & K.S) || p.jumpHold || p.act === 'charge' || p.act === 'spike')) { /* v1.89 스파이크도 S를 누른(힘 모으기) 뒤에는 조준 칸 고정 */ if (edge & F) p.aimX = Math.min(1, p.aimX + 1); if (edge & Bk) p.aimX = Math.max(-1, p.aimX - 1); if (edge & K.U) p.aimZ = Math.max(-1, p.aimZ - 1); if (edge & K.D) p.aimZ = Math.min(1, p.aimZ + 1); }
@@ -1010,7 +1099,7 @@ function stepPlayer(S, p) {
     }
     if (S.slowCmb && S.slowP === p.i && p.gnd) S.slowCmb = false;
   }
-  const noCtl = inc || reset || s.wrap > 0 || s.puppet > 0;
+  const noCtl = inc || reset || s.wrap > 0 || s.puppet > 0 || s.bread > 0;
   let jumped = false;
   if (!inc && !reset && p.gnd && p.act !== 'dive' && s.float <= 0 && !serving) {
     if (s.wrap > 0) { if (mx || mz || (edge & K.S)) { p.vy = -290; p.gnd = false; } }
@@ -1030,7 +1119,7 @@ function stepPlayer(S, p) {
       if (p.sky) { p.sky = false; p.vy = -520; ev(S, 'crash', p.x, GY, p.z, p.i); }
       else { p.vy = -p.vy * 0.42; p.vx *= 0.6; p.vz *= 0.6; ev(S, 'land', p.x, GY, p.z); }
     } else if (!p.gnd) {
-      p.gnd = true; p.jf = 0; p.sky = false; if (p.vy > 500) ev(S, 'land', p.x, GY, p.z); if (chOf(p).id === 'dalgareum') p.st.moon = 0.7; /* v0.50 저중력: 착지 뒤 0.7초 빨라짐 */
+      p.gnd = true; p.jf = 0; p.sky = false; if (p.vy > 500) ev(S, 'land', p.x, GY, p.z); if (chOf(p).id === 'dalgareum') { p.st.moon = 0.7; p.st.drop = 0; } /* v0.50 저중력: 착지 뒤 0.7초 빨라짐 */
       if (p.act === 'spike' || p.act === 'block' || p.act === 'super' || p.act === 'charge' || p.act === 'bump') { p.act = 'idle'; p.chg = 0; } p.spkOn = false;
       if (p.fell) { p.fell = false; p.st.stun = Math.max(p.st.stun, 0.55 * cool(p)); hurt(S, p, 8); ev(S, 'bonk', p.x, p.y - 30, p.z, '쿵! 엉덩방아', 3); }
     }
@@ -1045,17 +1134,17 @@ function stepPlayer(S, p) {
   else { const hi = serving ? CW + out : Math.max(CW - m, px0); if (p.x > hi) { p.x = hi; p.vx = 0; } if (p.x < NX + NETW / 2 + m) { p.x = NX + NETW / 2 + m; p.vx = Math.max(0, p.vx); } }
   if (slap && p.x !== x0) { p.vx = slap; if (Math.abs(p.x - NETX) < 80 * XS) ev(S, 'bonk', p.x, p.y - 60, p.z, '네트에 찰싹!', 3); }
   if (p.z < 14) { p.z = 14; p.vz = 0; } if (p.z > ZD - 14) { p.z = ZD - 14; p.vz = 0; }
-  if (p.gnd && !inc && Math.hypot(p.vx, p.vz) > 90) for (const q of S.peels) if (q.t > 0 && Math.hypot(q.x - p.x, q.z - p.z) < 30) {
+  if (p.gnd && !inc && Math.hypot(p.vx, p.vz) > 90) for (const q of S.peels) if (q.t > 0 && Math.hypot(q.x - p.x, q.z - p.z) < 24) {
     q.t = 0; p.st.down = 1.15 * gutMul(p); const v = Math.hypot(p.vx, p.vz); p.vx = p.vx / v * 420; p.vz = p.vz / v * 420; p.vy = -330; p.gnd = false; p.act = 'idle'; p.chg = 0; p.stats.fall++; hurt(S, p, 10); ev(S, 'slip', p.x, GY, p.z, '미끄덩~', 3);
   }
-  if (c.id === 'mandu' && p.gnd && Math.hypot(p.vx, p.vz) < 12 && S.phase === 'rally' && !inc) addGauge(p, 7 * DT);
+  if (c.id === 'mandu' && p.gnd && Math.hypot(p.vx, p.vz) < 12 && S.phase === 'rally' && !inc) addGauge(p, (S.n > 1 ? 4.5 : 7) * DT); /* v2.52 여럿이 할 때 만두의코고는소리만 필살기가 두 배쯤 자주 나와서(PC 승률 66%) 낮잠 충전을 줄임 */
   p.inReach = ballNear(S, p, 1) ? p.inReach + DT : 0;
   // ----- 액션 -----
   if (noCtl && p.act === 'charge') { p.act = 'idle'; p.chg = 0; }
   const canAct = !noCtl && !jumped && (p.act === 'idle' || p.act === 'charge' || (p.act !== 'dive' && p.actT > 0.2));
   if (canAct && (S.phase === 'rally' || serving)) {
-    const pk = S.ball.lastTeam >= 0 && S.ball.lastTeam !== p.team ? 1.45 - 0.75 * (S.ball.prs || 0) : 1; // 약한 공은 나이스 타이밍이 넉넉, 강한 공은 짧다
-    const pr2 = p.bot ? Math.random() : p.inReach / (ck.perf * pk || 1), bp = p.bot ? aiPerf(S, p) : 0, pf = p.bot ? pr2 < bp * pk : pr2 <= 1; p.pfK = p.bot ? pr2 / (bp * pk || 1) : pr2; // pfK: 나이스 창 안에서 얼마나 일찍 눌렀나(0~1)
+    const pk = (S.ball.lastTeam >= 0 && S.ball.lastTeam !== p.team ? 1.45 - 0.75 * (S.ball.prs || 0) : 1) * (c.id === 'jisehan' ? 1.45 : 1) * pkK(p, 'nice'); // 약한 공은 나이스 타이밍이 넉넉, 강한 공은 짧다
+    const pr2 = p.bot ? Math.random() : p.inReach / (ck.perf * pk || 1), bp = p.bot ? aiPerf(S, p) : 0, pf = S.plan && S.plan.team === p.team ? true : p.bot ? pr2 < bp * pk : pr2 <= 1; p.pfK = p.bot ? pr2 / (bp * pk || 1) : pr2; // pfK: 나이스 창 안에서 얼마나 일찍 눌렀나(0~1)
     const b = S.ball;
     let press = edge;
     if (p.bufA > 0) { press |= K.A; p.bufA = 0; }
@@ -1066,7 +1155,7 @@ function stepPlayer(S, p) {
     else if (press & K.A) {
       if (serving) { if (!p.srvA) p.srvA = 0.001; } // v0.55 A를 짧게 = 언더, 길게(0.22초+) = 플로터
       else if (p.gnd && (mx || mz) && !ballNear(S, p, 1.25)) {
-        const v = Math.hypot(mx, mz), maxD = DIVE_LEN * roleK(p, 'dive') * (c.id === 'sene' ? 1.45 : 1) * (S.env.slip || S.ice[p.team] > 0 ? 1.3 : 1);
+        const v = Math.hypot(mx, mz), maxD = DIVE_LEN * roleK(p, 'dive') * (c.id === 'sene' ? 1.45 : 1) * (S.env.slip || ice ? 1.3 : 1);
         tire(p, 2); p.act = 'dive'; p.actT = 0; p.hitDone = false; p.diveX = mx / v; p.diveZ = mz / v; p.diveX0 = p.x; p.diveZ0 = p.z; p.diveLen = maxD; p.chg = 0;
         const L = S.pred && S.pred.land; // 쉬움·보통: 공이 떨어질 곳으로 저절로 향하고, 그 자리를 지나치지 않는다
         if (!p.bot && ck.assist > 0 && L && !b.held && !b.cap && sideOf(L.x) === p.team) {
@@ -1112,9 +1201,9 @@ function contacts(S) {
   { const h = S.bh || (S.bh = []); S.bhI = ((S.bhI | 0) + 1) & 15; h[S.bhI] = { x: b.x, y: b.y, z: b.z, ser: b.serial }; } // v0.61 최근 16틱의 공 위치(지연이 있는 사람의 타격 판정에 쓴다)
   for (let oi = 0; oi < np; oi++) {
     const p = S.players[S.tick & 1 ? oi : np - 1 - oi]; if (S.phase !== 'rally' || b.cap || (S.netLive && S.netLive.mode && !S.netLive.done)) return; /* v0.56 네트가 움직이는 중엔 결과가 정해진 공 */
-    if (p.hitCd > 0 || p.gone || p.chalSpk) continue;
+    if (p.hitCd > 0 || p.gone || p.chalSpk || p.st.tun > 0) continue;
     if (b.lastTeam === p.team && b.teamCd > 0) continue;
-    const ck = ctl(S, p), s = psc(p), f = fdir(p), c = chOf(p), rm = (c.id === 'jiae' ? 1.2 : c.id === 'snurse' ? 1.05 : 1) * roleK(p, 'reach') * ck.reach * botK(S, p, 'breach') * prsK(S, p) * (S.rallyHits === 0 && b.lastTeam !== p.team ? (b.ultra ? 1 : 1.12) : 1) * (p.ck || 1) * (!p.bot && b.lastTeam >= 0 && b.lastTeam !== p.team ? RCV_K : 1);
+    const ck = ctl(S, p), s = psc(p), f = fdir(p), c = chOf(p), rm = (c.id === 'jiae' ? 1.2 : c.id === 'snurse' ? 1.05 : 1) * roleK(p, 'reach') * pkK(p, 'reach') * (p.glove > 0 ? 1.25 : 1) * (S.plan && S.plan.team === p.team ? (S.n === 1 ? 1.35 : 1.18) : 1) * ck.reach * botK(S, p, 'breach') * prsK(S, p) * (S.rallyHits === 0 && b.lastTeam !== p.team ? (b.ultra ? 1 : 1.12) : 1) * (p.ck || 1) * (!p.bot && b.lastTeam >= 0 && b.lastTeam !== p.team ? RCV_K : 1);
     const lg = !p.bot && p.lagT > 0 ? Math.min(12, p.lagT | 0) : 0, hb = lg ? S.bh[(S.bhI - lg) & 15] : null, vb = hb && hb.ser === b.serial ? hb : b; // v0.61 그 사람 화면에 보이던 공 위치(최대 0.2초 전, 그 사이 공을 누가 쳤으면 지금 위치)
     const dist = (x, y, z) => Math.hypot(vb.x - x, vb.y - y, (vb.z - z) * ck.zk), bodyD = d3(b.x, b.y, b.z, p.x, p.y - 46 * s, p.z);
     if (!busy(p)) {
@@ -1135,26 +1224,55 @@ function contacts(S) {
 
 /* ---------- 아이템 ---------- */
 function useItem(S, p) { // 가진 아이템을 쓴다
-  const type = p.item; p.item = null; if (!type) return;
+  const type = p.item; if (!type) return;
+  if (type === 'hole') { const L = holeSpot(S, p); if (!L) { if (!p.bot && !((p.holeM || 0) > S.time)) { p.holeM = S.time + 1; ev(S, 'txt', p.x, p.y - 150, p.z, '공이 우리 쪽에 떨어질 때 써요', 0); } return; } const ox = p.x, oz = p.z; p.x = L.x; p.z = L.z; p.vx = p.vz = 0; p.act = 'idle'; p.chg = 0; p.st.tun = L.d; if (p.bot) { const M = S.teamAI[p.team]; M.chaser = p.i; M.err *= 0.3; M.errZ *= 0.3; M.miss = false; M.wake = Math.min(M.wake || 0, S.time); } ev(S, 'dig', ox, GY, oz, p.i, 0); }
+  p.item = null; p.stats.it = (p.stats.it | 0) + 1;
   const team = p.team, mine = S.players.filter(q => q.team === team), opp = S.players.filter(q => q.team !== team), nm = ITEMS.find(i => i.id === type).name;
   ev(S, 'item', p.x, p.y - 80, p.z, type, team); ev(S, 'txt', p.x, p.y - 150, p.z, nm + '!', team === 0 ? 4 : 5);
-  if (type === 'cheese') addGauge(p, 50 / ((p.gk || 1) * GAUGE_K));
-  else if (type === 'big') { p.big = 8; p.mini = 0; }
-  else if (type === 'fast') for (const q of mine) q.fast = 6;
+  if (type === 'cheese') addGauge(p, 40 / ((p.gk || 1) * GAUGE_K));
+  else if (type === 'big') { p.big = 12; p.mini = 0; }
+  else if (type === 'fast') for (const q of mine) { q.fast = 9; q.hp = Math.min(100, q.hp + 20); }
   else if (type === 'mini') for (const q of opp) { q.mini = 6; q.big = 0; }
-  else if (type === 'banana') for (let i = 0; i < 4; i++) S.peels.push({ x: oppD(team, rnd(70, 560)), z: rnd(30, ZD - 30), t: 14 });
+  else if (type === 'banana') for (let i = 0; i < 3; i++) S.peels.push({ x: oppD(team, rnd(70, 560)), z: rnd(30, ZD - 30), t: 14 });
   else if (type === 'balloon') S.ball.float = 4;
+  else if (type === 'glove') for (const q of mine) q.glove = 8;
+  else if (type === 'spring') for (const q of mine) q.spring = 12;
+  else if (type === 'hammer') { const b = S.ball, q = opp.filter(v => !v.ko).sort((u, v) => Math.hypot(u.x - b.x, u.z - b.z) - Math.hypot(v.x - b.x, v.z - b.z))[0]; if (q) { q.st.stun = Math.max(q.st.stun, 1.4 * cool(q)); q.act = 'idle'; q.chg = 0; ev(S, 'bonk', q.x, q.y - 110 * psc(q), q.z, '뿅!', 3); } }
+  else if (type === 'lift') { S.lift = { team, t: 8 }; ev(S, 'lift', NETX, NETTOP, ZD / 2, team); }
+  else if (type === 'wheel') { const b = S.ball, q = opp.filter(v => !v.ko).sort((u, v) => Math.hypot(u.x - b.x, u.z - b.z) - Math.hypot(v.x - b.x, v.z - b.z))[0]; S.wheels.push({ id: S.itemId++, team: 1 - team, x: oppD(team, 95), z: q ? clamp(q.z, 34, ZD - 34) : ZD / 2, t: 0, dir: team === 0 ? 1 : -1, back: 0, hit: {} }); }
   else if (type === 'heal') for (const q of mine) { q.hp = Math.min(100, q.hp + 60); if (q.ko) q.ko = false; q.st.down = 0; q.st.flat = 0; }
+}
+function holeSpot(S, p) { // v2.53 땅굴 삽: 공이 우리 코트에 떨어질 때만. 솟아날 자리와 땅속에 있는 시간
+  const b = S.ball, L = S.pred && S.pred.land; if (b.held || b.cap || b.out || !L || sideOf(L.x) !== p.team || !p.gnd || busy(p)) return null;
+  const m = 30 * XS, x = L.x - fdir(p) * 12, lo = p.team === 0 ? m : NETX + NETW / 2 + m, hi = p.team === 0 ? NETX - NETW / 2 - m : CW - m; return { x: clamp(x, lo, hi), z: clamp(L.z, 16, ZD - 16), d: clamp(L.t - 0.42, 0.1, 0.3) }; }
+const WHV = 560; // 굴렁쇠 치즈 빠르기
+function stepWheels(S) { // v2.53 굴렁쇠 치즈: 네트 앞에 쿵 떨어진 뒤 끝선까지 굴러갔다가 한 번 돌아온다
+  for (const w of S.wheels) { const t0 = w.t; w.t += DT; if (w.t < 0.5) continue; if (t0 < 0.5) ev(S, 'whd', w.x, GY, w.z);
+    w.x += w.dir * WHV * XS * DT * (w.back ? 0.8 : 1); if (!w.back && (w.dir > 0 ? w.x > CW - 34 : w.x < 34)) { w.back = 1; w.dir = -w.dir; w.hit = {}; ev(S, 'whb', w.x, GY - 50, w.z); }
+    else if (w.back && Math.abs(w.x - NETX) < 70 * XS) { w.end = 1; ev(S, 'whx', w.x, GY - 40, w.z); }
+    if (S.phase !== 'rally') continue;
+    for (const p of S.players) if (p.team === w.team && !w.end && !w.hit[p.i] && !p.ko && p.gnd && !(p.st.down > 0) && !(p.st.tun > 0) && !p.gone && Math.abs(p.x - w.x) < 44 * XS && Math.abs(p.z - w.z) < 34) {
+      w.hit[p.i] = 1; if (p.big > 0 || p.st.giant > 0) { w.end = 1; ev(S, 'whx', w.x, GY - 40, w.z); ev(S, 'txt', p.x, p.y - 190, p.z, '배로 튕겼다!', 4); continue; }
+      p.st.flat = 0.85 * gutMul(p); p.st.down = Math.max(p.st.down, p.st.flat); p.act = 'idle'; p.chg = 0; p.vx = p.vz = 0; p.stats.fall++; hurt(S, p, 8); ev(S, 'bonk', p.x, p.y - 60, p.z, '납작!', 3); } }
+  S.wheels = S.wheels.filter(w => !w.end && w.t < 9);
+}
+function wheelDodge(S, p) { // PC는 굴러오는 치즈를 난이도에 따라 옆으로 비키거나 뛰어넘는다
+  if (!p.gnd || busy(p) || p.act !== 'idle' || ballNear(S, p, 1.3)) return;
+  for (const w of S.wheels) { if (w.team !== p.team || w.t < 0.3 || w.hit[p.i]) continue; const d = (p.x - w.x) * w.dir; if (d < 0 || d > 230 * XS || Math.abs(p.z - w.z) > 46) continue;
+    const k = p.i + (w.back ? 'b' : 'a'), M = w.dg || (w.dg = {}); if (M[k] === undefined) M[k] = Math.random() < ({ easy: 0.25, normal: 0.45, hard: 0.62, hell: 0.78 }[S.diff] || 0.5); if (!M[k]) continue;
+    const up = p.z < w.z && p.z > 60 || p.z > ZD - 60; p.inp = (p.inp & ~(K.U | K.D)) | (up ? K.U : K.D); return; }
 }
 function spawnItem(S, side) { // 코트 바닥에 아이템이 생긴다(코트마다 한 개까지)
   const T = side === 0 || side === 1 ? side : Math.random() < 0.5 ? 0 : 1; if (S.items.some(i => sideOf(i.x) === T)) return;
-  const it = { id: S.itemId++, type: ITEMS[Math.floor(Math.random() * ITEMS.length)].id, x: netD(T, rnd(90, 560)), y: GY - 46, z: rnd(40, ZD - 40), t: 14 };
+  const it = { id: S.itemId++, type: pickItem(S), x: netD(T, rnd(90, 560)), y: GY - 46, z: rnd(40, ZD - 40), t: 14 };
   S.items.push(it); ev(S, 'spawn', it.x, it.y, it.z);
 }
+const ITW = { hammer: 0.6, hole: 0.7, lift: 0.75, banana: 0.8, wheel: 0.85 }; // v2.53 효과를 재 보니 센 것들
+function pickItem(S) { const L = S.boss ? ITEMS.filter(i => !['mini', 'banana', 'hammer', 'wheel', 'lift'].includes(i.id)) : ITEMS, W = L.map(i => i.id === S.lastIt ? 0 : ITW[i.id] || 1); let r = Math.random() * W.reduce((a, b) => a + b, 0), k = 0; while (k < L.length - 1 && (r -= W[k]) > 0) k++; return S.lastIt = L[k].id; } // v2.53 보스전에는 상대 선수에게 쓰는 아이템이 나오지 않는다
 function stepItems(S) {
   const b = S.ball;
   for (const q of S.peels) q.t -= DT; S.peels = S.peels.filter(q => q.t > 0);
-  if (b.float > 0) b.float -= DT;
+  if (b.float > 0) b.float -= DT; if (S.wheels.length) stepWheels(S); if (S.lift && S.phase === 'rally' && (S.lift.t -= DT) <= 0) S.lift = null;
   if (!S.itemsOn || S.phase !== 'rally') return;
   for (const T of [0, 1]) if (!(S.boss && T === 1) && (S.itemT2[T] -= DT) <= 0) { S.itemT2[T] = rnd(35, 50) * (S.env.fest ? 0.7 : 1); spawnItem(S, T); } // v0.52 코트마다 20~30초에 하나 → v1.26 35~50초(첫 아이템 20~35초)
   for (const it of S.items) {
@@ -1172,6 +1290,9 @@ function botItem(S, p) { // PC가 아이템을 쓸 때
   if (t === 'heal') return mine.some(q => q.ko || q.hp < 50);
   if (t === 'balloon') return b.lastTeam !== p.team && !b.held && sideOf(b.x) !== p.team && b.power;
   if (t === 'big') return b.lastTeam === p.team || sideOf(b.x) === p.team;
+  if (t === 'glove') return b.lastTeam >= 0 && b.lastTeam !== p.team; if (t === 'spring') return b.lastTeam === p.team; if (t === 'hammer') return b.lastTeam === p.team && !b.held; // v2.52
+  if (t === 'wheel' || t === 'lift') return b.lastTeam === p.team && !b.held;
+  if (t === 'hole') { const L = S.pred && S.pred.land; if (!L || b.lastTeam === p.team || b.held || sideOf(L.x) !== p.team || L.t > 1.1) return false; return !mine.some(q => !busy(q) && Math.hypot(q.x - L.x, q.z - L.z) < Math.max(140, L.t * 500) * XS); }
   return true;
 }
 
@@ -1213,7 +1334,7 @@ function aiTeam(S, team, pr) {
     Tm.miss = b.power && Math.random() < Math.min(0.9, D.miss * (1 + heat(S)) * (S.boss ? 1 : 1.45)); // v1.36 강스파이크는 PC가 덜 받는다(타이밍 놓침 1.45배)
     Tm.wake = S.time + (b.lastTeam === team ? 0.04 : D.react * rnd(0.7, 1.3) * (soft ? 0.7 : 1)); Tm.tac = Math.random(); Tm.tacZ = Math.random();
   }
-  const able = p => !(busy(p) || p.st.wrap > 0 || p.st.puppet > 0 || p.st.float > 0 || p.act === 'dive');
+  const able = p => p.st.tun > 0 || !(busy(p) || p.st.wrap > 0 || p.st.puppet > 0 || p.st.float > 0 || p.st.bread > 0 || p.act === 'dive');
   const homing = b.home > 0 && b.supTeam !== team;
   const dxz = (p, x, z) => Math.hypot(p.x - x, p.z - z);
   let best = null, bestCost = 1e9, bestIt = null;
@@ -1263,6 +1384,9 @@ function aiTeam(S, team, pr) {
         if (c.sup === 'ufo') { if (sideOf(pr.land.x) === team && pr.land.t < 0.75 && !b.cap) inp |= K.X; }
         else if (c.sup === 'net') { if (b.lastTeam !== team && b.lastTeam >= 0 && sideOf(b.x) !== team && b.touches >= 1 && !S.basin && !S.netLive) inp |= K.X; }
         else if (c.sup === 'basin') { if (!S.basin && b.lastTeam !== team && sideOf(b.x) !== team && S.players.some(q => q.team !== team && !q.gnd && (q.act === 'charge' || q.act === 'spike' || q.jumpHold))) inp |= K.X; } // v0.50 다라이는 상대가 스파이크하려고 뛸 때 // 다라이·네트는 상대가 공격하려 할 때
+        else if (c.sup === 'rose') { if (!S.rose && (S.boss || (b.lastTeam >= 0 && b.lastTeam !== team && b.touches >= 1))) inp |= K.X; } // v2.50 상대가 공격을 준비할 때 미리
+        else if (c.sup === 'plan') { if (!S.plan && ((b.lastTeam === team && b.touches <= 1) || (b.lastTeam !== team && sideOf(pr.land.x) === team))) inp |= K.X; }
+        else if (c.sup === 'scrub') { if (!S.scrub && b.lastTeam === team && sideOf(pr.land.x) !== team && pr.land.t > 0.2 && pr.land.t < 1.2) inp |= K.X; }
         else if (c.sup === 'heal') { const oppG = S.players.filter(q => q.team !== team).reduce((m, q) => Math.max(m, q.gauge), 0); if (S.players.some(q => q.team === team && (q.hp < 55 || q.ko || (q !== p && q.gauge < 40))) || p.hp < 70 || oppG >= 60) inp |= K.X; } // v0.50 1:1에서도: 내 체력 70 미만이거나 상대 게이지 60 이상
         else if (b.lastTeam === team && sideOf(pr.land.x) !== team && pr.land.t > 0.25 && pr.land.t < 1.1) inp |= K.X;
       }
@@ -1321,7 +1445,7 @@ function aiTeam(S, team, pr) {
         let hx = h[0], hz = h[1];
         if (p === front && oppAttack && D.block > 0 && !(RC && !RC.blk) && Tm.roll < D.block * (BLK_N[S.n] || 1)) {
           hx = netD(team, 58); hz = (Tm.bz != null ? Tm.bz : b.z) + Tm.errZ * 1.8 + (Tm.roll2 - 0.5) * 60; { const NX = NETX + (S.netLive ? S.netLive.dx || 0 : 0), lim = NETW / 2 + 24 * psc(p) + 16; hx = team === 0 ? Math.min(hx, NX - lim) : Math.max(hx, NX + lim); } /* v1.62 네트에 막혀 못 가는 자리(거대화·움직이는 네트)를 목표로 삼아 제자리걸음하지 않게 */ // 공 깊이를 조금 늦게, 오차를 두고 따라간다(코스를 비틀면 피할 수 있게)
-          const atk = opp.find(q => !q.gnd && Math.abs(q.x - NETX) < 260 * XS && d3(b.x, b.y, b.z, q.x, q.y - 80, q.z) < 190);
+          const atk = opp.find(q => !q.gnd && Math.abs(q.x - NETX) < 260 * XS && d3(b.x, b.y, b.z, q.x, q.y - 80, q.z) < (chOf(q).id === 'dalgareum' ? DAL_BLK : 190)); // v2.50 달가름은 천천히 떠올라 PC가 너무 일찍 읽었다(막힘 15% → 다른 캐릭터 수준)
           go(hx, hz, 12);
           if (atk && p.gnd && dxz(p, hx, hz) < 70) { inp &= ~K.S; press(K.S); }
           if (!p.gnd && p.vy < 200 && p.act === 'idle' && d3(b.x, b.y, b.z, p.x, p.y - 110, p.z) < 300) press(K.S);
@@ -1370,6 +1494,7 @@ function step(S) {
   const b = S.ball;
   S.pred = predict(S);
   if (S.phase !== 'over') { aiTeam(S, 0, S.pred); if (!S.boss) aiTeam(S, 1, S.pred); } else for (const p of S.players) if (p.bot) p.inp = 0;
+  if (S.wheels.length && S.phase === 'rally') for (const p of S.players) if (p.bot) wheelDodge(S, p);
   if (S.boss && S.phase !== 'over') { if (S.phase === 'bossev') bossEvBots(S); else bossBots(S); }
   if (b.out && S.phase === 'rally' && S.pred && S.pred.land && (S.pred.land.x < 0 || S.pred.land.x > CW)) for (const p of S.players) if (p.bot && p.team !== b.lastTeam) p.inp = 0; // PC는 나가는 서브를 건드리지 않고 지켜본다
   if (S.chal && S.chal.k === 'spike' && S.chal.wait && S.phase === 'rally') chalSpikeWait(S); // v2.04 쉬움·보통: A를 누르면 토스(그 A는 다른 동작에 안 씀)
@@ -1393,6 +1518,7 @@ function step(S) {
   if (S.ufo && (S.phase === 'rally' || S.ufo.st === 2)) stepUfo(S);
   if (S.mom) stepMom(S);
   if (S.netLive) stepNetLive(S);
+  stepNewSup(S);
   if (S.phase === 'rally') { if (S.netLive && !S.netLive.mode && (S.netLive.t -= DT) <= 0) S.netLive = null; if (S.basin && (S.basin.t -= DT) <= 0) S.basin = null; }
   stepStage(S);
   if (S.boss) bossStep(S);
@@ -1418,18 +1544,19 @@ function step(S) {
             b.vx += ((tx - b.x) / d * 600 - b.vx) * k2; b.vy += ((ty - b.y) / d * 600 - b.vy) * k2; b.vz += ((tz - b.z) / d * 600 - b.vz) * k2;
           }
           b.nog = true; ballStep(S, b, DT / 2, true); b.nog = false;
-          if (b.home <= 0) ev(S, 'txt', b.x, b.y - 40, b.z, '(가시공이 지쳤다)', 0);
-        } else { const L = S.netLive, nx0 = NETX + (L ? L.dx : 0), px0 = b.x; ballStep(S, b, DT / 2, true); const nx1 = NETX + (L ? L.dx : 0); if ((px0 < nx0) !== (b.x < nx1) && netCross(S, px0 < nx0 ? 0 : 1)) continue; }
+          if (b.home <= 0) ev(S, 'txt', b.x, b.y - 40, b.z, '가시공이 지쳤다', 0);
+        } else { if (b.sup === 'gust') { b.gph = (b.gph || 0) + DT / 2 * 13; b.vz += Math.cos(b.gph) * 5200 * DT / 2; b.vx += Math.cos(b.gph) * 1300 * DT / 2; } /* v2.50 붉은 회오리: 좌우로 휘청 */ const L = S.netLive, nx0 = NETX + (L ? L.dx : 0), px0 = b.x; ballStep(S, b, DT / 2, true); const nx1 = NETX + (L ? L.dx : 0); if ((px0 < nx0) !== (b.x < nx1)) { if (netCross(S, px0 < nx0 ? 0 : 1)) continue; headwind(S, px0 < nx0 ? 1 : 0); } }
         b.rot += b.vx * DT / 2 / BR;
         if (b.prsSer !== b.serial) { b.prsSer = b.serial; b.prs = ballPrs(b); }
         if (b.srv && sideOf(b.x) !== b.lastTeam) b.srv = false; // 서브가 네트를 넘어감
-        if (b.ceilFault) { b.ceilFault = false; b.srv = false; ev(S, 'txt', NETX, 250, ZD / 2, '서브 실패! (천장)', 3, 1); point(S, 1 - b.lastTeam, -1); break; }
+        if (b.ceilFault) { b.ceilFault = false; b.srv = false; ev(S, 'txt', NETX, 250, ZD / 2, '서브 실패! 천장에 닿았다', 3, 1); point(S, 1 - b.lastTeam, -1); break; }
+        if (b.y + BR >= GY && roseSave(S)) continue; // v2.50 푸른 장미
         if (b.y + BR >= GY) {
           b.y = GY - BR;
           if ((b.out || S.env.windy) && (b.x < 0 || b.x > CW) && !(S.netLive && S.netLive.mode && !S.netLive.done)) { // v0.51 아웃은 실제로 떨어진 자리로 판정(바람에 밀려 들어오면 인, 밀려 나가면 아웃)
             const R = S.ref, od = b.x < 0 ? -b.x : b.x - CW, lt = b.lastTeam;
             if (R && R.n > 0 && !S.chal && R.team === 1 - lt && od < 90 * XS) { // v0.95 심판 뒤끝(v2.05 도전과제에서는 없음): 원한 있는 팀에 불리하게 '인'
-              ev(S, 'ground', b.x, GY, b.z, 0, 0); ev(S, 'txt', clamp(b.x, 200, CW - 200), 260, b.z, '인!? (심판 뒤끝)', 3, 1); ev(S, 'txt', NETX + 62 * XS, GY - 410, -40, '흥!', 3);
+              ev(S, 'ground', b.x, GY, b.z, 0, 0); ev(S, 'txt', clamp(b.x, 200, CW - 200), 260, b.z, '인!? 심판 뒤끝!', 3, 1); ev(S, 'txt', NETX + 62 * XS, GY - 410, -40, '흥!', 3);
               point(S, lt, -1); b.vy = -Math.abs(b.vy) * 0.5; b.vx *= 0.6; b.vz *= 0.6; break;
             }
             ev(S, 'ground', b.x, GY, b.z, 0, 0); ev(S, 'txt', clamp(b.x, 200, CW - 200), 260, b.z, b.outK === 'serve' ? '서브 아웃!' : '아웃!', 2, 1);
@@ -1437,13 +1564,13 @@ function step(S) {
             if (R && R.n <= 0 && !S.tut && Math.random() < (S.refP != null ? S.refP : 0.15)) { /* v1.50 5%·앞쪽 절반만 → 15%·양쪽(너무 드물어 못 봤다) */ R.team = lt; R.n = 2; R.st = 2; R.t = 0; ev(S, 'ref', b.x, GY, b.z, lt); ev(S, 'txt', NETX + 62 * XS, GY - 410, -40, '아야!! 두고 보자…', 3); } // v0.95 심판 쪽 아웃 공 약 5%가 심판 얼굴에
             break;
           }
-          const NL = S.netLive && S.netLive.mode && !S.netLive.done ? S.netLive : null, side = NL ? (b.x < NETX + NL.dx ? 0 : 1) : sideOf(b.x), scorer = NL ? (side !== NL.team ? NL.by : -1) : b.lastTeam === 1 - side ? b.lastP : -1; if (NL) { NL.done = true; ev(S, 'txt', NETX + NL.dx, NETTOP - 130, ZD / 2, '네트 대이동 득점!!', 1, 1); }
+          const NL = S.netLive && S.netLive.mode && !S.netLive.done ? S.netLive : null, side = NL ? (b.x < NETX + NL.dx ? 0 : 1) : sideOf(b.x), scorer = NL ? (side !== NL.team ? NL.by : -1) : b.lastTeam === 1 - side ? b.lastP : S.atk && S.atk.t === 1 - side && b.lastTeam === side && b.touches <= 1 && S.players[S.atk.p] ? S.atk.p : -1; if (NL) { NL.done = true; ev(S, 'txt', NETX + NL.dx, NETTOP - 130, ZD / 2, '네트 대이동 득점!!', 1, 1); }
           { const R = S.ref; if (!NL && R && R.n > 0 && !S.chal && b.lastTeam === R.team && side !== R.team && Math.min(b.x, CW - b.x) < NETX * 0.45 && Math.random() < 0.6) { // v0.95 심판 뒤끝: 원한 있는 팀이 끝선 가까이 넣은 공은 '아웃'
-            ev(S, 'ground', b.x, GY, b.z, 0, 0); ev(S, 'txt', clamp(b.x, 200, CW - 200), 260, b.z, '아웃!? (심판 뒤끝)', 3, 1); ev(S, 'txt', NETX + 62 * XS, GY - 410, -40, '흥!', 3);
+            ev(S, 'ground', b.x, GY, b.z, 0, 0); ev(S, 'txt', clamp(b.x, 200, CW - 200), 260, b.z, '아웃!? 심판 뒤끝!', 3, 1); ev(S, 'txt', NETX + 62 * XS, GY - 410, -40, '흥!', 3);
             point(S, 1 - R.team, -1); b.vy = -Math.abs(b.vy) * 0.5; b.vx *= 0.6; b.vz *= 0.6; b.home = 0; break; } }
-          ev(S, 'ground', b.x, GY, b.z, b.sup || 0, b.power || b.sup ? 1 : 0); if (b.power || b.sup) S.stopT = 0.07;
+          ev(S, 'ground', b.x, GY, b.z, b.sup || 0, b.power || b.sup ? 1 : 0); if (b.power || b.sup) S.stopT = 0.11;
           if (scorer >= 0 && b.power && roleOf(S.players[scorer]) === 'spiker') addGauge(S.players[scorer], 10); // v0.95 스파이커 득점 보너스
-          if (S.rallyHits === 0 && scorer >= 0) { ev(S, 'txt', NETX, 250, ZD / 2, '서브 에이스!', 1, 1); addGauge(S.players[scorer], 12); }
+          if (S.rallyHits === 0 && scorer >= 0) { ev(S, 'txt', NETX, 250, ZD / 2, '서브 에이스!', 1, 1); addGauge(S.players[scorer], 12); S.players[scorer].stats.ace = (S.players[scorer].stats.ace | 0) + 1; }
           const hot = b.sup === 'hot';
           point(S, 1 - side, scorer); b.vy = -Math.abs(b.vy) * 0.5; b.vx *= 0.6; b.vz *= 0.6; b.home = 0;
           if (hot) explode(S);
@@ -1484,7 +1611,7 @@ function drill(S, i) { // i번 선수가 받아 올린 공이 네트 앞에 떠 
   b.x = p.x + fdir(p) * 20; b.y = p.y - 90; b.z = p.z; b.vz = 0;
   lob(S, b, netD(T, 140), ZD / 2, GY - BR, GY - 560);
 }
-const CHAL = { serve: { name: '서브 과녁', goal: '서브 10번 · 과녁 가운데일수록 고득점 · 어려움부터 세기도' }, spike: { name: '스파이크 과녁', goal: '스파이크 10번 · 과녁 가운데일수록 고득점 · 어려움부터 세기도' }, recv: { name: '스파이크 리시브', goal: '강스파이크 10개 · 타이밍이 좋을수록 높은 점수' }, rally: { name: '랠리', goal: '칠 때마다 점수 · 나이스는 3배 · 30회 넘기면 보너스' } }; // v1.81 도전 모드 전부 점수제 + 스파이크 리시브
+const CHAL = { serve: { name: '서브 과녁', goal: '서브 10번 · 과녁 가운데에 가까울수록 점수가 높아요 · 어려움부터는 세기도 봐요' }, spike: { name: '스파이크 과녁', goal: '스파이크 10번 · 과녁 가운데에 가까울수록 점수가 높아요 · 어려움부터는 세기도 봐요' }, recv: { name: '스파이크 리시브', goal: '강스파이크 10개를 받아요 · 타이밍이 좋을수록 점수가 높아요' }, rally: { name: '랠리', goal: '칠 때마다 점수가 올라요 · 나이스는 3배 · 30번을 넘기면 보너스' } }; // v1.81 도전 모드 전부 점수제 + 스파이크 리시브
 function chalMe(S) { return S.players.find(q => !q.bot) || S.players[0]; }
 function chalServe(S) { // 서브 시작 때 도전 모드 준비
   const C2 = S.chal, me = chalMe(S), T = me.team, b = S.ball; C2.side = -1;
@@ -1593,7 +1720,11 @@ function bossSay(S, s, col) { ev(S, 'txt', S.boss.x, GY - 470, S.boss.z, s, col 
 function bossSt(B, st) { if (B.st !== st) { B.st = st; B.stT = 0; } }
 function aiD(S) { return S.boss ? 'normal' : S.diff; } // v1.29 보스전에서 난이도는 보스만 바꾼다(우리 편 PC는 늘 보통 실력)
 const BOSS_ALLY = { react: 0.23, err: 20, block: 0.3, dive: 0.55, perf: 0.1, two: 0.14, sup: 0.8, chg: 0.55, miss: 0.22, counter: 0.3, dig: 0.25 }; // v1.30 보스전 우리 편 PC 실력은 v1.29 보통 그대로(일반 대전 보통만 쉬워짐)
-function aiDf(S) { return S.boss ? BOSS_ALLY : (DIFFS[S.diff] || DIFFS.normal); }
+DIFFS.auto = Object.assign({}, DIFFS.normal, { name: '자동' }); // v2.50 자동 난이도: S.autoL(0 쉬움 ~ 1 보통 ~ 2 어려움)에 맞춰 두 난이도 사이 값을 쓴다
+function autoDf(S) { const L = clamp(S.autoL == null ? 0.5 : S.autoL, 0, 2); if (S._ad && S._adL === L) return S._ad; const A = L < 1 ? DIFFS.easy : DIFFS.normal, B = L < 1 ? DIFFS.normal : DIFFS.hard, k = L < 1 ? L : L - 1, df = { rperf: 'perf', tperf: 'perf', breach: 1, bskill: 1 }, g = (o, q) => o[q] != null ? o[q] : typeof df[q] === 'string' ? o[df[q]] : df[q], o = { name: '자동' };
+  for (const q of ['react', 'err', 'block', 'dive', 'perf', 'rperf', 'tperf', 'two', 'sup', 'chg', 'miss', 'counter', 'dig', 'breach', 'bskill']) o[q] = g(A, q) + (g(B, q) - g(A, q)) * k; S._ad = o; S._adL = L; return o; }
+function aiDf(S) { return S.boss ? BOSS_ALLY : S.diff === 'auto' ? autoDf(S) : (DIFFS[S.diff] || DIFFS.normal); }
+function pkK(p, k) { return (p.pk && p.pk[k]) || 1; } // v2.50 빱알컵 강화 카드(곱하는 값)
 function bossRecvChance(S) {
   const B = S.boss, b = S.ball, base = B.rage ? 0.82 : [0, 0.72, 0.76, 0.8][B.ph]; // v1.29 보스가 리시브를 더 잘한다(전 0.42·0.47·0.52)
   if (b.sup || B.groggy > 0 || B.exh || B.charge || b.parry || S.ufo) return 0;
@@ -1686,7 +1817,7 @@ function bossStep(S) {
     if (!B.hold && !B.groggy && !B.exh && !B.charge && !B.shield && B.stT > 0.9 && ['spike', 'toss', 'cast', 'summon', 'sweep', 'taunt', 'flinch', 'wind'].includes(B.st)) bossSt(B, d > 40 ? 'move' : 'idle');
     if (B.st === 'idle' && d > 40) bossSt(B, 'move'); if (B.st === 'move' && d <= 40) bossSt(B, 'idle'); }
   if (B.charge && live) { B.charge.t -= DT; bossSt(B, 'charge'); if (B.charge.t <= 0) { B.charge = null; bossSay(S, '암흑 대포 발사!!'); if (!b.held && !B.hold && b.lastTeam === 1 && sideOf(b.x) === 0) { /* 공이 우리 쪽이면 바로 발사 */ } B.cannon = true; } }
-  if (B.shield && live) { B.shield.t -= DT; if (B.shield.t <= 0) { B.shield = null; ev(S, 'txt', B.x, GY - 400, B.z, '(방패가 사라졌다)', 0); } }
+  if (B.shield && live) { B.shield.t -= DT; if (B.shield.t <= 0) { B.shield = null; ev(S, 'txt', B.x, GY - 400, B.z, '방패가 사라졌다', 0); } }
   if (B.orbs && live) { // 7 무적 + 치즈 구슬
     B.orbT -= DT; for (const o of B.orbs) { o.ph += DT; o.y = o.y0 + Math.sin(o.ph * 1.6) * 26; }
     if (!b.held && b.lastTeam === 0 && sideOf(b.x) === 1) for (const o of B.orbs) if (!o.dead && d3(b.x, b.y, b.z, o.x, o.y, o.z) < 110) { o.dead = true; ev(S, 'bossOrb', o.x, o.y, o.z, B.orbs.filter(q => !q.dead).length); }
@@ -1714,7 +1845,7 @@ function bossStep(S) {
       for (const q of S.players) { if (q.ko) continue; const d = Math.hypot(q.x - r.x, (q.z - r.z) * 1.2);
         if ((!q.gnd && q.vy > 0 && q.y > GY - 70 && d < 52 * XS) || (q.act === 'dive' && d < 64 * XS)) { r.dead = true; ev(S, 'bossRat', r.x, GY, r.z, 1); ev(S, 'txt', r.x, GY - 90, r.z, '쭈욱!', 1); break; }
         if (r.cd <= 0 && q.gnd && q.st.down <= 0 && d < 34 * XS && Math.hypot(q.vx, q.vz) > 120) { r.cd = 2.5; q.st.stun = Math.max(q.st.stun, 0.45); q.act = 'idle'; q.chg = 0; ev(S, 'txt', q.x, q.y - 150, q.z, '쥐에 걸려 휘청!', 2); } }
-      if (!r.dead && !b.held && b.y > GY - 90 && Math.hypot(b.x - r.x, (b.z - r.z) * 1.2) < 60 * XS) { r.dead = true; ev(S, 'bossRat', r.x, GY, r.z, 2); ev(S, 'txt', r.x, GY - 90, r.z, '공에 맞아 도망!', 1); } }
+      if (!r.dead && !b.held && b.y > GY - 90 && Math.hypot(b.x - r.x, (b.z - r.z) * 1.2) < 60 * XS) { r.dead = true; ev(S, 'bossRat', r.x, GY, r.z, 2); ev(S, 'txt', r.x, GY - 90, r.z, '공에 맞고 도망!', 1); } }
     if (B.rats.every(r => r.dead)) { B.rats = []; if (!B.exh && !B.imm) { B.groggy = Math.max(B.groggy, 4); bossSt(B, 'groggy'); ev(S, 'bossHesitate', B.x, GY - 300, B.z); bossSay(S, '어… 어? 내 졸개들이…', 2); } }
     else if (B.ratT <= 0) { const n = B.rats.filter(r => !r.dead).length; B.rats = []; ev(S, 'bossRatSteal', NETX, GY, ZD / 2, n); bossLoseHeart(S, 1, '빚 수금 완료~'); }
   }
@@ -1814,7 +1945,7 @@ function bossBots(S) { // PC 팀원의 보스전 행동(졸개 밟기·휩쓸기
 }
 function bossEvBots(S) { const E = S.boss.ev; for (const q of S.players) if (q.bot) { q.inp = 0; if (E && E.k === 'seize' && !E.done && E.t >= q.jt && q.gnd && !q.ko && q.st.down <= 0) { q.inp = K.S; q.jt = 99; } } }
 function bossSuperHit(S, p, sup) { // 상대에게 거는 필살기는 보스에게: 잠깐 그로기 + 데미지
-  const B = S.boss; ev(S, 'txt', B.x, GY - 440, B.z, { puppet: '보스 해킹!', float: '보스가 둥둥~', wrap: '보스 꽁꽁 포장!', half: '보스 능력 반띵!', snore: '보스 쿨쿨…' }[sup] || '명중!', 1, 1);
+  const B = S.boss; ev(S, 'txt', B.x, GY - 440, B.z, { puppet: '보스 해킹!', float: '보스가 둥둥~', wrap: '보스 꽁꽁 포장!', half: '보스 능력 반띵!', snore: '보스 쿨쿨…', bread: '보스도 빵은 못 참지!', scrub: '보스 치카치카!' }[sup] || '명중!', 1, 1);
   if (B.imm && !B.exh) { ev(S, 'txt', B.x, GY - 400, B.z, '무적이라 안 통해!', 0); return; }
   B.groggy = Math.max(B.groggy, 3.5); bossSt(B, 'groggy'); const d = 260; B.hp = Math.max(B.done.rage ? 0 : B.hpMax * 0.01, B.hp - d); ev(S, 'bossDmg', B.x, GY - 300, B.z, d, 2);
 }
@@ -1823,5 +1954,5 @@ function bossParry(S, p) { // 10 카운터: 번쩍일 때 막으면 보스 코�
   B.cwSer = -1; B.groggy = Math.max(B.groggy, 2.5); bossSt(B, 'flinch'); ev(S, 'bossParry', b.x, b.y, b.z, p.i); ev(S, 'txt', p.x, p.y - 200, p.z, '카운터!!', 1, 1); S.stopT = 0.2;
 }
 
-const Core = { CHAL_D, humanCtrl, spkStart, BOSSES, bossPads, CHAL, ROLES, roleOf, askDouble, predMove, rollDope, dopeLabel, chOf, DOPE_T, SCAT, CATN, BEATS, shotPreview, spikeAim, drill, forceSup, noTouch, CTRLS, COURTS, useCourt, court: () => ({ CW, NETX, ZD, XS, VW }), W, H, GY, NETH, NETW, BR, NETTOP, DT, K, CHARS, STAGES, ITEMS, DIFFS, HOMES, newGame, step, predict, psc, fdir, busy, jumpH, netD, oppD, sideOf, clamp, rnd, heat };
+const Core = { CHAL_D, humanCtrl, spkStart, BOSSES, bossPads, CHAL, ROLES, roleOf, askDouble, predMove, rollDope, dopeLabel, chOf, DOPE_T, SCAT, CATN, BEATS, shotPreview, spikeAim, drill, forceSup, noTouch, CTRLS, COURTS, useCourt, court: () => ({ CW, NETX, ZD, XS, VW }), W, H, GY, NETH, NETW, BR, NETTOP, DT, K, CHARS, STAGES, ITEMS, DIFFS, HOMES, newGame, step, predict, psc, fdir, busy, jumpH, netD, oppD, sideOf, clamp, rnd, heat, CHB };
 if (typeof module !== 'undefined') module.exports = Core;
